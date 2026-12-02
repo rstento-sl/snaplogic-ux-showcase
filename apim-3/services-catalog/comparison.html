@@ -240,6 +240,9 @@
   #pin-5 { top: -11px; left: 2px; right: auto; }
   #green-pin-5 { top: 4px; left: 2px; right: auto; }
   #pin-6, #green-pin-6 { top: -11px; right: -11px; }
+#pin-7, #green-pin-7 { top: 50%; left: -13px; right: auto; transform: translateY(-50%); }
+#pin-7.active, #green-pin-7.active { transform: translateY(-50%) scale(1.15); }
+#pin-7:hover, #green-pin-7:hover { transform: translateY(-50%) scale(1.15); }
   .add-btn { flex: 0 0 auto; white-space: nowrap; background: #0B43B8; color: #fff; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 4px; display: flex; align-items: center; gap: 10px; font-family: inherit; border: 0; cursor: pointer; }
   .add-btn:hover { background: #09379A; }
   .add-btn:focus-visible { outline: 2px solid #0B43B8; outline-offset: 2px; }
@@ -269,6 +272,19 @@
   .row-meta { margin-left: auto; font-size: 11px; color: var(--dim); display: flex; gap: 10px; }
   .pill { background: #EFF2F7; border-radius: 999px; padding: 2px 8px; }
 
+  /* Flat service list — proposed fix for pin 7: service name first, project as a
+     clickable label rather than a folder to open. */
+  .service-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 13px; }
+  .service-row:last-child { border-bottom: none; }
+  .service-name { font-weight: 600; color: var(--ink); }
+  .project-tag {
+    margin-left: auto; font-family: inherit; font-size: 12px; color: var(--blue);
+    background: #EFF2F7; border: none; border-radius: 999px; padding: 3px 10px;
+    cursor: pointer;
+  }
+  .project-tag:hover { background: #E3EAF7; text-decoration: underline; }
+  .version-count { font-size: 11px; color: var(--dim); width: 64px; text-align: right; flex-shrink: 0; }
+
   /* ── Pins + popovers ── */
   .pin {
     position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
@@ -283,6 +299,20 @@
   .pin.green:hover { background: var(--green-dark); }
   .pin.green.active { background: var(--green-dark); transform: scale(1.15); }
 
+
+  /* Summary of proposed microcopy, help links, and UA, above the comparison. */
+  .summary { max-width: 1500px; margin: 4px auto 28px; padding: 0 32px; }
+  .summary h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .summary-table { width: 100%; border-collapse: collapse; background: #fff;
+    border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; font-size: 12.5px; color: var(--ink); }
+  .summary-table th, .summary-table td { text-align: left; vertical-align: top; padding: 5px 10px;
+    border-bottom: 1px solid var(--hairline); line-height: 1.5; }
+  .summary-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--dim); background: #F7F8FA; }
+  .summary-table tr.group th { font-size: 11.5px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--canvas); }
+  .summary-table td.el { width: 18%; font-weight: 600; }
+  .summary-table td.cur { width: 22%; color: var(--dim); }
+  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur { width: auto; } }
 
   /* The proposed page on its own, below the comparison. */
   .clean-view { max-width: 1500px; margin: 40px auto 0; padding: 0 32px; }
@@ -418,6 +448,26 @@
   </div>
 </div>
 
+<section class="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">Summary</h2>
+  <table class="summary-table">
+    <thead>
+      <tr><th scope="col">Element</th><th scope="col">Current</th><th scope="col">Proposed</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="3" scope="colgroup">Microcopy</th></tr>
+      <tr><td class="el">Page title</td><td class="cur">Catalog Stats</td><td>Service catalog</td></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Create new APIM 3.0 services from scratch or from a specification.</td></tr>
+      <tr><td class="el">Stats headings</td><td class="cur">None</td><td>Published versions · Unpublished versions · Totals</td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">Help links</th></tr>
+      <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html" target="_blank" rel="noopener">Services Catalog and Service overview</a></td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">User assistance</th></tr>
+      <tr><td class="el">Status tooltips</td><td class="cur">None</td><td>A definition on each of Public, Restricted, Private, Unpublished, and Testing</td></tr>
+      <tr><td class="el">Classic user tour</td><td class="cur">None</td><td>“Coming from Classic APIM?” Maps old terms to new and ends at the Migration Tool.</td></tr>
+      <tr><td class="el">New user tour</td><td class="cur">None</td><td>“New to API Management? Take a 2-minute tour.” What this page is, what a service is, what the counts mean, and a video.</td></tr>
+    </tbody>
+  </table>
+</section>
 
 <div class="compare-grid">
 
@@ -449,6 +499,9 @@
               <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
             </div>
           </div>
+          <div class="hot" id="block-list" style="left:5.3%; width:93.6%; top:40.0%; height:60.0%;">
+            <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
+          </div>
         </div>
         <p class="shot-note">A real capture, with the project names replaced. The filter label
           reads <em>Filter by projec…</em> only because I captured it in a narrow window —
@@ -468,8 +521,8 @@
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
           <div class="page-head">
             <div class="page-head-text">
-              <div class="page-h1">Services catalog</div>
-              <p class="page-sub">Create new APIM 3.0 services from scratch or from a specification. Browse existing services by project. <a href="#" onclick="return false;">Learn more.</a></p>
+              <div class="page-h1">Service catalog</div>
+              <p class="page-sub">Create new APIM 3.0 services from scratch or from a specification. <a href="https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
             <div id="prop-block-add" style="position: relative;">
               <div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div>
@@ -493,7 +546,7 @@
               <div class="group-stats">
                 <div class="stat"><div class="stat-num">14</div><div class="stat-cap">Public <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Available in the Developer Portal to all: without login required, all visitors; with login required, users with SnapLogic or Developer Portal accounts.</span></span></div></div>
                 <div class="stat"><div class="stat-num">1</div><div class="stat-cap">Restricted <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Available in the Developer Portal to users with a SnapLogic login who have access to the underlying service.</span></span></div></div>
-                <div class="stat zero"><div class="stat-num">0</div><div class="stat-cap">Private <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Not available in the Developer Portal. Endpoints are functional and can be used by calling the URL.</span></span></div></div>
+                <div class="stat zero"><div class="stat-num">0</div><div class="stat-cap">Private <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Not available in the Developer Portal. The endpoints still respond to calls to their URLs.</span></span></div></div>
               </div>
             </div>
             <div class="stat-group notpub">
@@ -517,12 +570,15 @@
             <div class="filter enabled"><span>Filter by owners</span><span class="chev">⌄</span></div>
           </div>
           </div>
-          <div class="folder-row"><span class="chev">›</span><span class="folder-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>shared</span></div>
-          <div class="folder-row"><span class="chev">›</span><span class="folder-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>01-Tutorial/shared</span></div>
-          <div class="folder-row"><span class="chev">›</span><span class="folder-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>project-a/project-a</span></div>
-          <div class="folder-row"><span class="chev">›</span><span class="folder-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>project-b/shared</span></div>
-          <div class="folder-row"><span class="chev">›</span><span class="folder-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>project-b/MyProject</span></div>
-          <div class="folder-row"><span class="chev">›</span><span class="folder-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span>project-c/MyTask</span></div>
+          <div id="prop-block-list" style="position: relative;">
+            <div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>
+            <div class="service-row"><span class="chev">›</span><span class="service-name">Order lookup</span><button class="project-tag" type="button" onclick="return false;">shared</button><span class="version-count">2 versions</span></div>
+            <div class="service-row"><span class="chev">›</span><span class="service-name">Inventory lookup</span><button class="project-tag" type="button" onclick="return false;">01-Tutorial/shared</button><span class="version-count">1 version</span></div>
+            <div class="service-row"><span class="chev">›</span><span class="service-name">Customer profile</span><button class="project-tag" type="button" onclick="return false;">project-a/project-a</button><span class="version-count">3 versions</span></div>
+            <div class="service-row"><span class="chev">›</span><span class="service-name">Payments gateway</span><button class="project-tag" type="button" onclick="return false;">project-b/shared</button><span class="version-count">1 version</span></div>
+            <div class="service-row"><span class="chev">›</span><span class="service-name">Shipping rates</span><button class="project-tag" type="button" onclick="return false;">project-b/MyProject</button><span class="version-count">2 versions</span></div>
+            <div class="service-row"><span class="chev">›</span><span class="service-name">Returns processing</span><button class="project-tag" type="button" onclick="return false;">project-c/MyTask</button><span class="version-count">1 version</span></div>
+          </div>
         </div>
 
         <div id="prop-block-onboard" class="onboard-float">
@@ -576,13 +632,12 @@
     <div class="popover-problem">This page is the first thing a user sees in API Management, and it explains nothing about what a service is or what to do first. A dismissible onboarding flow could orient a newcomer without adding permanent page copy — offered, not forced: “New to API Management? Take a 2-minute tour,” with <strong>Start tour</strong> and <strong>Not now</strong>.</div>
     <div class="popover-fix-label inapp-ua-label">Proposed steps</div>
     <ol class="inapp-ua-steps">
-      <li>What this page is — the Services catalog lists every service in your environment, grouped by the project folder it lives in. Expand a folder to see the services inside it.</li>
+      <li>What this page is — the Service catalog lists every service in your environment by name; filter by project to narrow the list.</li>
       <li>What a service is — one API you manage in APIM 3.0: its versions, its policies, and who can call it.</li>
       <li>What the counts mean — the row at the top totals your service versions by status, so you can see how many are still unpublished.</li>
-      <li>How to add one — <strong>Add service</strong> creates a service from scratch; the caret beside it adds one from an existing API specification.</li>
       <li>Watch the 90-second tour — a short video covering the same ground, for anyone who'd rather watch than read.</li>
     </ol>
-    <div class="ua-note">Keep it recoverable: someone who clicks “Not now” on day one still needs it on day three, so the tour must stay reachable afterward — through the page's Learn more link or a help entry in the header.</div>
+    <div class="ua-note">Someone who clicks “Not now” can start the tour later from the Resource Center or Launchpad.</div>
   </div>
 </div>
 
@@ -590,29 +645,29 @@
 const annotations = [
   {
     title: "No page title",
-    problem: "All Admin Manager and Monitor pages have a title that corresponds to their navigation link in the left nav. This title makes it look like the page is only for statistics, which clearly isn't true.",
-    fix: "Title the page after its nav item, in sentence case: “Services catalog.” Add a subheading saying what you can do here — “Create new APIM 3.0 services from scratch or from a specification. Browse existing services by project” — followed by a Learn more link to the docs. Consider making it singular at the same time, “Service catalog,” to match its sibling page Policy Catalog; the two don't agree today, and the singular reads better in a sentence about one of them.",
+    problem: "All Admin Manager and Monitor pages have a title that corresponds to their navigation link in the left nav. This title makes it look like the page is only catalog statistics, which clearly isn't true.",
+    fix: "Singular Service catalog matches Policy catalog.",
     section: "block-header",
     propBlock: "prop-block-header"
   },
   {
     title: "Nothing connects APIM 3.0 to Classic APIM",
     problem: "A customer arriving from Classic APIM is fluent in Proxies, API versions, and subscriptions, and this page says service. Nothing maps the old vocabulary to the new, so they can't tell whether the page is empty or simply unfamiliar.",
-    fix: "Offer a short onboarding flow from the Resource Center, the in-app help panel in the lower right, shown only to orgs that already have Classic APIM. Head it “Coming from Classic APIM?” and say what it covers: a 3-minute tour mapping Proxies, API versions, and subscriptions to what's on this page — a Proxy becomes a service, an API version becomes a service version — ending at the Migration Tool. Offer it rather than forcing it, with Start tour and Not now. Because it lives in the Resource Center, someone who clicks Not now on day one can still find it on day three.",
+    fix: "Offer a short tour from the Resource Center, shown only to orgs with Classic APIM: “Coming from Classic APIM?” with Start tour and Not now. It maps old terms to new — Proxy to service, API version to service version — and ends at the Migration Tool. Living in the Resource Center means someone who skips it on day one can still find it on day three.",
     section: "block-header",
     propBlock: "prop-block-onboard"
   },
   {
     title: "The stats count services, but status belongs to a version",
-    problem: "Status belongs to a service version, not a service, so “48 Unpublished services” can't be literally true. The row also mixes publication (Unpublished, Private, Restricted, Public) with lifecycle (Testing).",
-    fix: "Count versions, not services. Split the five into two groups — Published versions (Public, Restricted, Private) and Unpublished versions (Unpublished, Testing) — and give each group a total, so the numbers add up to something stated.",
+    problem: "The status belongs to versions, not services, so it is impossible to interpret these numbers.",
+    fix: "Count versions, not services, grouped by published and unpublished.",
     section: "block-stats",
     propBlock: "prop-block-stats"
   },
   {
     title: "The five status labels define nothing",
-    problem: "The row names five statuses and explains none of them. Private is where most people guess wrong, because Private is the status that isn't in the Developer Portal.",
-    fix: "Put a tooltip on every status label, using the definitions already written in the SnapLogic docs, in the Services Catalog tour topic. This one needs no recount and no new layout, so it can ship on its own.",
+    problem: "The row names five statuses and explains none of them.",
+    fix: "Put a tooltip on every status label.",
     section: "block-stats",
     propBlock: "prop-block-stats"
   },
@@ -625,10 +680,17 @@ const annotations = [
   },
   {
     title: "Add service sits with the filters",
-    problem: "Filters narrow the list that already exists; Add service creates something new. Putting them in one row implies they belong to the same task. On an empty catalog it is worse: the page's only useful action hangs off a card with nothing in it.",
-    fix: "Move Add service to the top right, in line with the page title, where a page's primary action belongs. It then stays visible whether or not the list has any rows. Change it from a split button to a menu button as well: clicking it opens both choices — From scratch and From a spec — so neither one hides behind a caret. Try it in the proposed column.",
+    problem: "Filters narrow the list that already exists; Add service creates something new. A clear separation would match other SnapLogic pages with tables better.",
+    fix: "A menu button replaces the split button, so From a spec no longer hides behind a caret. Click it to try.",
     section: "block-add",
     propBlock: "prop-block-add"
+  },
+  {
+    title: "Services sit inside folders",
+    problem: "To find a service if they are not sure of its name, customers must dig through nested project folders.",
+    fix: "A service with more than one version is still one row — click it to see its versions.",
+    section: "block-list",
+    propBlock: "prop-block-list"
   }
 
 ];

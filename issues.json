@@ -1043,7 +1043,7 @@
       "area": "APIM 3.0",
       "title": "Services catalog gives a new arrival nothing to go on",
       "screen": "API Manager > Manage > Services Catalog",
-      "page": "Services Catalog",
+      "page": "Services catalog",
       "jira": "",
       "unreportedLabel": "Unreported issue 01",
       "severity": "High",
@@ -1129,37 +1129,54 @@
     {
       "id": "issue-33",
       "area": "APIM 3.0",
-      "title": "Policy Catalog",
+      "title": "Policy catalog",
       "screen": "API Manager > Manage > Policy Catalog",
-      "page": "Policy Catalog",
+      "page": "Policy catalog",
       "jira": "",
       "unreportedLabel": "Unreported issue 03",
       "severity": "Medium",
       "category": "Content clarity / labeling",
-      "summary": "The page carries no title and no lead-in, so nothing says what a policy does. Catalog Policy sits above the project folders with no explanation, though a rule in it can override a rule set on a service or an endpoint. The page also names itself in the singular while its sibling, Services Catalog, uses the plural.",
+      "summary": "The page carries no title and no lead-in, so nothing says what a policy does. Catalog policy sits above the project folders with no explanation, though a rule in it can override a rule set on a service or an endpoint.",
       "mockups": {
         "comparison": "apim-3/policy-catalog/comparison.html"
       },
       "annotations": [
         {
           "target": "Page title",
-          "callout": "The page has no title and no lead-in — nothing says what a policy does."
+          "callout": "The page has no title, unlike every other Admin Manager and Monitor page."
         },
         {
           "target": "New Policy button",
-          "callout": "Title case on a button, where JellyRoll specifies sentence case."
+          "callout": "Doesn't match Add service on the Service catalog page, and uses title case."
         },
         {
-          "target": "Page name",
-          "callout": "Singular here, plural on Services Catalog — two sibling pages that don't agree."
+          "target": "Lead-in",
+          "callout": "No lead-in and no Learn more link, so nothing says what a policy does."
         },
         {
-          "target": "Catalog Policy row",
+          "target": "Catalog policy row",
           "callout": "Sits above the project folders unexplained, though its rules can override a service's."
-        },
+        }
+      ]
+    },
+    {
+      "id": "issue-34",
+      "area": "APIM 3.0",
+      "title": "Catalog policy rules",
+      "screen": "API Manager > Manage > Policy Catalog > Catalog Policy > rule",
+      "page": "Catalog policy rule",
+      "jira": "",
+      "unreportedLabel": "Unreported issue 03",
+      "severity": "Low",
+      "category": "Content clarity / labeling",
+      "summary": "The Always use Catalog Rule checkbox, two levels into a catalog policy's rule dialog, is in title case, and its label doesn't say what it does inside a single rule.",
+      "mockups": {
+        "comparison": "apim-3/catalog-policy-rules/comparison.html"
+      },
+      "annotations": [
         {
           "target": "Always use Catalog Rule checkbox",
-          "callout": "Title case on the checkbox, and the docs write the same control a third way."
+          "callout": "Title case, and a reader has to infer what “always” means from inside one rule."
         }
       ]
     }

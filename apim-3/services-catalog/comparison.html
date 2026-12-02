@@ -239,10 +239,12 @@
      so they are level — parked at opposite ends of the same row. */
   #pin-5 { top: -11px; left: 2px; right: auto; }
   #green-pin-5 { top: 4px; left: 2px; right: auto; }
-  #pin-6, #green-pin-6 { top: -11px; right: -11px; }
-#pin-7, #green-pin-7 { top: 50%; left: -13px; right: auto; transform: translateY(-50%); }
-#pin-7.active, #green-pin-7.active { transform: translateY(-50%) scale(1.15); }
-#pin-7:hover, #green-pin-7:hover { transform: translateY(-50%) scale(1.15); }
+  /* Pins 6 and 7 share the Add service button: 6 on its left, 7 on its right. */
+  #pin-6, #green-pin-6 { top: -11px; left: -11px; right: auto; }
+  #pin-7, #green-pin-7 { top: -11px; right: -11px; }
+#pin-8, #green-pin-8 { top: 50%; left: -13px; right: auto; transform: translateY(-50%); }
+#pin-8.active, #green-pin-8.active { transform: translateY(-50%) scale(1.15); }
+#pin-8:hover, #green-pin-8:hover { transform: translateY(-50%) scale(1.15); }
   .add-btn { flex: 0 0 auto; white-space: nowrap; background: #0B43B8; color: #fff; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 4px; display: flex; align-items: center; gap: 10px; font-family: inherit; border: 0; cursor: pointer; }
   .add-btn:hover { background: #09379A; }
   .add-btn:focus-visible { outline: 2px solid #0B43B8; outline-offset: 2px; }
@@ -272,7 +274,7 @@
   .row-meta { margin-left: auto; font-size: 11px; color: var(--dim); display: flex; gap: 10px; }
   .pill { background: #EFF2F7; border-radius: 999px; padding: 2px 8px; }
 
-  /* Flat service list — proposed fix for pin 7: service name first, project as a
+  /* Flat service list — proposed fix for pin 8: service name first, project as a
      clickable label rather than a folder to open. */
   .service-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 13px; }
   .service-row:last-child { border-bottom: none; }
@@ -310,9 +312,10 @@
   .summary-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.04em; color: var(--dim); background: #F7F8FA; }
   .summary-table tr.group th { font-size: 11.5px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--canvas); }
-  .summary-table td.el { width: 18%; font-weight: 600; }
-  .summary-table td.cur { width: 22%; color: var(--dim); }
-  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur { width: auto; } }
+  .summary-table td.el { width: 15%; font-weight: 600; }
+  .summary-table td.cur { width: 20%; color: var(--dim); }
+  .summary-table td.why { width: 26%; color: #444; }
+  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
 
   /* The proposed page on its own, below the comparison. */
   .clean-view { max-width: 1500px; margin: 40px auto 0; padding: 0 32px; }
@@ -452,19 +455,19 @@
   <h2 id="summary-h">Summary</h2>
   <table class="summary-table">
     <thead>
-      <tr><th scope="col">Element</th><th scope="col">Current</th><th scope="col">Proposed</th></tr>
+      <tr><th scope="col">Element</th><th scope="col">Current</th><th scope="col">Proposed</th><th scope="col">Why</th></tr>
     </thead>
     <tbody>
-      <tr class="group"><th colspan="3" scope="colgroup">Microcopy</th></tr>
-      <tr><td class="el">Page title</td><td class="cur">Catalog Stats</td><td>Service catalog</td></tr>
-      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Create new APIM 3.0 services from scratch or from a specification.</td></tr>
-      <tr><td class="el">Stats headings</td><td class="cur">None</td><td>Published versions · Unpublished versions · Totals</td></tr>
-      <tr class="group"><th colspan="3" scope="colgroup">Help links</th></tr>
-      <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html" target="_blank" rel="noopener">Services Catalog and Service overview</a></td></tr>
-      <tr class="group"><th colspan="3" scope="colgroup">User assistance</th></tr>
-      <tr><td class="el">Status tooltips</td><td class="cur">None</td><td>A definition on each of Public, Restricted, Private, Unpublished, and Testing</td></tr>
-      <tr><td class="el">Classic user tour</td><td class="cur">None</td><td>“Coming from Classic APIM?” Maps old terms to new and ends at the Migration Tool.</td></tr>
-      <tr><td class="el">New user tour</td><td class="cur">None</td><td>“New to API Management? Take a 2-minute tour.” What this page is, what a service is, what the counts mean, and a video.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
+      <tr><td class="el">Page title</td><td class="cur">Catalog Stats</td><td>Service catalog</td><td class="why">Reads as stats only, and doesn't match the nav link.</td></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Create new APIM 3.0 services from scratch or from a specification.</td><td class="why">Nothing says what the page is for.</td></tr>
+      <tr><td class="el">Stats headings</td><td class="cur">None</td><td>Published versions · Unpublished versions · Totals</td><td class="why">The counts are of versions, not services.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
+      <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html</a></td><td class="why">No link to the docs.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">User assistance</th></tr>
+      <tr><td class="el">Status tooltips</td><td class="cur">None</td><td>A definition on each of Public, Restricted, Private, Unpublished, and Testing</td><td class="why">Nothing defines the five statuses.</td></tr>
+      <tr><td class="el">Classic user tour</td><td class="cur">None</td><td>“Coming from Classic APIM?” Maps old terms to new and ends at the Migration Tool.</td><td class="why">Nothing maps Classic APIM terms to APIM 3.0.</td></tr>
+      <tr><td class="el">New user tour</td><td class="cur">None</td><td>“New to API Management? Take a 2-minute tour.” What this page is, what a service is, what the counts mean, and a video.</td><td class="why">Nothing introduces the page to a new user.</td></tr>
     </tbody>
   </table>
 </section>
@@ -497,10 +500,11 @@
             <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
             <div class="hot" id="block-add" style="left:80.8%; width:16.2%; top:0; height:100%;">
               <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
+              <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
             </div>
           </div>
           <div class="hot" id="block-list" style="left:5.3%; width:93.6%; top:40.0%; height:60.0%;">
-            <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
+            <div class="pin" id="pin-8" onclick="openPopover(8, event)">8</div>
           </div>
         </div>
         <p class="shot-note">A real capture, with the project names replaced. The filter label
@@ -526,6 +530,7 @@
             </div>
             <div id="prop-block-add" style="position: relative;">
               <div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div>
+              <div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>
               <button class="add-btn" type="button" id="add-service-btn" aria-haspopup="true"
                 aria-expanded="false"><span>Add service</span><span class="add-caret">⌄</span></button>
               <div class="add-menu" id="add-menu" role="menu">
@@ -571,7 +576,7 @@
           </div>
           </div>
           <div id="prop-block-list" style="position: relative;">
-            <div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>
+            <div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>
             <div class="service-row"><span class="chev">›</span><span class="service-name">Order lookup</span><button class="project-tag" type="button" onclick="return false;">shared</button><span class="version-count">2 versions</span></div>
             <div class="service-row"><span class="chev">›</span><span class="service-name">Inventory lookup</span><button class="project-tag" type="button" onclick="return false;">01-Tutorial/shared</button><span class="version-count">1 version</span></div>
             <div class="service-row"><span class="chev">›</span><span class="service-name">Customer profile</span><button class="project-tag" type="button" onclick="return false;">project-a/project-a</button><span class="version-count">3 versions</span></div>
@@ -681,7 +686,14 @@ const annotations = [
   {
     title: "Add service sits with the filters",
     problem: "Filters narrow the list that already exists; Add service creates something new. A clear separation would match other SnapLogic pages with tables better.",
-    fix: "A menu button replaces the split button, so From a spec no longer hides behind a caret. Click it to try.",
+    fix: "Add service moves beside the page title.",
+    section: "block-add",
+    propBlock: "prop-block-add"
+  },
+  {
+    title: "Add service hides From a spec behind the caret",
+    problem: "A split button assumes people want its labeled action most of the time, but this creates a service from scratch while we recommend creating it from a spec.",
+    fix: "A menu button shows both ways to add a service. Click it to try.",
     section: "block-add",
     propBlock: "prop-block-add"
   },

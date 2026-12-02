@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service version: Assets tab</title>
+<style>
+  @font-face {
+    font-family: "Acherus Grotesque";
+    font-style: normal; font-weight: 400; font-display: swap;
+    src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-regular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Acherus Grotesque";
+    font-style: normal; font-weight: 800; font-display: swap;
+    src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-extrabold.woff2") format("woff2");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #131C35;
+    --dim: #7D8695;
+    --canvas: #EBEDF1;
+    --hairline: #D7DCE3;
+    --teal: #09817F;
+    --red: #E31C3D;
+    --red-dark: #B61631;
+    --green: #017D1B;
+    --green-dark: #015c14;
+    --blue: #0841B4;
+    --orange: #C75209;
+    --orange-tint: #FEF0E7;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  }
+
+  body {
+    font-family: "Acherus Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--canvas);
+  }
+
+  .topbar { height: 4px; background: var(--teal); }
+
+  .showcase-header { max-width: 1500px; margin: 0 auto; padding: 20px 32px 16px; }
+  .breadcrumb { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .path { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .path .sep { margin: 0 6px; color: var(--hairline); }
+  .back-link { font-size: 12px; font-weight: 700; color: var(--teal); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  .issue-heading { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .issue-heading h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.005em; }
+  .header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .header-links { display: flex; align-items: baseline; gap: 18px; }
+  .related-link {
+    color: var(--teal); font-size: 12px; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+  }
+  .related-link:hover { text-decoration: underline; }
+  .wip {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-left: 10px; padding: 3px 11px; border-radius: 999px;
+    background: var(--orange-tint); border: 1px solid var(--orange);
+    color: #8a4a12; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    vertical-align: 3px;
+  }
+  .wip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+  .compare-grid {
+    max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+  }
+  @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .compare-col-label {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.01em;
+    color: #fff; padding: 14px 24px; border-radius: 6px 6px 0 0;
+  }
+  .compare-col-label.current { background: #FDF3F5; color: var(--red-dark); }
+  .compare-col-label.proposed { background: var(--teal); }
+
+  .sheet { position: relative; }
+  .sheet.current { transform: rotate(-0.4deg); }
+  @media (max-width: 900px) { .sheet.current { transform: none; } }
+  .stamp {
+    position: absolute; top: -11px; right: 20px;
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    background: #fff; padding: 3px 10px; border-radius: 3px; z-index: 5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .stamp.redline { color: var(--red); border: 1.5px solid var(--red); transform: rotate(-3deg); }
+  .stamp.proposed-stamp { color: var(--teal); border: 1.5px solid var(--teal); transform: rotate(2deg); }
+
+  /* ── Page recreation ── */
+  .page-wrapper {
+    background: #F7F8FA; border: 1px solid #ddd; border-radius: 6px;
+    padding: 24px 26px 30px; box-shadow: 0 6px 20px rgba(31,33,37,0.08); position: relative;
+  }
+  .page-h1 { font-size: 22px; font-weight: 700; color: #131C35; margin-bottom: 18px; }
+  .page-sub { font-size: 13px; color: #444; line-height: 1.5; margin: -10px 0 18px; max-width: 54ch; }
+  .page-sub a { color: var(--blue); text-decoration: none; }
+  .page-sub a:hover { text-decoration: underline; }
+  .page-head { display: flex; align-items: flex-start; gap: 20px; }
+  .page-head .page-head-text { flex: 1; min-width: 0; }
+  .page-head .add-btn { flex: 0 0 auto; margin-top: 2px; }
+
+  .list-card { background: #fff; border: 1px solid var(--hairline); border-radius: 6px; padding: 16px 18px 6px; }
+  .controls { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; flex-wrap: nowrap; }
+  .search {
+    flex: 1 1 auto; min-width: 0; padding: 8px 10px; border: 1px solid #6B768A; border-radius: 4px;
+    color: #6B768A; font-size: 12px; background: #fff; display: flex; align-items: center; gap: 8px;
+  }
+  .search svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .filter {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    min-width: 0; flex: 0 1 auto; padding: 8px 10px; border: 1px solid #6B768A; border-radius: 4px;
+    color: #6B768A; font-size: 12px; background: #fff; white-space: nowrap; overflow: hidden;
+  }
+  .filter > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .filter.enabled { border-color: #5E6470; color: #131C35; }
+
+  .add-btn {
+    flex: 0 0 auto; white-space: nowrap; background: #0B43B8; color: #fff;
+    font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 4px;
+    display: flex; align-items: center; gap: 10px; font-family: inherit; border: 0; cursor: pointer;
+  }
+  .add-btn:hover { background: #09379A; }
+  .add-btn:focus-visible { outline: 2px solid #0B43B8; outline-offset: 2px; }
+
+  /* The Catalog Policy band above the project folders */
+  .catalog-band {
+    background: #E3EAF7; color: #1C3F8F; font-size: 13px; font-weight: 600;
+    padding: 11px 14px; border-radius: 4px 4px 0 0;
+    display: flex; align-items: center; gap: 2px;
+  }
+
+  .folder-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 13px; }
+  .folder-row:last-child { border-bottom: none; }
+  .chev { color: #5a6475; font-size: 11px; }
+  .folder-ico { color: #5a6475; }
+  .folder-ico svg { width: 15px; height: 15px; display: block; }
+
+  /* JellyRoll tooltip primitive — same markup as the Services catalog page. */
+  .sl-tooltip-wrap { position: relative; display: inline-flex; align-items: center; justify-content: center; margin-left: 4px; }
+  .sl-tooltip-trigger {
+    width: 14px; height: 14px; color: #8A93A3;
+    display: inline-flex; align-items: center; justify-content: center;
+    cursor: default; transition: color 120ms ease-out;
+  }
+  .sl-tooltip-trigger svg { width: 14px; height: 14px; display: block; }
+  .sl-tooltip-wrap:hover .sl-tooltip-trigger,
+  .sl-tooltip-wrap:focus-within .sl-tooltip-trigger { color: var(--blue); }
+  .sl-tooltip-wrap:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 50%; }
+  /* Fixed and placed in JS, so a bubble near the edge is clamped into view and
+     adds no horizontal overflow. */
+  .sl-tooltip {
+    position: fixed; z-index: 100; left: 0; top: 0;
+    background: var(--ink); color: #fff;
+    font-family: inherit; font-weight: 500; font-size: 12px; line-height: 16px;
+    padding: 5px 10px; border-radius: 4px;
+    width: max-content; max-width: 260px; white-space: normal; text-align: left; letter-spacing: 0;
+    pointer-events: none; box-shadow: 0 2px 8px rgba(3,26,72,0.18);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity 120ms ease-out, transform 120ms ease-out, visibility 0s linear 120ms;
+  }
+  .sl-tooltip.shown {
+    opacity: 1; visibility: visible; transform: translateY(0);
+    transition: opacity 120ms ease-out, transform 120ms ease-out;
+  }
+  .sl-tooltip::after {
+    content: ""; position: absolute; width: 0; height: 0;
+    border: 5px solid transparent; bottom: 100%;
+    left: var(--arrow-x, 50%); transform: translateX(-50%);
+    border-bottom-color: var(--ink); border-top: none;
+  }
+
+  /* ── Pins + popovers ── */
+  .pin {
+    position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--red); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 300;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3); border: 2px solid #fff;
+    transition: transform 0.15s, background 0.15s; user-select: none;
+  }
+  .pin:hover { transform: scale(1.15); background: var(--red-dark); }
+  .pin.active { background: var(--red-dark); transform: scale(1.15); }
+  .pin.green { background: var(--green); }
+  .pin.green:hover { background: var(--green-dark); }
+  .pin.green.active { background: var(--green-dark); transform: scale(1.15); }
+
+
+  .highlighted { box-shadow: 0 0 0 2px var(--red); border-radius: 6px; }
+  .prop-highlighted { box-shadow: 0 0 0 2px var(--green); border-radius: 6px; }
+
+  /* Summary of proposed microcopy, help links, and UA, above the comparison. */
+  .summary { max-width: 1500px; margin: 4px auto 28px; padding: 0 32px; }
+  .summary h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .summary-table { width: 100%; border-collapse: collapse; background: #fff;
+    border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; font-size: 12.5px; color: var(--ink); }
+  .summary-table th, .summary-table td { text-align: left; vertical-align: top; padding: 5px 10px;
+    border-bottom: 1px solid var(--hairline); line-height: 1.5; }
+  .summary-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--dim); background: #F7F8FA; }
+  .summary-table tr.group th { font-size: 11.5px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--canvas); }
+  .summary-table td.el { width: 15%; font-weight: 600; }
+  .summary-table td.cur { width: 20%; color: var(--dim); }
+  .summary-table td.why { width: 26%; color: #444; }
+  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
+
+  /* The proposed page on its own, below the comparison. */
+  .clean-view { max-width: 1500px; margin: 40px auto 0; padding: 0 32px; }
+  .clean-view h2 {
+    font-size: 19px; font-weight: 800; letter-spacing: -0.005em;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .clean-sub { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
+  .clean-mount { max-width: 734px; }
+  .clean-mount .highlighted, .clean-mount .prop-highlighted { box-shadow: none; }
+
+  /* Says what each mark on the page means, using the mark itself. */
+  .legend {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 8px 22px; margin-top: 10px; flex: 1 1 auto; min-width: 0;
+  }
+  .legend-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--dim); line-height: 1.4;
+  }
+  .legend-sym {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .legend-sym.red { background: var(--red); }
+  .legend-sym.green { background: var(--green); }
+  .legend-info { color: #8A93A3; display: inline-flex; flex-shrink: 0; }
+  .legend-info svg { width: 14px; height: 14px; display: block; }
+
+  .popover {
+    display: none; position: fixed; width: 390px;
+    max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18); z-index: 400; overflow-y: auto;
+  }
+  .popover-header { background: var(--red); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .popover-header.green { background: var(--green); }
+  .popover-header .pin-label {
+    width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .popover-header h3 { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .popover-body { padding: 16px; }
+  .popover-problem { font-size: 13px; color: #333; line-height: 1.6; }
+  .popover-jump-btn {
+    display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 4px;
+    border: none; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .popover-jump-btn.to-fix { background: var(--green); color: #fff; }
+  .popover-jump-btn.to-problem { background: var(--red); color: #fff; }
+  .popover-footer {
+    padding: 10px 16px; background: #f8f8f8; display: flex; justify-content: space-between;
+    align-items: center; font-size: 12px; color: #888; border-top: 1px solid #eee;
+  }
+  .popover-nav { display: flex; gap: 8px; }
+  .popover-nav button { padding: 4px 12px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 12px; cursor: pointer; color: #444; }
+  .popover-nav button:hover { background: #f0f0f0; }
+  .popover-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .close-btn { background: none; border: none; font-size: 18px; color: #fff; cursor: pointer; margin-left: auto; line-height: 1; padding: 0 0 0 8px; }
+
+  .verify-note { max-width: 1500px; margin: 0 auto; padding: 0 32px 28px; }
+  .verify-note div {
+    background: var(--orange-tint); border: 1px dashed var(--orange); border-radius: 6px;
+    padding: 10px 14px; font-size: 12px; color: #6b3a07; line-height: 1.55;
+  }
+  .shot-note { margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #6b7280;
+    text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto; }
+  /* ── Service version page ── */
+  .sv-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #EDF0F4; }
+  .sv-back { font-size: 18px; color: #131C35; line-height: 1; }
+  .sv-status { border: 1.5px solid #0B43B8; color: #0B43B8; border-radius: 999px; padding: 2px 12px; font-size: 12px; white-space: nowrap; }
+  .sv-name { font-size: 20px; font-weight: 800; white-space: nowrap; }
+  .sv-name .ver { font-weight: 400; }
+  .sv-name .chev { font-size: 13px; margin-left: 4px; color: #131C35; }
+  .split-btn { margin-left: auto; display: inline-flex; background: #0B43B8; color: #fff; border-radius: 4px;
+    font-size: 12px; font-weight: 700; white-space: nowrap; }
+  .split-btn span { padding: 8px 12px; }
+  .split-btn .caret { border-left: 1px solid rgba(255,255,255,0.35); padding: 8px 10px; }
+  .out-btn { border: 1px solid #0B43B8; color: #0B43B8; background: #fff; border-radius: 4px;
+    font-size: 12px; font-weight: 600; padding: 7px 12px; white-space: nowrap; }
+
+  .menu-inset { display: flex; justify-content: flex-end; margin: 6px 0 4px; }
+  .menu { background: #fff; border: 1px solid #9DB3E0; border-radius: 6px; padding: 6px 0;
+    box-shadow: 0 4px 14px rgba(11,67,184,0.12); font-size: 12.5px; min-width: 210px; }
+  .menu .grp { color: #3E6BC6; font-weight: 600; padding: 5px 14px 3px; }
+  .menu .item { padding: 4px 14px 4px 24px; }
+  .menu.flat .item { padding-left: 14px; }
+  .menu .item.danger { color: #B61631; }
+  /* Proposed: one menu button rather than a split button, as on the Service
+     catalog page, so no action hides behind the caret. */
+  .mb-wrap { margin-left: auto; position: relative; }
+  .ep-top .mb-wrap { margin-left: 0; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 10px; background: #0B43B8; color: #fff; border: 0;
+    border-radius: 4px; font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+  .menu-btn:hover { background: #09379A; }
+  .menu-btn:focus-visible { outline: 2px solid #0B43B8; outline-offset: 2px; }
+  .mb-caret { transition: transform 0.15s; }
+  .menu-btn[aria-expanded="true"] .mb-caret { transform: rotate(180deg); }
+  .pop-menu { display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 60; text-align: left; }
+  .pop-menu.open { display: block; }
+  .pop-menu .item { display: block; width: 100%; text-align: left; background: none; border: 0; font-family: inherit;
+    font-size: 12.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .pop-menu .item:hover { background: var(--canvas); }
+  .pop-menu .item:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+  .menu-cap { font-family: var(--mono); font-size: 10px; color: var(--dim); margin: 0 8px 0 0; align-self: flex-start; padding-top: 6px; }
+
+  .sv-meta { display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; padding: 14px 0 6px; font-size: 12.5px; }
+  .sv-desc { color: #131C35; }
+  .sv-dates { display: grid; gap: 8px; }
+  .lbl { font-size: 10.5px; font-weight: 600; color: #131C35; margin-bottom: 2px; }
+  .lbl.caps { font-variant: small-caps; text-transform: lowercase; font-size: 13px; letter-spacing: 0.02em; }
+  .val { color: #131C35; }
+  .val.none { color: #6B768A; }
+  .sv-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 0 16px; font-size: 12.5px; }
+
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid #D7DCE3; font-size: 13.5px; margin-bottom: 12px; }
+  .tabs span { padding: 6px 0 8px; color: #131C35; }
+  .tabs .on { color: #0B43B8; font-weight: 700; border-bottom: 3px solid #0B43B8; }
+  .tab-sub { font-size: 12.5px; color: #444; line-height: 1.5; margin: 0 0 12px; }
+  .tab-sub a { color: var(--blue); text-decoration: none; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 6px rgba(11,67,184,0.14); margin-bottom: 14px; }
+  .dd { border: 1px solid #0B43B8; color: #0B43B8; border-radius: 4px; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .dd-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .counts { display: flex; align-items: center; gap: 12px; font-size: 12.5px; }
+  .counts span { display: inline-flex; align-items: center; gap: 4px; }
+  .counts svg { width: 15px; height: 15px; }
+
+  .h-sec { font-size: 15px; font-weight: 800; margin: 4px 0 8px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; padding: 6px 0 14px; }
+  .stat .n { font-size: 18px; font-weight: 700; }
+  .stat .k { font-size: 10.5px; color: #5E6470; letter-spacing: 0.04em; margin-top: 2px; }
+  .stat .n.soft { font-size: 13px; font-weight: 600; color: #5E6470; padding: 4px 0; }
+  /* Proposed stats: one grid, so every value shares a size and a baseline.
+     The time-window label spans only the two stats it covers. */
+  .stats-prop { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px;
+    text-align: center; padding: 4px 0 14px; }
+  .sp-win { grid-column: 3 / 5; grid-row: 1; font-size: 10.5px; font-weight: 700; color: #5E6470;
+    padding-bottom: 4px; margin-bottom: 6px; border-bottom: 1px solid #C9D2E0; }
+  .sp-v { grid-row: 2; font-size: 18px; font-weight: 700; line-height: 26px; color: #131C35; white-space: nowrap; }
+  .sp-v.none { font-weight: 600; color: #5E6470; }
+  .sp-k { grid-row: 3; font-size: 10.5px; color: #5E6470; letter-spacing: 0.04em; margin-top: 2px; }
+
+  .ep-card { background: #fff; border: 1px solid #E2E6EC; border-radius: 4px; padding: 12px 14px; }
+  .ep-top { display: flex; align-items: center; gap: 10px; padding-bottom: 10px; border-bottom: 1px solid #EDF0F4; }
+  .ep-top .ep-name { font-size: 14px; font-weight: 700; flex: 1; min-width: 0; }
+  .ep-top .vp { color: #0B43B8; font-size: 12px; white-space: nowrap; }
+  .ep-sec { padding: 8px 0; border-bottom: 1px solid #EDF0F4; font-size: 12.5px; }
+  .ep-sec:last-child { border-bottom: none; }
+  .ep-sec .t { font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; justify-content: space-between; }
+  .path-row { display: flex; align-items: center; gap: 8px; background: #F3F5F8; padding: 6px 8px; font-family: var(--mono); font-size: 12px; }
+  .path-row .icons { margin-left: auto; display: flex; gap: 10px; color: #131C35; }
+  .path-row .icons svg { width: 14px; height: 14px; display: block; }
+  .sm-btn { border: 1px solid #0B43B8; color: #0B43B8; background: #fff; border-radius: 4px; font-size: 11.5px; font-weight: 600; padding: 4px 10px; font-family: var(--font, inherit); }
+
+  /* ── Assets tab ── */
+  .as-h { font-size: 15px; font-weight: 800; margin: 2px 0 10px; }
+  .as-stats { display: grid; grid-template-columns: repeat(5, 1fr); row-gap: 14px; text-align: center; padding: 4px 0 18px; }
+  .as-stats .n { font-size: 18px; font-weight: 700; line-height: 24px; }
+  .as-stats .k { font-size: 10px; color: #5E6470; letter-spacing: 0.04em; margin-top: 2px; word-break: break-word; }
+  .as-box { background: #fff; border: 1px solid #C9D2E0; border-radius: 4px; padding: 12px 16px 18px; margin-bottom: 14px; font-size: 12.5px; }
+  .as-box .t { font-weight: 700; margin-bottom: 12px; }
+  .as-box .empty { text-align: center; }
+  .as-box .empty-t { font-weight: 700; margin-bottom: 2px; }
+
+  /* Pins run top to bottom. */
+  #pin-1, #green-pin-1 { top: -2px; left: -32px; right: auto; }
+  #pin-2, #green-pin-2 { top: -4px; left: -32px; right: auto; }
+  #pin-3, #green-pin-3 { top: -12px; right: -12px; }
+  #pin-4, #green-pin-4 { top: -12px; right: -12px; }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<div class="showcase-header">
+  <div class="breadcrumb">
+    <a class="back-link" href="../index.html">← All APIM 3.0 issues</a>
+    <span class="path">apim-3 <span class="sep">/</span> manage <span class="sep">/</span> service-version <span class="sep">/</span> assets</span>
+  </div>
+  <div class="issue-heading">
+    <h1>Service version: Assets tab</h1>
+    <span class="wip"><span class="dot"></span>Work in progress</span>
+  </div>
+  <div class="header-row">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-sym red">1</span>Click for what's confusing</span>
+      <span class="legend-item"><span class="legend-sym green">1</span>Click for the proposed fix</span>
+    </div>
+    <div class="header-links">
+      <a class="related-link" href="../service-version-policies/comparison.html">← Previous: Service version: Policies tab</a>
+    </div>
+  </div>
+</div>
+
+<section class="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">Summary</h2>
+  <table class="summary-table">
+    <thead>
+      <tr><th scope="col">Element</th><th scope="col">Current</th><th scope="col">Proposed</th><th scope="col">Why</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Shows the assets saved in this service version&#8217;s folder and its subfolders. Assets stored elsewhere don&#8217;t appear.</td><td class="why">Nothing says which assets the tab counts, so Tasks shows 0 though the endpoint runs a task.</td></tr>
+      <tr><td class="el">Heading</td><td class="cur">Asset Summary</td><td>Asset summary</td><td class="why">To match the other headings on the page, such as Service assets.</td></tr>
+      <tr><td class="el">Stat names</td><td class="cur">APISERVICEVERSION · APISERVICE</td><td>SERVICE VERSIONS · SERVICES</td><td class="why">They&#8217;re internal type names.</td></tr>
+      <tr><td class="el">Empty state</td><td class="cur">No assets yet · Once your asset is created, your assets will be displayed here</td><td>None in this service version&#8217;s folder.</td><td class="why">You don&#8217;t create assets on this tab.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
+      <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/workflows/service-asset-tab.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/workflows/service-asset-tab.html</a></td><td class="why">No link to the docs.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+        <div class="sv-head">
+            <span class="sv-back">‹</span>
+            <span class="sv-status">Unpublished</span>
+            <span class="sv-name">Hello World/ <span class="ver">0.1</span><span class="chev">⌄</span></span>
+            <span class="split-btn"><span>Edit version details</span><span class="caret">⌄</span></span>
+        </div>
+        <div class="sv-meta">
+          <div class="sv-desc">First version of Hello World</div>
+          <div class="sv-dates">
+            <div><div class="lbl caps">Last updated</div><div class="val">Dec 02, 2026 12:13:56 PM</div></div>
+            <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
+            <div><div class="lbl caps">Owner</div><div class="val">owner@example.com</div></div>
+          </div>
+        </div>
+        <div class="sv-fields">
+          <div><div class="lbl caps">Servers</div><div class="val">&nbsp;</div></div>
+          <div><div class="lbl caps">URL slug</div><div class="val">hello-world</div></div>
+          <div><div class="lbl caps">Tags</div><div class="val">&nbsp;</div></div>
+        </div>
+
+        <div id="block-tabs" style="position: relative;">
+          <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+          <div class="tabs"><span>Endpoints</span><span>Policies</span><span class="on">Assets</span><span>Subscriptions</span><span>Documentation</span></div>
+        </div>
+
+        <div class="as-h" id="block-summary" style="position: relative;"><div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>Asset Summary</div>
+        <div class="as-stats" id="block-names" style="position: relative;"><div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div><div><div class="n">0</div><div class="k">ACCOUNTS</div></div><div><div class="n">0</div><div class="k">FILES</div></div><div><div class="n">0</div><div class="k">TASKS</div></div><div><div class="n">0</div><div class="k">PIPELINES</div></div><div><div class="n">0</div><div class="k">SNAP PACKS</div></div><div><div class="n">0</div><div class="k">SNAPLEXES</div></div><div><div class="n">1</div><div class="k">ENDPOINTS</div></div><div><div class="n">0</div><div class="k">APISERVICEVERSION</div></div><div><div class="n">0</div><div class="k">APISERVICE</div></div><div><div class="n">0</div><div class="k">MCP SERVERS</div></div></div>
+
+        <div class="as-box" id="block-empty" style="position: relative;"><div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div><div class="t">Service assets</div><div class="empty"><div class="empty-t">No assets yet</div><div>Once your asset is created, your assets will be displayed here</div></div></div>
+        <div class="as-box"><div class="t">Endpoint assets</div><div class="empty"><div class="empty-t">No assets yet</div><div>Once your asset is created, your assets will be displayed here</div></div></div>
+
+        <p class="shot-note">A recreation of the page, with the owner name replaced and the ten stats wrapped onto two rows to fit.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <span class="stamp proposed-stamp">PROPOSED</span>
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page">
+        <div class="sv-head">
+            <span class="sv-back">‹</span>
+            <span class="sv-status">Unpublished</span>
+            <span class="sv-name">Hello World/ <span class="ver">0.1</span><span class="chev">⌄</span></span>
+            <span class="mb-wrap">
+              <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false"><span>Service and version actions</span><span class="mb-caret">⌄</span></button>
+              <div class="menu pop-menu" role="menu">
+                <div class="grp">Service</div>
+                <button class="item" type="button" role="menuitem">Edit service details</button>
+                <button class="item" type="button" role="menuitem">New version</button>
+                <button class="item" type="button" role="menuitem">Import new version</button>
+                <div class="grp">Service version</div>
+                <button class="item" type="button" role="menuitem">Edit version details</button>
+                <button class="item" type="button" role="menuitem">Duplicate version</button>
+                <button class="item" type="button" role="menuitem">Delete version</button>
+              </div>
+            </span>
+        </div>
+        <div class="sv-meta">
+          <div class="sv-desc">First version of Hello World</div>
+          <div class="sv-dates">
+            <div><div class="lbl caps">Last updated</div><div class="val">Dec 02, 2026 12:13:56 PM</div></div>
+            <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
+            <div><div class="lbl caps">Owner</div><div class="val">owner@example.com</div></div>
+          </div>
+        </div>
+        <div class="sv-fields">
+          <div><div class="lbl caps">Servers</div><div class="val none">None</div></div>
+          <div><div class="lbl caps">URL slug</div><div class="val">hello-world</div></div>
+          <div><div class="lbl caps">Tags</div><div class="val none">None</div></div>
+        </div>
+
+        <div id="prop-block-tabs" style="position: relative;">
+          <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
+          <div class="tabs"><span>Endpoints</span><span>Policies</span><span class="on">Assets</span><span>Subscriptions</span><span>Documentation</span></div>
+          <p class="tab-sub">Shows the assets saved in this service version&#8217;s folder and its subfolders. Assets stored elsewhere don&#8217;t appear. <a href="https://docs.snaplogic.com/api-m/workflows/service-asset-tab.html" target="_blank" rel="noopener">Learn more.</a></p>
+        </div>
+
+        <div class="as-h" id="prop-block-summary" style="position: relative;"><div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>Asset summary</div>
+        <div class="as-stats" id="prop-block-names" style="position: relative;"><div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div><div><div class="n">0</div><div class="k">ACCOUNTS</div></div><div><div class="n">0</div><div class="k">FILES</div></div><div><div class="n">0</div><div class="k">TASKS</div></div><div><div class="n">0</div><div class="k">PIPELINES</div></div><div><div class="n">0</div><div class="k">SNAP PACKS</div></div><div><div class="n">0</div><div class="k">SNAPLEXES</div></div><div><div class="n">1</div><div class="k">ENDPOINTS</div></div><div><div class="n">0</div><div class="k">SERVICE VERSIONS</div></div><div><div class="n">0</div><div class="k">SERVICES</div></div><div><div class="n">0</div><div class="k">MCP SERVERS</div></div></div>
+
+        <div class="as-box" id="prop-block-empty" style="position: relative;"><div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div><div class="t">Service assets</div><div class="empty"><div>None in this service version&#8217;s folder.</div></div></div>
+        <div class="as-box"><div class="t">Endpoint assets</div><div class="empty"><div>None in this service version&#8217;s folder.</div></div></div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="clean-view">
+  <h2>The proposed page, without the annotations</h2>
+  <p class="clean-sub">The same page as the right-hand column above, as a customer would meet it.</p>
+  <div class="clean-mount" id="clean-mount"></div>
+</div>
+
+<!-- Shared pin popover -->
+<div class="popover" id="popover">
+  <div class="popover-header" id="pop-header">
+    <div class="pin-label" id="pop-num">1</div>
+    <h3 id="pop-title"></h3>
+    <button class="close-btn" onclick="closePopover()">×</button>
+  </div>
+  <div class="popover-body">
+    <div class="popover-problem" id="pop-problem"></div>
+    <button class="popover-jump-btn" id="pop-jump-btn"></button>
+  </div>
+  <div class="popover-footer">
+    <span id="pop-counter"></span>
+    <div class="popover-nav">
+      <button id="btn-prev" onclick="navigate(-1)">← Prev</button>
+      <button id="btn-next" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const annotations = [
+  {
+    title: "Tasks shows 0, though the endpoint runs a task",
+    problem: "The tab counts only assets saved in the service version's folder, and nothing on it says so.",
+    fix: "Lead-in and Learn more link match the other tabs.",
+    section: "block-tabs",
+    propBlock: "prop-block-tabs"
+  },
+  {
+    title: "Asset Summary is the only title-case heading",
+    problem: "Every other heading on the version page uses sentence case, such as Service assets and Service policies.",
+    fix: "Sentence case.",
+    section: "block-summary",
+    propBlock: "prop-block-summary"
+  },
+  {
+    title: "APISERVICEVERSION and APISERVICE are internal type names",
+    problem: "Every other stat names its asset in plain words.",
+    fix: "Plain names, in the same caps as the other stats.",
+    section: "block-names",
+    propBlock: "prop-block-names"
+  },
+  {
+    title: "The empty state implies you create assets here",
+    problem: "You can create assets in Designer and Project Manager, but not on this tab.",
+    fix: "Says the folder has none.",
+    section: "block-empty",
+    propBlock: "prop-block-empty"
+  }
+];
+
+let current = null;
+let mode = 'red';
+
+function openPopover(n, e) {
+  if (e) e.stopPropagation();
+  mode = 'red';
+  current = n;
+  render();
+  clearHighlights();
+  const a = annotations[n - 1];
+  if (a.section) document.getElementById(a.section).classList.add('highlighted');
+  const pinEl = document.getElementById('pin-' + n);
+  pinEl.classList.add('active');
+  positionPopover(pinEl, document.getElementById('popover'));
+}
+
+function openGreenPopover(n, e) {
+  if (e) e.stopPropagation();
+  mode = 'green';
+  current = n;
+  render();
+  clearHighlights();
+  const a = annotations[n - 1];
+  if (a.propBlock) document.getElementById(a.propBlock).classList.add('prop-highlighted');
+  const pinEl = document.getElementById('green-pin-' + n);
+  pinEl.classList.add('active');
+  positionPopover(pinEl, document.getElementById('popover'));
+}
+
+// Open the pin named in the URL hash, so "Refer to pin N" lands on the pin itself.
+function openPinFromHash() {
+  const m = /^#(green-)?pin-(\d+)$/.exec(window.location.hash);
+  if (!m) return;
+  const n = Number(m[2]);
+  if (!(n >= 1 && n <= annotations.length)) return;
+  const pinEl = document.getElementById((m[1] || '') + 'pin-' + n);
+  if (!pinEl) return;
+  pinEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+  if (m[1]) openGreenPopover(n); else openPopover(n);
+}
+window.addEventListener('DOMContentLoaded', openPinFromHash);
+window.addEventListener('hashchange', openPinFromHash);
+
+function clearHighlights() {
+  document.querySelectorAll('.highlighted').forEach(s => s.classList.remove('highlighted'));
+  document.querySelectorAll('.prop-highlighted').forEach(s => s.classList.remove('prop-highlighted'));
+  document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+}
+
+function positionPopover(anchorEl, pop) {
+  pop.style.display = 'block';
+  const rect = anchorEl.getBoundingClientRect();
+  const margin = 8;
+  const popRect = pop.getBoundingClientRect();
+  let top = rect.bottom + margin;
+  if (top + popRect.height > window.innerHeight - margin) top = rect.top - popRect.height - margin;
+  top = Math.max(margin, Math.min(top, window.innerHeight - popRect.height - margin));
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+  pop.style.top = top + 'px';
+  pop.style.left = left + 'px';
+}
+
+function render() {
+  const a = annotations[current - 1];
+  const header = document.getElementById('pop-header');
+  const jumpBtn = document.getElementById('pop-jump-btn');
+  document.getElementById('pop-num').textContent = current;
+  document.getElementById('pop-title').textContent = a.title;
+
+  if (mode === 'red') {
+    header.classList.remove('green');
+    document.getElementById('pop-problem').textContent = a.problem;
+    jumpBtn.textContent = 'Refer to the proposed fix →';
+    jumpBtn.className = 'popover-jump-btn to-fix';
+    jumpBtn.onclick = function() { jumpTo('green', current); };
+    document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
+  } else {
+    header.classList.add('green');
+    document.getElementById('pop-problem').textContent = a.fix;
+    jumpBtn.textContent = '← Back to problem';
+    jumpBtn.className = 'popover-jump-btn to-problem';
+    jumpBtn.onclick = function() { jumpTo('red', current); };
+    document.getElementById('pop-counter').textContent = 'Fix ' + current + ' of ' + annotations.length;
+  }
+  document.getElementById('btn-prev').disabled = current === 1;
+  document.getElementById('btn-next').disabled = current === annotations.length;
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 1 || next > annotations.length) return;
+  if (mode === 'red') openPopover(next); else openGreenPopover(next);
+}
+
+function jumpTo(targetMode, n) {
+  closePopover();
+  const pinEl = document.getElementById((targetMode === 'green' ? 'green-pin-' : 'pin-') + n);
+  pinEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function() {
+    if (targetMode === 'green') openGreenPopover(n); else openPopover(n);
+  }, 300);
+}
+
+function closePopover() {
+  document.getElementById('popover').style.display = 'none';
+  clearHighlights();
+  current = null;
+}
+
+document.addEventListener('click', function(e) {
+  const pop = document.getElementById('popover');
+  if (pop.style.display === 'block' && !pop.contains(e.target) && !e.target.closest('.pin')) closePopover();
+});
+
+// Tooltips are fixed-position and placed here, so one near a page edge is
+// clamped into view rather than hanging off it.
+var tipTimer = null, tipOpen = null;
+
+function hideTooltip() {
+  clearTimeout(tipTimer);
+  if (tipOpen) { tipOpen.classList.remove('shown'); tipOpen = null; }
+}
+
+function placeTooltip(wrap) {
+  var tip = wrap.querySelector('.sl-tooltip');
+  if (!tip) return;
+  var t = wrap.getBoundingClientRect();
+  var m = 8;
+  tip.style.left = '0px';
+  tip.style.top = '0px';
+  var r = tip.getBoundingClientRect();
+  var left = t.left + t.width / 2 - r.width / 2;
+  left = Math.max(m, Math.min(left, window.innerWidth - r.width - m));
+  var top = t.bottom + 8;
+  if (top + r.height > window.innerHeight - m) top = t.top - r.height - 8;
+  tip.style.left = left + 'px';
+  tip.style.top = top + 'px';
+  tip.style.setProperty('--arrow-x', (t.left + t.width / 2 - left) + 'px');
+  tip.classList.add('shown');
+  tipOpen = tip;
+}
+
+function initTooltips(root) {
+  root.querySelectorAll('.sl-tooltip-wrap').forEach(function (wrap) {
+    wrap.addEventListener('mouseenter', function () {
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(function () { placeTooltip(wrap); }, 300);
+    });
+    wrap.addEventListener('focusin', function () { clearTimeout(tipTimer); placeTooltip(wrap); });
+    wrap.addEventListener('mouseleave', hideTooltip);
+    wrap.addEventListener('focusout', hideTooltip);
+  });
+}
+
+window.addEventListener('scroll', hideTooltip, true);
+window.addEventListener('resize', hideTooltip);
+
+// The clean copy is cloned from the proposed column, so the two can never drift.
+function mountCleanView() {
+  var src = document.getElementById('proposed-page');
+  var mount = document.getElementById('clean-mount');
+  if (!src || !mount) return;
+  var copy = src.cloneNode(true);
+  copy.querySelectorAll('.pin, .inset').forEach(function (el) { el.remove(); });
+  copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+  copy.removeAttribute('id');
+  mount.appendChild(copy);
+  initTooltips(mount);
+  initMenus(mount);
+}
+
+// Proposed menu buttons work, so the mockup shows the fix rather than describing it.
+function initMenus(root) {
+  root.querySelectorAll('.mb-wrap').forEach(function (wrap) {
+    var btn = wrap.querySelector('.menu-btn');
+    var menu = wrap.querySelector('.pop-menu');
+    function close() { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !wrap.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  });
+}
+
+initTooltips(document);
+initMenus(document);
+mountCleanView();
+
+</script>
+</body>
+</html>

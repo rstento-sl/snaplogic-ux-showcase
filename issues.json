@@ -1077,6 +1077,14 @@
         {
           "target": "Add service button",
           "callout": "The page's primary action sits in the filter row, attached to a list that might hold nothing."
+        },
+        {
+          "target": "Add service split button",
+          "callout": "From a spec hides behind the caret, though the docs recommend creating services from a spec."
+        },
+        {
+          "target": "Project folders",
+          "callout": "To find a service, customers dig through nested project folders."
         }
       ],
       "inAppHelp": true
@@ -1177,6 +1185,134 @@
         {
           "target": "Always use Catalog Rule checkbox",
           "callout": "Title case, and a reader has to infer what “always” means from inside one rule."
+        }
+      ]
+    },
+    {
+      "id": "issue-35",
+      "area": "APIM 3.0",
+      "title": "Service version: Endpoints tab",
+      "screen": "API Manager > Manage > Services Catalog > service version > Endpoints",
+      "page": "Service version: Endpoints",
+      "jira": "",
+      "severity": "Medium",
+      "category": "Content clarity / labeling",
+      "summary": "The Endpoints tab leaves fields blank, labels counts with bare icons, puts endpoint actions in the Add path menu, and has no lead-in or docs link.",
+      "mockups": {
+        "comparison": "apim-3/service-version-endpoints/comparison.html"
+      },
+      "annotations": [
+        {
+          "target": "Edit version details split button",
+          "callout": "Its other actions stay hidden until someone clicks the caret."
+        },
+        {
+          "target": "Servers and Tags",
+          "callout": "Blank, so they look like missing data."
+        },
+        {
+          "target": "Endpoints tab",
+          "callout": "No lead-in and no link to the docs."
+        },
+        {
+          "target": "Ungrouped dropdown",
+          "callout": "Doesn't say tags set the groups."
+        },
+        {
+          "target": "Warning and error counts",
+          "callout": "Icons with no labels."
+        },
+        {
+          "target": "Last 24 Hours heading",
+          "callout": "Covers path count and validation status, which aren't time-based."
+        },
+        {
+          "target": "N/A stats",
+          "callout": "Don't say there have been no calls."
+        },
+        {
+          "target": "Add path split button",
+          "callout": "Its menu holds the endpoint actions."
+        },
+        {
+          "target": "Endpoint Servers field",
+          "callout": "Same label as the header's Servers, so a reader can't tell it's an override."
+        }
+      ]
+    },
+    {
+      "id": "issue-36",
+      "area": "APIM 3.0",
+      "title": "Service version: Policies tab",
+      "screen": "API Manager > Manage > Services Catalog > service version > Policies",
+      "page": "Service version: Policies",
+      "jira": "",
+      "severity": "Medium",
+      "category": "Content clarity / labeling",
+      "summary": "The Policies tab shows rules from three levels without saying how they combine, and its icons, + tile, and crossed-out rules carry no labels or tooltips.",
+      "mockups": {
+        "comparison": "apim-3/service-version-policies/comparison.html"
+      },
+      "annotations": [
+        {
+          "target": "Policies tab",
+          "callout": "No lead-in or docs link to say what the blue and red rules mean."
+        },
+        {
+          "target": "Catalog rules in effect heading",
+          "callout": "A service or endpoint rule can override a catalog rule, so it isn't always in effect."
+        },
+        {
+          "target": "Catalog rules pencil",
+          "callout": "Opens the catalog policy with no tooltip to say so."
+        },
+        {
+          "target": "Catalog rules empty state",
+          "callout": "Says rules get created here; you create them in the catalog policy."
+        },
+        {
+          "target": "Trash icon on a service policy",
+          "callout": "Removes the policy from the service but reads as deleting it."
+        },
+        {
+          "target": "+ tile",
+          "callout": "No label."
+        },
+        {
+          "target": "Crossed-out rule",
+          "callout": "Doesn't say whether a catalog or an endpoint rule overrode it."
+        }
+      ]
+    },
+    {
+      "id": "issue-37",
+      "area": "APIM 3.0",
+      "title": "Service version: Assets tab",
+      "screen": "API Manager > Manage > Services Catalog > service version > Assets",
+      "page": "Service version: Assets",
+      "jira": "",
+      "severity": "Medium",
+      "category": "Content clarity / labeling",
+      "summary": "The Assets tab counts only assets in the service version's folder without saying so, so Tasks shows 0 for a service whose endpoint runs a task.",
+      "mockups": {
+        "comparison": "apim-3/service-version-assets/comparison.html"
+      },
+      "annotations": [
+        {
+          "target": "Assets tab",
+          "callout": "Nothing says the tab counts only assets in the service version's folder."
+        },
+        {
+          "target": "Asset Summary heading",
+          "callout": "The only title-case heading on the page."
+        },
+        {
+          "target": "APISERVICEVERSION and APISERVICE",
+          "callout": "Internal type names."
+        },
+        {
+          "target": "Empty states",
+          "callout": "Imply you create assets on this tab."
         }
       ]
     }

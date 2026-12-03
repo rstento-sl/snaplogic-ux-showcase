@@ -234,7 +234,8 @@
   #pin-1, #green-pin-1 { top: -14px; left: -14px; right: auto; }
   #green-pin-2 { top: -13px; left: -13px; right: auto; }
   #pin-3 { top: -14px; left: -14px; right: auto; }
-  #green-pin-4 { top: -13px; left: -13px; right: auto; }
+  #green-pin-3 { top: -13px; left: -13px; right: auto; }
+  #green-pin-4 { top: -12px; right: -12px; }
   /* Pin 5 marks the filter row and pin 6 the Add service button sitting in it,
      so they are level — parked at opposite ends of the same row. */
   #pin-5 { top: -11px; left: 2px; right: auto; }
@@ -466,7 +467,7 @@
       <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/concepts/service-catalog-tour.html</a></td><td class="why">No link to the docs.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">User assistance</th></tr>
       <tr><td class="el">Status tooltips</td><td class="cur">None</td><td>A definition on each of Public, Restricted, Private, Unpublished, and Testing</td><td class="why">Nothing defines the five statuses.</td></tr>
-      <tr><td class="el">Classic user tour</td><td class="cur">None</td><td>“Coming from Classic APIM?” Maps old terms to new and ends at the Migration Tool.</td><td class="why">Nothing maps Classic APIM terms to APIM 3.0.</td></tr>
+      <tr><td class="el">Classic user tour</td><td class="cur">None</td><td>“Coming from Classic APIM?” Maps old terms to new and ends at Migrate Classic to 3.0.</td><td class="why">Nothing maps Classic APIM terms to APIM 3.0.</td></tr>
       <tr><td class="el">New user tour</td><td class="cur">None</td><td>“New to API Management? Take a 2-minute tour.” What this page is, what a service is, what the counts mean, and a video.</td><td class="why">Nothing introduces the page to a new user.</td></tr>
     </tbody>
   </table>
@@ -634,15 +635,15 @@
     <button class="close-btn" onclick="closeInAppHelpPopover()">×</button>
   </div>
   <div class="popover-body">
-    <div class="popover-problem">This page is the first thing a user sees in API Management, and it explains nothing about what a service is or what to do first. A dismissible onboarding flow could orient a newcomer without adding permanent page copy — offered, not forced: “New to API Management? Take a 2-minute tour,” with <strong>Start tour</strong> and <strong>Not now</strong>.</div>
+    <div class="popover-problem">This page is the first thing a user sees in API Management, and it explains nothing about what a service is or what to do first. An optional tour could orient a newcomer without adding permanent page copy: “New to API Management? Take a 2-minute tour.”</div>
     <div class="popover-fix-label inapp-ua-label">Proposed steps</div>
     <ol class="inapp-ua-steps">
-      <li>What this page is — the Service catalog lists every service in your environment by name; filter by project to narrow the list.</li>
-      <li>What a service is — one API you manage in APIM 3.0: its versions, its policies, and who can call it.</li>
-      <li>What the counts mean — the row at the top totals your service versions by status, so you can see how many are still unpublished.</li>
-      <li>Watch the 90-second tour — a short video covering the same ground, for anyone who'd rather watch than read.</li>
+      <li>What this page is — the services you can access. Filter to narrow the list.</li>
+      <li>What a service is — a container for one or more versions of an API.</li>
+      <li>What the counts mean — your service versions, by status.</li>
+      <li>A 90-second video covering the same ground.</li>
     </ol>
-    <div class="ua-note">Someone who clicks “Not now” can start the tour later from the Resource Center or Launchpad.</div>
+    <div class="ua-note">Anyone who skips the tour can start it later from the Resource Center or Launchpad.</div>
   </div>
 </div>
 
@@ -658,7 +659,7 @@ const annotations = [
   {
     title: "Nothing connects APIM 3.0 to Classic APIM",
     problem: "A customer arriving from Classic APIM is fluent in Proxies, API versions, and subscriptions, and this page says service. Nothing maps the old vocabulary to the new, so they can't tell whether the page is empty or simply unfamiliar.",
-    fix: "Offer a short tour from the Resource Center, shown only to orgs with Classic APIM: “Coming from Classic APIM?” with Start tour and Not now. It maps old terms to new — Proxy to service, API version to service version — and ends at the Migration Tool. Living in the Resource Center means someone who skips it on day one can still find it on day three.",
+    fix: "A short “Coming from Classic APIM?” tour for environments with Classic APIM. It maps Proxy to service and API version to service version, and ends at Migrate Classic to 3.0. Anyone who skips it can start it later from the Resource Center.",
     section: "block-header",
     propBlock: "prop-block-onboard"
   },

@@ -710,7 +710,7 @@
           <div class="toggle-control">
             <div class="toggle-switch"><div class="knob"></div></div>
             Auto upgrade Snaplexes
-            <span class="info-icon">i<span class="tooltip">This setting applies to the entire environment.</span></span>
+            <span class="info-icon">i<span class="tooltip">This setting applies to the entire Environment.</span></span>
           </div>
         </div>
       </div>
@@ -805,14 +805,14 @@ const annotations = [
   },
   {
     title: "Auto upgrade Snaplexes toggle is easy to miss",
-    problem: "The toggle sits in a plain toolbar row below the fold of the page header, with no visual weight — easy to miss even though it applies to the entire environment.",
+    problem: "The toggle sits in a plain toolbar row below the fold of the page header, with no visual weight — easy to miss even though it applies to the entire Environment.",
     fix: "Move it into a highlighted banner above \"+ Add Groundplex,\" so it's one of the first things an admin sees on the page.",
     block: "block-auto-upgrade",
     propBlock: "prop-block-auto-upgrade"
   },
   {
     title: "Snaplex type shows an internal value, “sidekick,” instead of “Groundplex”",
-    problem: "The Type column shows “sidekick” for on-premises Snaplexes — a raw internal value that never appears anywhere in SnapLogic's own documentation. The docs describe exactly three types: Cloudplex, Groundplex, and AutoSync Snaplex. Admins have no way to know “sidekick” means Groundplex.",
+    problem: "The Type column shows “sidekick” for on-premises Snaplexes — a raw internal value that never appears anywhere in the SnapLogic documentation. The docs describe exactly three types: Cloudplex, Groundplex, and AutoSync Snaplex. Admins have no way to know “sidekick” means Groundplex.",
     fix: "“sidekick” is baked into the underlying code and isn't likely to change, so fix it at the display layer instead — show “Groundplex” in the Type column so it matches the term admins already know from the docs and the rest of the product.",
     block: "block-type-table",
     propBlock: "prop-block-type-table"

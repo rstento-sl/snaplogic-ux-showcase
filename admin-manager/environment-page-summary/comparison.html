@@ -476,7 +476,7 @@
       <div id="prop-block-header" class="pin-block green" style="position: relative;">
         <div class="pin green" id="green-pin-1" style="top: -8px; right: 0;" onclick="openGreenPopover(1, event)">1</div>
         <h1>Environment</h1>
-        <p class="intro-text">View environment details, configure the environment selector, view API limits, and configure Pattern catalog visibility. <a href="#">Learn more.</a></p>
+        <p class="intro-text">View Environment details, configure the Environment selector, view API limits, and configure Pattern catalog visibility. <a href="#">Learn more.</a></p>
         <div class="tabs">
           <div class="tab active">Environment details</div>
           <div class="tab">Environment tag</div>
@@ -487,7 +487,7 @@
 
       <div id="prop-block-tab-note" class="pin-block green" style="position: relative;">
         <div class="pin green" id="green-pin-2" style="top: -6px; right: 0;" onclick="openGreenPopover(2, event)">2</div>
-        <p class="tab-note">View your environment's ID, name, and type. <a href="#">Learn more.</a></p>
+        <p class="tab-note">View your Environment's ID, name, and type. <a href="#">Learn more.</a></p>
       </div>
 
       <div id="prop-block-env-id" class="pin-block green" style="position: relative;">
@@ -539,9 +539,9 @@
 
       <div id="prop-block-icon-color" class="pin-block green" style="position: relative;">
         <div class="pin green" id="green-pin-6" style="top: -6px; right: 0;" onclick="openGreenPopover(6, event)">6</div>
-        <div class="field-label">Icon &amp; color</div>
+        <div class="field-label">Icon and color</div>
         <div class="tag-dropdown"><span>None</span><span>⌄</span></div>
-        <p class="icon-color-note">This icon and color appear next to your environment name in the environment selector at the top of the app.</p>
+        <p class="icon-color-note">This icon and color appear next to your Environment name in the Environment selector at the top of the app.</p>
       </div>
 
       <button class="btn-save">Save</button>
@@ -576,14 +576,14 @@ const annotations = [
   {
     title: "No summary explains what this page is for",
     problem: "The page shows “Environment” and four tabs — Environment details, Environment tag, API limits, Pattern catalog — with no text explaining what the tabs are for. Admins have to click into each tab just to find out what it does.",
-    fix: "Add a one-sentence intro above the tabs that names what each tab covers — “View environment details, configure the environment selector, view API limits, and configure Pattern catalog visibility.” — with a Learn more link for detail, the same pattern used on other Admin Manager pages.",
+    fix: "Add a one-sentence intro above the tabs that names what each tab covers — “View Environment details, configure the Environment selector, view API limits, and configure Pattern catalog visibility.” — with a Learn more link for detail, the same pattern used on other Admin Manager pages.",
     block: "block-header",
     propBlock: "prop-block-header"
   },
   {
     title: "“Read-only” note makes the whole tab sound uneditable",
     problem: "The note under the tabs says “Read-only attributes for identification include a unique ID, name, and type” — but it never mentions the Environment description field below, which admins can actually edit. Leading with “read-only” makes the entire tab sound uneditable.",
-    fix: "Reword to “View your environment's ID, name, and type” — phrased in parallel with the intro sentence above the tabs (“View environment details, configure the environment selector...”), and accurate once the unused description field is removed (see the next pin).",
+    fix: "Reword to “View your Environment's ID, name, and type” — phrased in parallel with the intro sentence above the tabs (“View Environment details, configure the Environment selector...”), and accurate after you remove the unused description field (refer to the next pin).",
     block: "block-tab-note",
     propBlock: "prop-block-tab-note"
   },
@@ -596,14 +596,14 @@ const annotations = [
   },
   {
     title: "Environment description doesn't appear to be used anywhere",
-    problem: "Admins can type a description and save it, but nothing in the product ever displays it — not this page, not the environment selector, nowhere. A field that quietly goes nowhere is very confusing for users, who have no way to know it's a dead end.",
+    problem: "Admins can type a description and save it, but nothing in the product ever displays it — not this page, not the Environment selector, nowhere. A field that quietly goes nowhere is very confusing for users, who have no way to know it's a dead end.",
     fix: "Remove the Environment description field. Only keep what actually shows up somewhere.",
     block: "block-env-desc",
     propBlock: "prop-block-env-desc"
   },
   {
     title: "Tag isn't used anywhere in the product either",
-    problem: "Same issue as the description field: admins can name a custom tag and save it, but that name is never displayed anywhere — including the environment selector, which only ever reads the icon and color, never the tag name.",
+    problem: "Same issue as the description field: admins can name a custom tag and save it, but that name is never displayed anywhere — including the Environment selector, which only ever reads the icon and color, never the tag name.",
     fix: "Remove the Tag field. Only keep what actually shows up somewhere.",
     block: "block-tag-name",
     propBlock: "prop-block-tag-name"
@@ -611,7 +611,7 @@ const annotations = [
   {
     title: "Icon & color gives no indication of where it will appear",
     problem: "Nothing on this tab says what the icon and color are for or where admins will see them — they have to pick something and guess.",
-    fix: "Add a note: “This icon and color appear next to your environment name in the environment selector at the top of the app.”",
+    fix: "Add a note: “This icon and color appear next to your Environment name in the Environment selector at the top of the app.”",
     block: "block-icon-color",
     propBlock: "prop-block-icon-color"
   }

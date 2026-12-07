@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Snap Packs page doesn't explain what Distribution is or that a version override replaces the environment default</title>
+<title>Snap Packs page doesn't explain what Distribution is or that a version override replaces the Environment default</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -269,7 +269,7 @@
   </div>
   <div class="issue-heading">
     <span class="ticket-chip">Unreported issue 23</span>
-    <h1>Snap Packs page doesn't explain what Distribution is or that a version override replaces the environment default</h1>
+    <h1>Snap Packs page doesn't explain what Distribution is or that a version override replaces the Environment default</h1>
   </div>
 </div>
 
@@ -360,8 +360,8 @@
         <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
         <div class="pin green" id="green-pin-2" style="right: 26px;" onclick="openGreenPopover(2, event)">2</div>
         <h1 class="page-title">Snap Packs</h1>
-        <p class="intro-text" style="margin-bottom: 12px;">Set environment Snap Pack usage, view distributions associated with GA and non-GA Snaplexes, or override the default version for individual Snap Packs.</p>
-        <div class="usage-note">Distribution determines the set of available Snap Pack builds for GA and non-GA Snaplexes. The Usage setting picks the default within that set. A per-Snap-Pack version override takes precedence over both. The version a Snaplex uses also depends on whether execution is invoked from a task or in Designer.</div>
+        <p class="intro-text" style="margin-bottom: 12px;">Set Environment Snap Pack usage, view distributions associated with GA and non-GA Snaplexes, or override the default version for individual Snap Packs.</p>
+        <div class="usage-note">Distribution determines the set of available Snap Pack builds for GA and non-GA Snaplexes. The Usage setting picks the default in that set. A per-Snap-Pack version override takes precedence over both. The version a Snaplex uses also depends on whether a task or Designer runs the pipeline.</div>
         <div class="inapp-ua-badge" style="margin-top: 8px;" onclick="openInAppHelpPopover(event)">💡 In-app UA</div>
       </div>
 
@@ -370,7 +370,7 @@
         <div id="prop-block-usage-text" class="pin-block green">
           <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
           <div class="pin green" id="green-pin-4" style="right: 26px;" onclick="openGreenPopover(4, event)">4</div>
-          <div class="usage-text">Select the environment default: Stable for production, Latest for development. <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">This sets the default Snap Pack versions used by Snaplexes. Overriding a Snap Pack's version in the table below replaces this default for that Snap Pack.</span></span> <a href="#">Learn more.</a></div>
+          <div class="usage-text">Select the Environment default: Stable for production, Latest for development. <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">This sets the default Snap Pack versions used by Snaplexes. Overriding a Snap Pack's version in the table below replaces this default for that Snap Pack.</span></span> <a href="#">Learn more.</a></div>
         </div>
         <div class="select-input"><span>Latest</span><span class="arrow">⌄</span></div>
         <button class="btn-save" disabled>Save</button>
@@ -390,7 +390,7 @@
         </div>
         <div class="filter-dropdown"><span>New</span><span class="arrow">⌄</span></div>
       </div>
-      <div class="usage-text" style="margin: 2px 0 16px;">Filter to show default Snap Pack versions for GA or non-GA Snaplexes. <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">New shows the default builds for GA Snaplexes; Old shows the default builds for non-GA Snaplexes. If any Snaplex in the environment is non-GA, all Snaplexes use the old builds when you run a pipeline in Designer.</span></span></div>
+      <div class="usage-text" style="margin: 2px 0 16px;">Filter to show default Snap Pack versions for GA or non-GA Snaplexes. <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">New shows the default builds for GA Snaplexes; Old shows the default builds for non-GA Snaplexes. If any Snaplex in the Environment is non-GA, all Snaplexes use the old builds when you run a pipeline in Designer.</span></span></div>
 
       <table class="data-table">
         <thead>
@@ -460,8 +460,8 @@
     <div class="inapp-ua-label">PROPOSED STEPS</div>
     <ol class="inapp-ua-steps">
       <li>Highlight Distribution and explain it sets the pool of available Snap Pack builds for GA and non-GA Snaplexes.</li>
-      <li>Highlight the Usage setting and explain it picks the default build within that pool.</li>
-      <li>Highlight a per-Snap-Pack override in the table and explain it takes precedence over both — and that execution context (task vs. Designer) also affects which version actually runs.</li>
+      <li>Highlight the Usage setting and explain it picks the default build in that pool.</li>
+      <li>Highlight a per-Snap-Pack override in the table and explain it takes precedence over both, and that run context (task versus Designer) also affects which version actually runs.</li>
     </ol>
   </div>
 </div>
@@ -471,14 +471,14 @@ const annotations = [
   {
     title: "The page doesn't explain what these controls do or how they relate",
     problem: "There's no intro text on the page — nothing explains what the Usage setting, Distribution, and per-Snap-Pack version override do, or how they relate to each other. Admins have to infer it from the UI alone.",
-    fixHtml: "Add an intro paragraph stating the page's purpose: “Set environment Snap Pack usage, view distributions associated with GA and non-GA Snaplexes, or override the default version for individual Snap Packs.”",
+    fixHtml: "Add an intro paragraph stating the page's purpose: “Set Environment Snap Pack usage, view distributions associated with GA and non-GA Snaplexes, or override the default version for individual Snap Packs.”",
     block: "block-title",
     propBlock: "prop-block-title"
   },
   {
-    title: "Nothing explains how Distribution, Usage setting, and per-Snap-Pack override relate, or that task vs. Designer execution changes the version used",
-    problem: "The page treats Distribution, Usage setting, and the per-Snap-Pack version override as three unrelated controls, with no explanation of how they combine to determine which Snap Pack build actually runs — or that execution context (task vs. Designer) also affects the outcome.",
-    fixHtml: "Add a note stating the precedence and the execution-context dependency: “Distribution determines the set of available Snap Pack builds for GA and non-GA Snaplexes. The Usage setting picks the default within that set. A per-Snap-Pack version override takes precedence over both. The version a Snaplex uses also depends on whether execution is invoked from a task or in Designer.”",
+    title: "Nothing explains how Distribution, Usage setting, and per-Snap-Pack override relate, or that running from a task or Designer changes the version used",
+    problem: "The page treats Distribution, Usage setting, and the per-Snap-Pack version override as three unrelated controls, with no explanation of how they combine to determine which Snap Pack build actually runs — or that run context (task versus Designer) also affects the outcome.",
+    fixHtml: "Add a note stating the precedence and the run-context dependency: “Distribution determines the set of available Snap Pack builds for GA and non-GA Snaplexes. The Usage setting picks the default in that set. A per-Snap-Pack version override takes precedence over both. The version a Snaplex uses also depends on whether a task or Designer runs the pipeline.”",
     block: "block-title",
     propBlock: "prop-block-title"
   },
@@ -490,22 +490,22 @@ const annotations = [
     propBlock: "prop-block-usage-text"
   },
   {
-    title: "Nothing says which environment type should use Stable vs. Latest, or that overriding replaces the default",
-    problem: "The label explains what Latest and Stable technically are, but not which environment type should pick which, and nothing on the page says that overriding a Snap Pack's version in the table replaces this default for that Snap Pack.",
-    fixHtml: "State the environment guidance directly in the label: “Select the environment default: Stable for production, Latest for development.” Add a tooltip covering the purpose and the override relationship: “This sets the default Snap Pack versions used by Snaplexes. Overriding a Snap Pack's version in the table below replaces this default for that Snap Pack.”",
+    title: "Nothing says which Environment type should use Stable vs. Latest, or that overriding replaces the default",
+    problem: "The label explains what Latest and Stable technically are, but not which Environment type should pick which, and nothing on the page says that overriding a Snap Pack's version in the table replaces this default for that Snap Pack.",
+    fixHtml: "State the Environment guidance directly in the label: “Select the Environment default: Stable for production, Latest for development.” Add a tooltip covering the purpose and the override relationship: “This sets the default Snap Pack versions used by Snaplexes. Overriding a Snap Pack's version in the table below replaces this default for that Snap Pack.”",
     block: "block-usage-text",
     propBlock: "prop-block-usage-text"
   },
   {
     title: "A non-GA Snaplex silently downgrades every pipeline's Snap Pack builds, and Distribution doesn't explain New/Old at all",
-    problem: "Distribution has no explanatory copy at all — nothing says New shows the default builds for GA Snaplexes and Old shows the default builds for non-GA Snaplexes. Worse, if any Snaplex in the environment is still non-GA, all Snaplexes silently use the Snap Pack's old builds when a pipeline runs in Designer — an environment-wide side effect from a single non-GA Snaplex, with no warning anywhere on the page.",
-    fixHtml: "Add microcopy under the Distribution control: “Filter to show default Snap Pack versions for GA or non-GA Snaplexes.” Add a tooltip explaining New vs. Old and disclosing the cascading behavior: “New shows the default builds for GA Snaplexes; Old shows the default builds for non-GA Snaplexes. If any Snaplex in the environment is non-GA, all Snaplexes use the old builds when you run a pipeline in Designer.”",
+    problem: "Distribution has no explanatory copy at all — nothing says New shows the default builds for GA Snaplexes and Old shows the default builds for non-GA Snaplexes. Worse, if any Snaplex in the Environment is still non-GA, all Snaplexes silently use the Snap Pack's old builds when a pipeline runs in Designer — an Environment-wide side effect from a single non-GA Snaplex, with no warning anywhere on the page.",
+    fixHtml: "Add microcopy under the Distribution control: “Filter to show default Snap Pack versions for GA or non-GA Snaplexes.” Add a tooltip explaining New vs. Old and disclosing the cascading behavior: “New shows the default builds for GA Snaplexes; Old shows the default builds for non-GA Snaplexes. If any Snaplex in the Environment is non-GA, all Snaplexes use the old builds when you run a pipeline in Designer.”",
     block: "block-dist",
     propBlock: "prop-block-dist"
   },
   {
     title: "Open question: should overriding a Snap Pack version tell admins to consult Support first?",
-    problem: "SnapLogic's own docs say to consult Support before overriding a Snap Pack version in this table, but nothing in the product surfaces that guidance today.",
+    problem: "The SnapLogic docs say to consult Support before overriding a Snap Pack version in this table, but nothing in the product surfaces that guidance today.",
     fixHtml: "No fix drafted yet — pending an answer to the open question below.<span class=\"reviewer-question\">Open question for reviewers: docs say to consult Support before overriding a Snap Pack version — please confirm that guidance is still accurate before we decide whether, and how, to surface it here.</span>",
     block: "block-version",
     propBlock: "prop-block-version"

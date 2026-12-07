@@ -408,7 +408,7 @@
             <div class="type-text">
               <div class="type-title">Team account</div>
               <div class="type-desc">Shared and managed by multiple people to create, edit, and run integrations.</div>
-              <div class="type-note">One or more members are designated as maintainers. Team accounts have a User role.</div>
+              <div class="type-note">One or more members act as maintainers. Team accounts have a User role.</div>
             </div>
             <div class="access-cols">
               <div class="access-item yes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>App access</div>
@@ -425,7 +425,7 @@
             <div class="type-text">
               <div class="type-title">Service account</div>
               <div class="type-desc">Run integrations using APIs.</div>
-              <div class="type-note">Can't sign in through the UI — use for API-driven integrations only.</div>
+              <div class="type-note">Can't log in through the UI. Use for API-driven integrations only.</div>
             </div>
             <div class="access-cols">
               <div class="access-item no"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>App access</div>
@@ -466,14 +466,14 @@ const annotations = [
   {
     title: "User and Team accounts look identical except for one vague line",
     problem: "Both show the same App access and API access checkmarks and both start with “Create, edit and run integrations.” The only difference is “Shared and managed by multiple people,” which doesn't say what that actually means day to day.",
-    fix: "Show what actually differs directly under the description: one or more members are designated as maintainers, and Team accounts have a User role.",
+    fix: "Show what actually differs directly under the description: one or more members act as maintainers, and Team accounts have a User role.",
     block: "block-user-team",
     propBlock: "prop-block-user-team"
   },
   {
     title: "The type with a real restriction has the least explanation",
     problem: "Service account is the only type with an actual capability cut (no App access), but it's the one card with no info icon — Team, whose difference is just wording, gets one and Service doesn't.",
-    fix: "Show the same kind of note for Service account, directly under its description: “Can't sign in through the UI — use for API-driven integrations only.”",
+    fix: "Show the same kind of note for Service account, directly under its description: “Can't log in through the UI. Use for API-driven integrations only.”",
     block: "block-service",
     propBlock: "prop-block-service"
   }

@@ -53,13 +53,13 @@
     {
       "id": "issue-03",
       "area": "Admin Manager",
-      "title": "SnapGPT settings don't show which controls depend on the master toggle",
+      "title": "SnapGPT settings don't show which controls depend on Enable SnapGPT",
       "screen": "Admin Manager > Application Settings > SnapGPT",
       "jira": "",
       "unreportedLabel": "Unreported issue 02",
       "severity": "High",
       "category": "Content clarity / labeling",
-      "summary": "Four toggles and a dropdown sit under a master switch with no grouping to show what depends on it, and one toggle's description contradicts the phrasing pattern of the rest.",
+      "summary": "Four toggles and a dropdown sit under the Enable SnapGPT toggle with no grouping to show what depends on it, and one toggle's description contradicts the phrasing pattern of the rest.",
       "mockups": {
         "comparison": "admin-manager/snapgpt-settings/comparison.html"
       },
@@ -134,7 +134,7 @@
       "unreportedLabel": "Unreported issue 05",
       "severity": "High",
       "category": "Content clarity / labeling",
-      "summary": "The page intro only describes the Versions tab, a single toggle requires an unnecessary Save step, and nothing explains how the environment default Snap Pack version relates to each pipeline's own version.",
+      "summary": "The page intro only describes the Versions tab, a single toggle requires an unnecessary Save step, and nothing explains how the Environment default Snap Pack version relates to each pipeline's own version.",
       "mockups": {
         "comparison": "admin-manager/autosync/comparison.html"
       },
@@ -191,7 +191,7 @@
         },
         {
           "target": "Save behavior",
-          "callout": "This page auto-saves on selection with no confirmation, unlike other Admin Manager pages that use an explicit Save button — users may wonder if their change took effect."
+          "callout": "This page auto-saves on selection with no confirmation, unlike other Admin Manager pages that use an explicit Save button — users might wonder if their change took effect."
         }
       ],
       "page": "Asset catalog"
@@ -228,7 +228,7 @@
           "No indication that this is a two-pass workflow requiring the user to leave and return",
           "The page acts as both source (copy values out) and destination (paste metadata back) with no explanation of either role",
           "Users attempt to upload IdP metadata before the IdP app exists, because they cannot yet have the metadata",
-          "The Download file button (SnapLogic's own metadata, unrelated to the IdP's file) stays disabled until after the user uploads the IdP's metadata"
+          "The Download file button (the SnapLogic metadata, unrelated to the IdP's file) stays disabled until after the user uploads the IdP's metadata"
         ]
       },
       "proposed_fix": {
@@ -237,7 +237,7 @@
           {
             "step": 1,
             "heading": "Copy SnapLogic values for your identity provider",
-            "body": "Copy the values below and use them to create a SAML application in your identity provider (Okta, Azure AD, etc.). Then return to this page to complete Step 2.",
+            "body": "Copy the values below and use them to create a SAML application in your identity provider, such as Okta or Microsoft Entra ID. Then return to this page to complete Step 2.",
             "elements": [
               "Entity ID (with copy button)",
               "Reply URL (with copy button)",
@@ -257,7 +257,7 @@
         ]
       },
       "interactive_candidate": true,
-      "interactive_description": "Mini mock showing the two-pass flow: Step 1 (copy values) → tooltip or modal saying 'Now go configure your IdP and return' → Step 2 (upload metadata) becomes active",
+      "interactive_description": "Mini mock showing the two-pass flow: Step 1 (copy values) → tooltip or dialog saying 'Now go configure your IdP and return' → Step 2 (upload metadata) becomes active",
       "screenshots": {
         "before": "admin-manager/sso-config/screenshots/before.png",
         "after": "admin-manager/sso-config/screenshots/after.png"
@@ -281,7 +281,7 @@
         },
         {
           "target": "Download file button",
-          "callout": "Downloads SnapLogic's own metadata, unrelated to the IdP's file — but stays disabled until after the user uploads that IdP file anyway."
+          "callout": "Downloads the SnapLogic metadata, unrelated to the IdP's file — but stays disabled until after the user uploads that IdP file anyway."
         }
       ],
       "page": "Authentication",
@@ -340,7 +340,7 @@
         },
         {
           "target": "Role change confirmation dialog",
-          "callout": "Changing a role to Env admin opens a dialog that says \"this user\" instead of naming them, giving no way to catch a wrong-row click before confirming."
+          "callout": "Changing a role to Environment admin opens a dialog that says \"this user\" instead of naming them, giving no way to catch a wrong-row click before confirming."
         },
         {
           "target": "Groups column",
@@ -524,7 +524,7 @@
       "unreportedLabel": "Unreported issue 15",
       "severity": "High",
       "category": "Information architecture / sequencing",
-      "summary": "The Edit group heading gives no indication this is an edit dialog, adding a user to a group requires a save inside the Add users modal and a second save on the Edit group dialog (or the change is silently lost), and the modal itself looks and behaves differently from the account-creation dialogs elsewhere in Admin Manager.",
+      "summary": "The Edit group heading gives no indication this is an edit dialog, adding a user to a group requires a save inside the Add users dialog and a second save on the Edit group dialog (or the change is silently lost), and the Add users dialog itself looks and behaves differently from the account-creation dialogs elsewhere in Admin Manager.",
       "mockups": {
         "comparison": "admin-manager/edit-group-dialog/comparison.html"
       },
@@ -535,11 +535,11 @@
         },
         {
           "target": "Member search and Add users",
-          "callout": "The \"Search users by email or name\" box and \"+ Add users\" link sit side by side but do unrelated things — search only filters existing members, while \"+ Add users\" is the only way to add someone new. The modal it opens also looks and behaves differently from the account-creation dialogs, and its trigger is a plain text link rather than a button."
+          "callout": "The \"Search users by email or name\" box and \"+ Add users\" link sit side by side but do unrelated things — search only filters existing members, while \"+ Add users\" is the only way to add someone new. The dialog it opens also looks and behaves differently from the account-creation dialogs, and its trigger is a plain text link rather than a button."
         },
         {
           "target": "Save behavior",
-          "callout": "Adding a user requires clicking Save inside the Add users modal, then clicking Save again in this dialog — skip the second Save and the added user is lost, with no warning that this is required."
+          "callout": "Adding a user requires clicking Save inside the Add users dialog, then clicking Save again in this dialog — skip the second Save and the added user is lost, with no warning that this is required."
         }
       ],
       "page": "Groups"
@@ -607,7 +607,7 @@
       "unreportedLabel": "Unreported issue 18",
       "severity": "Medium",
       "category": "Content clarity / labeling",
-      "summary": "The Environment page shows four tabs with no summary explaining what an environment is, a misleading \"Read-only\" note, an Environment ID with no context or copy button, and both the Environment description and Tag fields are dead ends — neither is ever displayed anywhere in the product.",
+      "summary": "The Environment page shows four tabs with no summary explaining what an Environment is, a misleading \"Read-only\" note, an Environment ID with no context or copy button, and both the Environment description and Tag fields are dead ends — neither is ever displayed anywhere in the product.",
       "mockups": {
         "comparison": "admin-manager/environment-page-summary/comparison.html"
       },
@@ -626,11 +626,11 @@
         },
         {
           "target": "Environment description field",
-          "callout": "Admins can type a description and save it, but nothing in the product ever displays it — not this page, not the environment selector, nowhere. A field that quietly goes nowhere is very confusing for users, who have no way to know it's a dead end."
+          "callout": "Admins can type a description and save it, but nothing in the product ever displays it — not this page, not the Environment selector, nowhere. A field that quietly goes nowhere is very confusing for users, who have no way to know it's a dead end."
         },
         {
           "target": "Tag field",
-          "callout": "Same issue as the description field: admins can name a custom tag and save it, but that name is never displayed anywhere — including the environment selector, which only ever reads the icon and color, never the tag name."
+          "callout": "Same issue as the description field: admins can name a custom tag and save it, but that name is never displayed anywhere — including the Environment selector, which only ever reads the icon and color, never the tag name."
         },
         {
           "target": "Icon & color field",
@@ -660,11 +660,11 @@
         },
         {
           "target": "Auto upgrade Snaplexes toggle",
-          "callout": "The toggle sits in a plain toolbar row below the fold of the page header, with no visual weight — easy to miss even though it applies to the entire environment."
+          "callout": "The toggle sits in a plain toolbar row below the fold of the page header, with no visual weight — easy to miss even though it applies to the entire Environment."
         },
         {
           "target": "Snaplex Type column",
-          "callout": "The Type column shows \"sidekick\" for on-premises Snaplexes — a raw internal value that never appears anywhere in SnapLogic's own documentation. The docs describe exactly three types: Cloudplex, Groundplex, and AutoSync Snaplex. Admins have no way to know \"sidekick\" means Groundplex."
+          "callout": "The Type column shows \"sidekick\" for on-premises Snaplexes — a raw internal value that never appears anywhere in the SnapLogic documentation. The docs describe exactly three types: Cloudplex, Groundplex, and AutoSync Snaplex. Admins have no way to know \"sidekick\" means Groundplex."
         }
       ]
     },
@@ -713,11 +713,11 @@
         },
         {
           "target": "Add Snaplex dialog Load balancer field",
-          "callout": "If left blank, Triggered Tasks run through the Control Plane's cloud URL instead of the Snaplex — the path SnapLogic's own APIM best-practices doc warns against, requiring the Snaplex or an Alternative URL instead. Nothing on this field discloses that."
+          "callout": "If left blank, Triggered Tasks run through the control plane's cloud URL instead of the Snaplex — the path the SnapLogic APIM best-practices doc warns against, requiring the Snaplex or an Alternative URL instead. Nothing on this field discloses that."
         },
         {
           "target": "Add Snaplex dialog Ultra load balancer field",
-          "callout": "If left blank, no run URL is ever set for Ultra Tasks — unlike the plain Load balancer field, there's no fallback. Ultra Tasks will fail to execute, with no warning on the field that this is a requirement."
+          "callout": "If left blank, no run URL is ever set for Ultra Tasks — unlike the plain Load balancer field, there's no fallback. Ultra Tasks can't run, and nothing on the field warns that it's required."
         },
         {
           "target": "Add Snaplex dialog notification fields",
@@ -788,7 +788,7 @@
         },
         {
           "target": "Azure Base URL and Authorized scopes fields",
-          "callout": "Both fields are the same for every Azure customer per SnapLogic's docs, yet they're empty — Authorized scopes means typing an exact GUID string by hand. GitLab's equivalent fixed fields come pre-filled."
+          "callout": "Both fields are the same for every Azure customer according to the SnapLogic docs, yet they're empty — Authorized scopes means typing an exact GUID string by hand. GitLab's equivalent fixed fields come pre-filled."
         },
         {
           "target": "GitLab cloud Namespaces field",
@@ -806,32 +806,32 @@
       "severity": "Low",
       "category": "Content clarity / labeling",
       "page": "Custom privacy notice",
-      "summary": "The Privacy notice page URL field gives no indication of the format it expects, even though SnapLogic's own docs confirm the real product validates it (must start with http, https, or www). The liability disclaimer below it is a real legal commitment but is styled as small italic grey fine print, easy to skip past.",
+      "summary": "The Privacy notice page URL field gives no indication of the format it expects, even though the SnapLogic docs confirm the real product validates it (must start with http, https, or www). The liability disclaimer below it is a real legal commitment but is styled as small italic gray fine print, easy to skip past.",
       "mockups": {
         "comparison": "admin-manager/custom-privacy-notice/comparison.html"
       },
       "annotations": [
         {
           "target": "Privacy notice page URL field",
-          "callout": "The field accepts a URL but gives no indication of the format it expects. SnapLogic's own docs confirm the real product validates this — a valid URL must start with http, https, or www — and shows explicit success or error messages after Save. None of that is hinted at here; admins only learn the rule by getting it wrong first."
+          "callout": "The field accepts a URL but gives no indication of the format it expects. The SnapLogic docs confirm the real product validates this — a valid URL must start with http, https, or www — and shows explicit success or error messages after Save. None of that is hinted at here; admins only learn the rule by getting it wrong first."
         },
         {
           "target": "Liability disclaimer",
-          "callout": "The disclaimer confirms the admin is an authorized representative of their org and that the org \"assumes full responsibility\" and \"will bear all liabilities\" for the submitted URL — a real legal commitment. But it's styled as small italic grey text, the same visual weight as a caption."
+          "callout": "The disclaimer confirms the admin is an authorized representative of their org and that the org \"assumes full responsibility\" and \"will bear all liabilities\" for the submitted URL — a real legal commitment. But it's styled as small italic gray text, the same visual weight as a caption."
         }
       ]
     },
     {
       "id": "issue-24",
       "area": "Admin Manager",
-      "title": "Snap Packs page doesn't explain what Distribution is or that a version override replaces the environment default",
+      "title": "Snap Packs page doesn't explain what Distribution is or that a version override replaces the Environment default",
       "screen": "Admin Manager > Subscriptions > Snap Packs",
       "jira": "",
       "unreportedLabel": "Unreported issue 23",
       "severity": "Medium",
       "category": "Content clarity / labeling",
       "page": "Snap Packs",
-      "summary": "Overriding a Snap Pack's version in the table replaces the environment-wide default for that Snap Pack, but nothing on the page says so — and SnapLogic's own docs' warning to consult Support before overriding isn't reflected in the product either.",
+      "summary": "Overriding a Snap Pack's version in the table replaces the Environment-wide default for that Snap Pack, but nothing on the page says so — and the warning in the SnapLogic docs to consult Support before overriding isn't reflected in the product either.",
       "mockups": {
         "comparison": "admin-manager/snap-packs/comparison.html"
       },
@@ -842,7 +842,7 @@
         },
         {
           "target": "Page title",
-          "callout": "The page treats Distribution, Usage setting, and per-Snap-Pack override as three unrelated controls, with no explanation of how they combine — or that task vs. Designer execution also affects which version runs."
+          "callout": "The page treats Distribution, Usage setting, and per-Snap-Pack override as three unrelated controls, with no explanation of how they combine — or that run context (task versus Designer) also affects which version runs."
         },
         {
           "target": "Usage setting label",
@@ -850,15 +850,15 @@
         },
         {
           "target": "Usage setting label",
-          "callout": "The label explains what Latest and Stable technically are, but not which environment type should pick which, and nothing on the page says that overriding a Snap Pack's version replaces this default for that Snap Pack."
+          "callout": "The label explains what Latest and Stable technically are, but not which Environment type should pick which, and nothing on the page says that overriding a Snap Pack's version replaces this default for that Snap Pack."
         },
         {
           "target": "Distribution label",
-          "callout": "Distribution has no explanatory copy at all, and if any Snaplex in the environment is still non-GA, all Snaplexes silently use the Snap Pack's old builds when a pipeline runs in Designer — with no warning anywhere on the page."
+          "callout": "Distribution has no explanatory copy at all, and if any Snaplex in the Environment is still non-GA, all Snaplexes silently use the Snap Pack's old builds when a pipeline runs in Designer — with no warning anywhere on the page."
         },
         {
           "target": "Version column",
-          "callout": "SnapLogic's own docs say to consult Support before overriding a Snap Pack version in this table, but nothing in the product surfaces that guidance today — open question for reviewers on whether that's still accurate."
+          "callout": "The SnapLogic docs say to consult Support before overriding a Snap Pack version in this table, but nothing in the product surfaces that guidance today — open question for reviewers on whether that's still accurate."
         }
       ],
       "inAppHelp": true
@@ -873,7 +873,7 @@
       "severity": "High",
       "category": "Content clarity / labeling",
       "page": "Password expiration",
-      "summary": "The left nav item reads \"Password expiry\" — British English, and a mismatch with the page's own \"Password expiration\" title. Expiration period defaults to 0 with no indication that means passwords never expire, and Expire all passwords silently skips SSO users and out-of-scope environments while burying the manual, per-account reset work it creates for service accounts.",
+      "summary": "The left nav item reads \"Password expiry\" — British English, and a mismatch with the page's own \"Password expiration\" title. Expiration period defaults to 0 with no indication that means passwords never expire, and Expire all passwords silently skips SSO users and out-of-scope Environments while burying the manual, per-account reset work it creates for service accounts.",
       "mockups": {
         "comparison": "admin-manager/password-expiration/comparison.html",
         "possibleBug": "admin-manager/password-expiration/possible-bug.html"
@@ -893,11 +893,11 @@
         },
         {
           "target": "Expire all passwords button",
-          "callout": "Expire all passwords also expires every service account's credentials, but since they can't log in, their creating admin has to manually reset each one and update the dependent app — none of that is disclosed before confirming."
+          "callout": "Expire all passwords also expires every service account's credentials, but because they can't log in, their creating admin has to manually reset each one and update the dependent app — none of that is disclosed before confirming."
         },
         {
           "target": "Expire all passwords button",
-          "callout": "Expire all passwords sounds like it resets everyone's password, but it silently skips SSO users entirely, and also skips users whose accounts span environments you don't administer — none of this is disclosed on the page."
+          "callout": "Expire all passwords sounds like it resets everyone's password, but it silently skips SSO users entirely, and also skips users whose accounts span Environments you don't administer — none of this is disclosed on the page."
         }
       ]
     },
@@ -941,18 +941,18 @@
       "severity": "Medium",
       "category": "Content clarity / labeling",
       "page": "Email encryption",
-      "summary": "The intro omits a real prerequisite (setting up encryption with the email provider) and gives no link to Global user settings, the toggle's helper text only explains disabling, and the page disappears entirely for environments not subscribed to Enhanced Email Encryption instead of surfacing an upsell opportunity.",
+      "summary": "The intro omits a real prerequisite (setting up encryption with the email provider) and gives no link to Global user settings, the toggle's helper text only explains disabling, and the page disappears entirely for Environments not subscribed to Enhanced Email Encryption instead of surfacing an upsell opportunity.",
       "mockups": {
         "comparison": "admin-manager/email-encryption/comparison.html"
       },
       "annotations": [
         {
           "target": "Page title",
-          "callout": "SnapLogic's docs confirm Admin Manager only includes this page in environments subscribed to Enhanced Email Encryption — but that means the feature is invisible rather than discoverable. An admin in an unsubscribed environment has no way to learn this capability exists."
+          "callout": "The SnapLogic docs confirm Admin Manager only includes this page in Environments subscribed to Enhanced Email Encryption — but that means the feature is invisible rather than discoverable. An admin in an unsubscribed Environment has no way to learn this capability exists."
         },
         {
           "target": "Intro text",
-          "callout": "The intro tells users to upload a public key in their Global user settings, but skips a real prerequisite confirmed in SnapLogic's docs: users must first set up encryption with their own email provider. There's also no link to Global user settings — just a description of where to go."
+          "callout": "The intro tells users to upload a public key in their Global user settings, but skips a real prerequisite confirmed in the SnapLogic docs: users must first set up encryption with their own email provider. There's also no link to Global user settings — just a description of where to go."
         },
         {
           "target": "Enable email encryption toggle",
@@ -985,7 +985,7 @@
         },
         {
           "target": "CORS allowlist intro",
-          "callout": "The intro text says domains must be added \"through SnapLogic Support,\" but the UI below it is fully self-service — filling in a domain and clicking Add domain, then Save, works immediately with no Support ticket required. The same stale claim is repeated in SnapLogic's external docs."
+          "callout": "The intro text says domains must be added \"through SnapLogic Support,\" but the UI below it is fully self-service — filling in a domain and clicking Add domain, then Save, works immediately with no Support ticket required. The same stale claim is repeated in the SnapLogic docs."
         },
         {
           "target": "CORS domain field",
@@ -993,7 +993,7 @@
         },
         {
           "target": "Groundplex node conflict warning",
-          "callout": "Removing an IP range can shut down a live Groundplex node after a one-day grace period, but the modal that warns about it — which only appears when an existing node falls outside the new range — just says affected nodes will be \"refused access\" and pipelines \"disconnected.\" It never mentions the 24-hour grace period, or that clicking Disconnect is what actually starts that countdown."
+          "callout": "Removing an IP range can shut down a live Groundplex node after a one-day grace period, but the dialog that warns about it — which only appears when an existing node falls outside the new range — just says affected nodes will be \"refused access\" and pipelines \"disconnected.\" It never mentions the 24-hour grace period, or that clicking Disconnect is what actually starts that countdown."
         }
       ]
     },
@@ -1026,7 +1026,7 @@
         },
         {
           "target": "Refresh button and pending-approval text",
-          "callout": "The button reads \"Click here to refresh\" — baking the click instruction into the label instead of just naming the action. The paragraph above it also leads with the goal instead of the status. Proposed: rename the button \"Refresh status\" and reword the paragraph to \"The connection has been submitted. AWS must approve it before it becomes active.\""
+          "callout": "The button reads \"Click here to refresh\" — baking the click instruction into the label instead of just naming the action. The paragraph above it also leads with the goal instead of the status. Proposed: rename the button \"Refresh status\" and reword the paragraph to \"Connection submitted. AWS must approve it before it becomes active.\""
         },
         {
           "target": "Connection validation step (pending approval)",
@@ -1072,7 +1072,7 @@
         },
         {
           "target": "Filter row",
-          "callout": "The grey filters resemble a disabled control, so people don't try them."
+          "callout": "The gray filters resemble a disabled control, so people don't try them."
         },
         {
           "target": "Add service button",
@@ -1080,7 +1080,7 @@
         },
         {
           "target": "Add service split button",
-          "callout": "From a spec hides behind the caret, though the docs recommend creating services from a spec."
+          "callout": "The specification option hides behind the caret, though the docs recommend creating services from a specification."
         },
         {
           "target": "Project folders",
@@ -1106,31 +1106,27 @@
       "annotations": [
         {
           "target": "Toolbar name",
-          "callout": "The toolbar and a Classic APIM nav item share one name, so the nav item they can click opens Classic APIM, taking their focus away from the new UI."
-        },
-        {
-          "target": "Migration Tool",
-          "callout": "Sits between APIM 3.0 and Classic APIM, and the name never says what it moves or where."
+          "callout": "The toolbar and the first Classic page are both named API Manager, and the nav item opens Classic APIM."
         },
         {
           "target": "Migration placement",
-          "callout": "Migration sits between the two versions, so it reads as part of whichever group a customer takes it to belong to."
+          "callout": "In the middle of the nav, it reads as part of whichever version it seems closest to."
         },
         {
           "target": "Classic API Management heading",
-          "callout": "Nothing says whether Classic APIM still serves live traffic, or what migrating changes."
+          "callout": "Nothing says whether Classic API Versions and Proxies keep handling calls after migration."
         },
         {
           "target": "Collapsed nav — labels",
-          "callout": "Collapsed, every label disappears and hovering an icon produces no tooltip."
+          "callout": "Collapsed, the icons have no names and no tooltips."
         },
         {
           "target": "Collapsed nav — group headings",
-          "callout": "The headings become hairlines, so the line between APIM 3.0 and Classic goes unnamed."
+          "callout": "The headings become thin lines, so nothing separates APIM 3.0 from Classic."
         },
         {
           "target": "Collapsed nav — icons",
-          "callout": "The two catalog icons share one outline and the three Classic icons share another, so you navigate from memory."
+          "callout": "The two catalog icons share one outline and the three Classic icons share another, so customers navigate by position."
         }
       ]
     },
@@ -1304,7 +1300,7 @@
         },
         {
           "target": "Asset Summary heading",
-          "callout": "The only title-case heading on the page."
+          "callout": "Title case, unlike the other headings on the version page."
         },
         {
           "target": "APISERVICEVERSION and APISERVICE",

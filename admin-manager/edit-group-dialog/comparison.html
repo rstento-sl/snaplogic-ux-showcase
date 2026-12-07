@@ -378,7 +378,7 @@
             <div class="block">
               <div class="field-label">Group name</div>
               <div class="field-input disabled">00001TestGroup</div>
-              <div class="field-help">The group name cannot be changed.</div>
+              <div class="field-help">You can't change the group name.</div>
             </div>
             <div class="block" style="margin-bottom: 0;">
               <div class="field-label">Description <span style="color: var(--dim); font-weight: 400;">(Optional)</span></div>
@@ -509,15 +509,15 @@ const annotations = [
   },
   {
     title: "Member search and Add users look like two ways to do the same thing",
-    problem: "The \"Search users by email or name\" box and \"+ Add users\" link sit side by side, but they do unrelated things: the search box only filters the group's existing members, while \"+ Add users\" is the only way to add someone new. The \"Add users\" modal it opens also looks and behaves differently from the account-creation dialogs elsewhere in Admin Manager (different chrome, spacing, button styling), and its trigger is a plain text link rather than a button, unlike the primary \"+ New user\" button on the Users page. Try opening \"+ Add users\" here to see the mismatch.",
-    fix: "Move member search to sit directly above the list it filters, separate from \"+ Add users.\" Style the \"+ Add users\" trigger as a filled button matching the Users page's \"+ New user\" button. Restyle the Add users modal to match the account-creation dialogs' visual language (header treatment, spacing, buttons) instead of its current one-off look.",
+    problem: "The \"Search users by email or name\" box and \"+ Add users\" link sit side by side, but they do unrelated things: the search box only filters the group's existing members, while \"+ Add users\" is the only way to add someone new. The \"Add users\" dialog it opens also looks and behaves differently from the account-creation dialogs elsewhere in Admin Manager (different chrome, spacing, button styling), and its trigger is a plain text link rather than a button, unlike the primary \"+ New user\" button on the Users page. Try opening \"+ Add users\" here to see the mismatch.",
+    fix: "Move member search to sit directly above the list it filters, separate from \"+ Add users.\" Style the \"+ Add users\" trigger as a filled button matching the Users page's \"+ New user\" button. Restyle the Add users dialog to match the account-creation dialogs' visual language (header treatment, spacing, buttons) instead of its current one-off look.",
     block: "block-toolbar",
     propBlock: "prop-block-toolbar"
   },
   {
     title: "Adding a user requires two separate saves",
-    problem: "Adding a user requires clicking Save inside the \"Add users\" modal, then clicking Save again in this dialog. If you skip the second Save, the added user isn't actually saved to the group — nothing warns you this is required. Try adding a user above: it shows as unsaved until you also click Save down here.",
-    fix: "Make the modal's Save action final — once a user is added via the modal, persist it immediately rather than requiring a second save on the parent dialog. Reserve this dialog's Save/Cancel for changes made directly here, like Description. Try adding a user above: it's saved immediately, and Save only lights up if you edit Description.",
+    problem: "Adding a user requires clicking Save inside the \"Add users\" dialog, then clicking Save again in this dialog. If you skip the second Save, the added user isn't actually saved to the group — nothing warns you this is required. Try adding a user above: it shows as unsaved until you also click Save down here.",
+    fix: "Make the Add users dialog's Save action final — when an admin adds a user in that dialog, save the change immediately instead of requiring a second save in the Edit group dialog. Reserve this dialog's Save/Cancel for changes made directly here, like Description. Try adding a user above: it's saved immediately, and Save only lights up if you edit Description.",
     block: "block-save",
     propBlock: "prop-block-save"
   }

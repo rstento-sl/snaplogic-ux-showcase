@@ -490,7 +490,7 @@ const annotations = [
   {
     title: "Access sentence mentions a role team accounts can never have, and \"app access\" is never explained",
     problem: "“Users with app access also have access to APIs, Monitor and Admin Manager (if they are an Environment admin)” references Environment admin, but team accounts are always locked to the User role — that clause can never apply here and only adds confusion. \"App access\" itself is never defined — it really means Designer access, and AutoSync isn't available without it, but the flat checkbox list below doesn't show that dependency.",
-    fix: "Drop the Admin Manager/Environment admin clause, since it can never apply to a team account: “Users with Designer access can also access APIs and Monitor.” Indent AutoSync beneath Designer in the checkbox list to show that AutoSync depends on it.",
+    fix: "Drop the Admin Manager/Environment admin clause, because it can never apply to a team account: “Users with Designer access can also access APIs and Monitor.” Indent AutoSync beneath Designer in the checkbox list to show that AutoSync depends on it.",
     block: "block-access",
     propBlock: "prop-block-access"
   }

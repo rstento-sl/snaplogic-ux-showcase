@@ -409,7 +409,7 @@
 
       <div id="prop-block-intro" class="pin-block green">
         <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
-        <p class="intro-text">Configure whether users in this environment can enable the encryption of emails they receive from SnapLogic. To enable encryption, users must first set up encryption with their email provider, then upload their public key in their <a href="#">Global user settings</a>. <a href="https://docs.snaplogic.com/admin-manager/email-encryption.html" target="_blank" rel="noopener">Learn more.</a></p>
+        <p class="intro-text">Configure whether users in this Environment can enable the encryption of emails they receive from SnapLogic. To enable encryption, users must first set up encryption with their email provider, then upload their public key in their <a href="#">Global user settings</a>. <a href="https://docs.snaplogic.com/admin-manager/email-encryption.html" target="_blank" rel="noopener">Learn more.</a></p>
       </div>
 
       <div id="prop-block-toggle" class="pin-block green">
@@ -453,15 +453,15 @@
 <script>
 const annotations = [
   {
-    title: "The page disappears entirely for unsubscribed environments, with no discoverability or upsell",
-    problem: "SnapLogic's docs confirm Admin Manager only includes this page in environments subscribed to Enhanced Email Encryption — but that means the feature is invisible rather than discoverable. An admin in an unsubscribed environment has no way to learn this capability exists.",
-    fixHtml: "Keep the page visible for unsubscribed environments, with the toggle greyed out and disabled, and a line explaining why: “This environment isn't subscribed to Enhanced Email Encryption.”<span class=\"reviewer-question\">Open question for reviewers: what's the right call to action here — contact sales, an in-app upgrade flow, something else? Flagging the upsell opportunity without asserting the mechanism, since it's unclear how upgrade requests are actually routed today.</span>",
+    title: "The page disappears entirely for unsubscribed Environments, with no discoverability or upsell",
+    problem: "The SnapLogic docs confirm Admin Manager only includes this page in Environments subscribed to Enhanced Email Encryption — but that means the feature is invisible rather than discoverable. An admin in an unsubscribed Environment has no way to learn this capability exists.",
+    fixHtml: "Keep the page visible for unsubscribed Environments, with the toggle grayed out and disabled, and a line explaining why: “This Environment isn't subscribed to Enhanced Email Encryption.”<span class=\"reviewer-question\">Open question for reviewers: what's the right call to action here — contact sales, an in-app upgrade flow, something else? Flagging the upsell opportunity without asserting the mechanism, because it's unclear how upgrade requests are actually routed today.</span>",
     block: "block-title",
     propBlock: "prop-block-title"
   },
   {
     title: "Intro skips a real prerequisite step, and gives no link to where users go",
-    problem: "The intro tells users to upload a public key in their Global user settings, but skips a real prerequisite confirmed in SnapLogic's docs: users must first set up encryption with their own email provider. There's also no link to Global user settings — just a description of where to go.",
+    problem: "The intro tells users to upload a public key in their Global user settings, but skips a real prerequisite confirmed in the SnapLogic docs: users must first set up encryption with their own email provider. There's also no link to Global user settings — just a description of where to go.",
     fixHtml: "Add the missing prerequisite step to the intro, and link directly to Global user settings instead of just naming it.",
     block: "block-intro",
     propBlock: "prop-block-intro"
@@ -608,7 +608,7 @@ function setSubscriptionState(state) {
   if (state === 'unsubscribed') {
     toggleRow.classList.add('disabled');
     toggleSwitch.classList.add('disabled');
-    toggleHelper.innerHTML = 'This environment isn\'t subscribed to Enhanced Email Encryption.';
+    toggleHelper.innerHTML = 'This Environment isn\'t subscribed to Enhanced Email Encryption.';
     btnUnsub.classList.add('active');
     btnSub.classList.remove('active');
   } else {

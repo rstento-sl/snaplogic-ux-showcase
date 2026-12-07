@@ -637,7 +637,7 @@
       <div id="prop-block-tabs" style="position: relative;">
         <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
         <h1>Authentication</h1>
-        <p class="intro-text" style="margin-bottom: 12px;">Configure SSO for platform login or JWT for API authentication, instead of the default Basic auth.</p>
+        <p class="intro-text" style="margin-bottom: 12px;">By default, the SnapLogic Platform login and public API requests require basic auth.</p>
         <div class="tabs">
           <div class="tab active">SSO</div>
           <div class="tab">JWT</div>
@@ -656,13 +656,13 @@
           <div class="step-number">1</div>
           <div class="step-header-text">
             <h2>Copy SnapLogic values for your identity provider</h2>
-            <p>Copy the values below and use them to create a SAML application in your identity provider (Okta, Azure AD, etc.). Then return to this page to complete Step 2.</p>
+            <p>Copy the values below and use them to create a SAML application in your identity provider, such as Okta or Microsoft Entra ID. Then return to this page to complete Step 2.</p>
           </div>
         </div>
         <div class="step-body">
           <div id="prop-block-download" style="position: relative;">
             <div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>
-            <p class="alt-option">Some identity providers accept a metadata file. If yours does, download and upload it — no need to copy individual values. <a class="inline-learn-more" href="https://docs.snaplogic.com/admin-manager/create-idp-integration.html" target="_blank" rel="noopener">Learn more.</a></p>
+            <p class="alt-option">Some identity providers accept a metadata file. If yours does, download and upload it instead of copying individual values. <a class="inline-learn-more" href="https://docs.snaplogic.com/admin-manager/create-idp-integration.html" target="_blank" rel="noopener">Learn more.</a></p>
             <button class="download-btn">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
               Download metadata file
@@ -773,11 +773,11 @@
     <button class="close-btn" onclick="closeInAppHelpPopover()">×</button>
   </div>
   <div class="popover-body">
-    <div class="popover-problem">This leave-and-return, multi-step task could be clarified to users by providing an In-app User Assistance checklist that walks users through the setup.</div>
+    <div class="popover-problem">Users leave this page partway through setup and come back later. An in-app checklist could walk them through each step and show where they left off.</div>
     <div class="popover-fix-label inapp-ua-label">PROPOSED STEPS</div>
     <ol class="inapp-ua-steps">
       <li>Download the SnapLogic metadata file (or copy the Entity ID, Reply URL, and Logout URL individually).</li>
-      <li>Log into your IdP and create a SAML application by providing the values from step one.</li>
+      <li>Log in to your IdP and create a SAML application by providing the values from step one.</li>
       <li>Download the resulting IdP metadata file.</li>
       <li>Upload the IdP metadata file.</li>
     </ol>
@@ -789,7 +789,7 @@ const annotations = [
   {
     title: "Tabs don't explain what SSO vs. JWT are each for",
     problem: "Nothing above the tabs explains that one is for login and one is for API authentication.",
-    fix: "Lead with what needs authentication and when this page is relevant: “By default, the SnapLogic Platform login and public API requests require Basic auth. You can optionally configure SSO for platform login and JWT for authenticating API requests.”",
+    fix: "Lead with what needs authentication and when this page is relevant: “By default, the SnapLogic Platform login and public API requests require basic auth.”",
     section: "block-tabs",
     propBlock: "prop-block-tabs"
   },
@@ -816,7 +816,7 @@ const annotations = [
   },
   {
     title: "“Download file” is disabled until after the user uploads the IdP's metadata — backward from what it does",
-    problem: "This button downloads SnapLogic's own SAML SP metadata (an XML bundle of the same Entity ID, Reply URL, and Logout URL shown above), which the user gives to their IdP. It has nothing to do with the IdP's metadata. But the button stays disabled until the user has already uploaded that IdP metadata file — the opposite of the order these two files are actually needed in.",
+    problem: "This button downloads the SnapLogic SAML SP metadata (an XML bundle of the same Entity ID, Reply URL, and Logout URL shown above), which the user gives to their IdP. It has nothing to do with the IdP's metadata. But the button stays disabled until the user has already uploaded that IdP metadata file — the opposite of the order these two files are actually needed in.",
     fix: "Enable this option from the start, as an alternative to copying the individual values — not gated on anything the user hasn't done yet.",
     section: "section-C",
     propBlock: "prop-block-download"

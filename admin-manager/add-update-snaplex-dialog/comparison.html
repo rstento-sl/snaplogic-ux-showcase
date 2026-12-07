@@ -936,7 +936,7 @@
         <div id="prop-block-add-dialog-environment" class="pin-block green">
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
           <div class="field-group">
-            <div class="field-label">Runtime environment ID <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">A component of the Groundplex runtime path, which is shared by all of its nodes.</span></span></div>
+            <div class="field-label">Runtime environment ID <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">A component of the Groundplex runtime path, which all of its nodes share.</span></span></div>
             <input class="field-input" readonly>
           </div>
         </div>
@@ -953,7 +953,7 @@
         <div id="prop-block-select-project" class="pin-block green" style="flex: 1 1 100%;">
           <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
           <div class="field-group" style="flex: 1 1 100%;">
-            <div class="field-label">Select project <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Select the shared folder to allow access to all users. Select a Project to limit access to users who have permissions for that Project.</span></span></div>
+            <div class="field-label">Select project <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Select the shared folder to allow access to all users. Select a project to limit access to users who have permissions for that project.</span></span></div>
             <div class="git-dropdown-static"><span></span><span class="arrow">⌄</span></div>
           </div>
         </div>
@@ -967,7 +967,7 @@
         <div id="prop-block-load-balancer" class="pin-block green" style="flex: 1 1 100%;">
           <div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>
           <div class="field-group" style="flex: 1 1 100%;">
-            <div class="field-label">Load balancer <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">If left blank, Triggered Tasks run through the Control Plane's cloud URL instead of your Snaplex. For APIM, SnapLogic's best practices require the Snaplex or an Alternative URL — set this field to avoid the cloud URL. Example: https://&lt;groundplex-load-balancer&gt;.com</span></span></div>
+            <div class="field-label">Load balancer <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">If left blank, Triggered Tasks run through the control plane's cloud URL instead of your Snaplex. For APIM, SnapLogic best practices require the Snaplex or an Alternative URL. Set this field to avoid the cloud URL. Example: https://&lt;groundplex-load-balancer&gt;.com</span></span></div>
             <input class="field-input" readonly>
           </div>
         </div>
@@ -977,7 +977,7 @@
         <div id="prop-block-ultra-load-balancer" class="pin-block green" style="flex: 1 1 100%;">
           <div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>
           <div class="field-group" style="flex: 1 1 100%;">
-            <div class="field-label">Ultra load balancer <span class="required-badge">Required for Ultra Tasks</span> <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Required for Ultra Tasks. If left blank, no run URL is set and Ultra Tasks will fail to execute.</span></span></div>
+            <div class="field-label">Ultra load balancer <span class="required-badge">Required for Ultra Tasks</span> <span class="sl-tooltip-wrap" tabindex="0"><span class="sl-tooltip-trigger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg></span><span class="sl-tooltip">Required for Ultra Tasks. If you leave it blank, Ultra Tasks have no run URL and can't run.</span></span></div>
             <input class="field-input" readonly>
           </div>
         </div>
@@ -1217,8 +1217,8 @@
     <div class="inapp-ua-label">PROPOSED STEPS</div>
     <ol class="inapp-ua-steps">
       <li>On Settings, point out Runtime environment ID and explain that renaming it after nodes are running breaks their binding.</li>
-      <li>Point out Load balancer and Ultra load balancer, and explain what happens if each is left blank — Triggered Tasks fall back to the Control Plane's cloud URL, and Ultra Tasks fail to execute.</li>
-      <li>Show where the Groundplex notification fields (Emails, Slack channels, Slack users) actually get used, since nothing else on the page shows that.</li>
+      <li>Point out Load balancer and Ultra load balancer, and explain what happens if each is left blank: Triggered Tasks fall back to the control plane's cloud URL, and Ultra Tasks can't run.</li>
+      <li>Show what the Groundplex notification fields (Emails, Slack channels, Slack users) do, because nothing else on the page shows that.</li>
     </ol>
   </div>
 </div>
@@ -1242,7 +1242,7 @@ const annotations = [
   {
     title: "\"Select project\" field has no explanation of its access impact",
     problem: "If the admin selects a Project instead of shared, only users with permissions for that Project can use the Groundplex — the dropdown gives no indication of this.",
-    fix: "Add a tooltip: \"Select the shared folder to allow access to all users. Select a Project to limit access to users who have permissions for that Project.\"",
+    fix: "Add a tooltip: \"Select the shared folder to allow access to all users. Select a project to limit access to users who have permissions for that project.\"",
     block: "block-select-project",
     propBlock: "prop-block-select-project"
   },
@@ -1276,15 +1276,15 @@ const annotations = [
   },
   {
     title: "\"Load balancer\" field doesn't explain what happens if left blank",
-    problem: "If left blank, Triggered Tasks run through the Control Plane's cloud URL instead of the Snaplex — the path SnapLogic's own APIM best-practices doc warns against, requiring the Snaplex or an Alternative URL instead. Nothing on this field discloses that.",
-    fix: "Add a tooltip: \"If left blank, Triggered Tasks run through the Control Plane's cloud URL instead of your Snaplex. For APIM, SnapLogic's best practices require the Snaplex or an Alternative URL — set this field to avoid the cloud URL. Example: https://<groundplex-load-balancer>.com\"",
+    problem: "If left blank, Triggered Tasks run through the control plane's cloud URL instead of the Snaplex — the path the SnapLogic APIM best-practices doc warns against, requiring the Snaplex or an Alternative URL instead. Nothing on this field discloses that.",
+    fix: "Add a tooltip: \"If left blank, Triggered Tasks run through the control plane's cloud URL instead of your Snaplex. For APIM, SnapLogic best practices require the Snaplex or an Alternative URL. Set this field to avoid the cloud URL. Example: https://<groundplex-load-balancer>.com\"",
     block: "block-load-balancer",
     propBlock: "prop-block-load-balancer"
   },
   {
     title: "\"Ultra load balancer\" field doesn't warn that leaving it blank breaks Ultra Tasks",
-    problem: "If left blank, no run URL is ever set for Ultra Tasks — unlike the plain Load balancer field, there's no fallback. Ultra Tasks will fail to execute, with no warning on the field that this is a requirement.",
-    fix: "Label the field \"Ultra load balancer (required for Ultra Tasks)\" so the requirement is visible without hovering, and add a tooltip: \"Required for Ultra Tasks. If left blank, no run URL is set and Ultra Tasks will fail to execute.\"",
+    problem: "If left blank, no run URL is ever set for Ultra Tasks — unlike the plain Load balancer field, there's no fallback. Ultra Tasks can't run, and nothing on the field warns that it's required.",
+    fix: "Label the field \"Ultra load balancer (required for Ultra Tasks)\" so the requirement is visible without hovering, and add a tooltip: \"Required for Ultra Tasks. If you leave it blank, Ultra Tasks have no run URL and can't run.\"",
     block: "block-ultra-load-balancer",
     propBlock: "prop-block-ultra-load-balancer"
   },
@@ -1305,7 +1305,7 @@ const annotations = [
   {
     title: "Every tab shows the same intro text instead of tab-specific copy",
     problem: "\"Create a Groundplex to run your pipelines in a self-managed Snaplex\" appears identically on Settings, Logging, Node properties, and Node proxies. It describes the dialog as a whole, not what any individual tab configures — on Logging, for example, it says nothing about log levels, file size, or backup counts.",
-    fix: "Write intro text specific to what each tab actually configures, e.g. \"Configure log verbosity, file size, and backup retention for this Groundplex\" on the Logging tab.",
+    fix: "Write intro text specific to what each tab actually configures, such as \"Configure log verbosity, file size, and backup retention for this Groundplex\" on the Logging tab.",
     block: "block-intro-logging",
     propBlock: "prop-block-intro-logging"
   },

@@ -470,7 +470,7 @@ const annotations = [
   {
     title: "Access sentence has a dangling conditional, and \"app access\" is never explained",
     problem: "“Users with app access also have access to APIs, Monitor and Admin Manager (if they are an Environment admin)” reads as if Admin Manager access is an add-on for some users, but Role is either User or Environment admin, not both — the conditional doesn't match how Role actually works. \"App access\" itself is never defined — it really means Designer access, and AutoSync isn't available without it, but the flat checkbox list below doesn't show that dependency.",
-    fix: "Drop the Admin Manager/Environment admin clause, since Role already determines Admin Manager access separately: “Users with Designer access can also use APIs and Monitor.” Indent AutoSync beneath Designer in the checkbox list to show that AutoSync depends on it.",
+    fix: "Drop the Admin Manager/Environment admin clause, because Role already determines Admin Manager access separately: “Users with Designer access can also use APIs and Monitor.” Indent AutoSync beneath Designer in the checkbox list to show that AutoSync depends on it.",
     block: "block-access-intro",
     propBlock: "prop-block-access-intro"
   },

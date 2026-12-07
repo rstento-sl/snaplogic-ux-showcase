@@ -622,7 +622,7 @@
                 <td><span class="type-cell"><svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="7" width="16" height="12" rx="2"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>Service account</span></td>
                 <td class="name-cell">svc-pipeline-01</td>
                 <td class="email-cell">svc-pipeline-01@example.com</td>
-                <td><select class="role-select" disabled><option selected>User</option><option>Env admin</option></select></td>
+                <td><select class="role-select" disabled><option selected>User</option><option>Environment admin</option></select></td>
                 <td>API only</td>
                 <td class="groups-count">-</td>
                 <td>Feb 10, 2025</td>
@@ -637,7 +637,7 @@
                 <td><span class="type-cell"><svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>User account</span></td>
                 <td class="name-cell">Jordan Lee</td>
                 <td class="email-cell">jlee@example.com</td>
-                <td><select class="role-select" disabled><option>User</option><option selected>Env admin</option></select></td>
+                <td><select class="role-select" disabled><option>User</option><option selected>Environment admin</option></select></td>
                 <td>Designer</td>
                 <td>
                   <span class="groups-link" onclick="toggleGroups(event, this, 'QA Automation')">1</span>
@@ -658,7 +658,7 @@
                 <td>
                   <select class="role-select" id="priya-role" onchange="onRoleChange(this)">
                     <option value="user" selected>User</option>
-                    <option value="admin">Env admin</option>
+                    <option value="admin">Environment admin</option>
                   </select>
                   <span class="saved-tag" id="priya-saved">Saved</span>
                 </td>
@@ -676,7 +676,7 @@
                 <td><span class="type-cell"><svg class="type-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>User account</span></td>
                 <td class="name-cell">Sam Okafor</td>
                 <td class="email-cell">sokafor+test@example.com</td>
-                <td><select class="role-select" disabled><option selected>User</option><option>Env admin</option></select></td>
+                <td><select class="role-select" disabled><option selected>User</option><option>Environment admin</option></select></td>
                 <td>All apps</td>
                 <td>
                   <span class="groups-link" onclick="toggleGroups(event, this, 'Support, QA Automation')">2</span>
@@ -697,11 +697,11 @@
 
         <div class="role-modal-overlay" id="role-modal">
           <div class="dialog-mock">
-            <h3>Are you sure you want to give admin rights to <span id="modal-user-name">Priya Nair</span>?</h3>
-            <p>They will gain the ability to configure the environment and to view all assets.</p>
+            <h3>Give admin rights to <span id="modal-user-name">Priya Nair</span>?</h3>
+            <p>They can then configure the Environment and view all assets.</p>
             <div class="dialog-actions">
               <button class="btn-outline" onclick="cancelRoleChange()">Cancel</button>
-              <button class="btn-filled" onclick="confirmRoleChange()">Confirm</button>
+              <button class="btn-filled" onclick="confirmRoleChange()">Give admin rights</button>
             </div>
           </div>
         </div>
@@ -736,14 +736,14 @@ const annotations = [
   {
     title: "Type icons have no label",
     problem: "The Type column shows a user or service-account icon with no text and no tooltip. The Type filter menu already uses text labels for the same values, but the table itself only shows the icon.",
-    fix: "Show the label next to each icon, using the same text already used in the Type filter (e.g., “User account,” “Service account”) — instead of a tooltip, which requires an extra hover to discover.",
+    fix: "Show the label next to each icon, using the same text already used in the Type filter (such as “User account” and “Service account”) — instead of a tooltip, which requires an extra hover to discover.",
     block: "block-type",
     propBlock: "prop-block-table"
   },
   {
     title: "Confirmation dialog doesn't name the user",
-    problem: "Changing a role to Env admin opens a dialog that says “this user” instead of naming them. In a dense, unsorted table it's easy to click the wrong row, and the generic wording gives no way to catch that before confirming.",
-    fix: "Name the specific user in the dialog, e.g., “Are you sure you want to give admin rights to Priya Nair?”",
+    problem: "Changing a role to Environment admin opens a dialog that says “this user” instead of naming them. In a dense, unsorted table it's easy to click the wrong row, and the generic wording gives no way to catch that before confirming.",
+    fix: "Name the user, and make the button name the action, to match the JellyRoll confirmation pattern: “Give admin rights to Priya Nair?” with a Give admin rights button.",
     block: "block-role",
     propBlock: "prop-block-table"
   },

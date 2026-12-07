@@ -713,7 +713,7 @@
           <div class="admin-nav-item"><span class="admin-nav-icon"></span>Allowlists</div>
           <div class="admin-nav-item"><span class="admin-nav-icon"></span>Account encryption</div>
 
-          <div class="admin-nav-section">Billing &amp; Customization</div>
+          <div class="admin-nav-section">Billing and customization</div>
           <div class="admin-nav-item"><span class="admin-nav-icon"></span>Branding</div>
 
           <div class="admin-nav-collapse">«</div>
@@ -722,7 +722,7 @@
     <div class="page-wrapper">
 
       <h1 class="page-title">Password expiration</h1>
-      <p class="intro-text">Configure the password expiration policy for all users in this environment. <a href="https://docs.snaplogic.com/admin-manager/password-expiration.html" target="_blank" rel="noopener">Learn more.</a></p>
+      <p class="intro-text">Configure the password expiration policy for all users in this Environment. <a href="https://docs.snaplogic.com/admin-manager/password-expiration.html" target="_blank" rel="noopener">Learn more.</a></p>
 
       <div id="prop-block-period" class="pin-block green field-group">
         <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
@@ -753,9 +753,9 @@
         <div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>
         <div class="expire-row">
           <button class="btn-expire-all" id="expire-btn" onclick="openExpireConfirm()">Expire all passwords</button>
-          <p class="expire-caption">Signs users out, including Environment admins, on their next interaction. Does not sign out SSO users or those who have accounts in environments that you don't administer.</p>
+          <p class="expire-caption">Signs users out, including Environment admins, on their next interaction. Does not sign out SSO users or those who have accounts in Environments that you don't administer.</p>
         </div>
-        <p class="expire-done" id="expire-done" style="display:none;">✓ Passwords expired. SSO users and users who have accounts in environments you don't administer were skipped. 3 service accounts still need a manual reset — check your email for reset links.</p>
+        <p class="expire-done" id="expire-done" style="display:none;">✓ Passwords expired. We skipped SSO users and users who have accounts in Environments you don't administer. 3 service accounts still need a manual reset. Check your email for reset links.</p>
       </div>
 
       <button class="btn-save" disabled>Save</button>
@@ -797,7 +797,7 @@
   <ul class="confirm-list">
     <li>You'll receive reset links in individual emails for <strong>3 service accounts</strong>. Update dependent apps and integrations after resetting.</li>
     <li>Users who log in with SSO are not affected.</li>
-    <li>Users who have accounts in environments you don't administer are not affected.</li>
+    <li>Users who have accounts in Environments you don't administer are not affected.</li>
   </ul>
   <div class="confirm-actions">
     <button class="btn-cancel-confirm" onclick="closeExpireConfirm()">Cancel</button>
@@ -830,15 +830,15 @@ const annotations = [
   },
   {
     title: "Expire all passwords doesn't disclose the manual cleanup it creates for service accounts",
-    problem: "Expire all passwords also expires every service account's credentials, but since they can't log in, their creating admin has to manually reset each one and update the dependent app — none of that is disclosed before confirming.",
+    problem: "Expire all passwords also expires every service account's credentials, but because they can't log in, their creating admin has to manually reset each one and update the dependent app — none of that is disclosed before confirming.",
     fix: "Click Expire all passwords to see this in the confirmation dialog that opens: show the number of affected service accounts: “You'll receive reset links in individual emails for 3 service accounts. Update dependent apps and integrations after resetting.”",
     block: "block-expire-all",
     propBlock: "prop-block-expire-all"
   },
   {
     title: "Expire all passwords sounds like it resets everyone's password, but scope is silently limited",
-    problem: "Expire all passwords sounds like it resets everyone's password, but it silently skips SSO users entirely, and also skips users whose accounts span environments you don't administer — none of this is disclosed on the page.",
-    fix: "Rewrite the caption next to the button to state these exemptions directly: “Signs users out, including Environment admins, on their next interaction. Does not sign out SSO users or those who have accounts in environments that you don't administer.”",
+    problem: "Expire all passwords sounds like it resets everyone's password, but it silently skips SSO users entirely, and also skips users whose accounts span Environments you don't administer — none of this is disclosed on the page.",
+    fix: "Rewrite the caption next to the button to state these exemptions directly: “Signs users out, including Environment admins, on their next interaction. Does not sign out SSO users or those who have accounts in Environments that you don't administer.”",
     block: "block-expire-all",
     propBlock: "prop-block-expire-all"
   }

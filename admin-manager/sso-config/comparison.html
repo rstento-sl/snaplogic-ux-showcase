@@ -988,7 +988,7 @@ function saveStep2() {
   const step3 = document.getElementById('step3-block');
   step3.classList.remove('locked');
   document.getElementById('step3-btn').disabled = false;
-  document.getElementById('step3-note').textContent = 'Configure single sign-on enforcement and other options for your org.';
+  document.getElementById('step3-note').textContent = 'Configure single sign-on enforcement and other options for your Environment.';
   document.getElementById('step3-fields').style.display = 'block';
 
   const updateBtn = document.getElementById('update-btn');
@@ -1012,7 +1012,7 @@ function setProposedState(state) {
     step3.classList.remove('locked');
     step3Btn.disabled = false;
     step3Btn.textContent = 'Update configuration options';
-    step3Note.textContent = 'Configure single sign-on enforcement and other options for your org.';
+    step3Note.textContent = 'Configure single sign-on enforcement and other options for your Environment.';
     step3Fields.style.display = 'block';
     btnConfigured.classList.add('active');
     btnFirst.classList.remove('active');

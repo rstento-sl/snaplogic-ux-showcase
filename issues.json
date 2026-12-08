@@ -503,14 +503,14 @@
       "unreportedLabel": "Unreported issue 14",
       "severity": "Low",
       "category": "Content clarity / labeling",
-      "summary": "\"The group name cannot be changed\" appears under an empty, active Group name field on the creation dialog, reading like a warning about a restriction that's already in effect before anything has been created.",
+      "summary": "\"The group name cannot be changed\" appears under an empty, active Group name field on the creation dialog, reading like a warning about a restriction that's already in effect before anything exists.",
       "mockups": {
         "comparison": "admin-manager/add-group-dialog/comparison.html"
       },
       "annotations": [
         {
           "target": "Group name helper text",
-          "callout": "This line sits under an empty, active Group name field on the creation dialog — it reads like a warning about a restriction that's already in effect, when nothing has been created yet."
+          "callout": "This line sits under an empty, active Group name field on the creation dialog — it reads like a warning about a restriction that's already in effect, when nothing exists yet."
         }
       ],
       "page": "Groups"

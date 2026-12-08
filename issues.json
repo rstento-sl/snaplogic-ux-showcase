@@ -1205,6 +1205,27 @@
       ]
     },
     {
+      "id": "issue-38",
+      "area": "APIM 3.0",
+      "title": "Rules",
+      "screen": "API Manager > Manage > Policy Catalog > policy > rule",
+      "page": "Rule",
+      "jira": "",
+      "unreportedLabel": "Unreported issue 04",
+      "severity": "Low",
+      "category": "Content clarity / labeling",
+      "summary": "None of the 29 rules has a description or a link to the docs, so a reader can't tell from the rule dialog what the rule does. The page proposes a description and a Learn more link for every rule.",
+      "mockups": {
+        "comparison": "apim-3/rules/comparison.html"
+      },
+      "annotations": [
+        {
+          "target": "Rule title",
+          "callout": "No description and no link to the docs."
+        }
+      ]
+    },
+    {
       "id": "issue-35",
       "area": "APIM 3.0",
       "title": "Service version: Endpoints tab",

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rules</title>
+<style>
+  @font-face {
+    font-family: "Acherus Grotesque";
+    font-style: normal; font-weight: 400; font-display: swap;
+    src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-regular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Acherus Grotesque";
+    font-style: normal; font-weight: 800; font-display: swap;
+    src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-extrabold.woff2") format("woff2");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #131C35;
+    --dim: #7D8695;
+    --canvas: #EBEDF1;
+    --hairline: #D7DCE3;
+    --teal: #09817F;
+    --red: #E31C3D;
+    --red-dark: #B61631;
+    --green: #017D1B;
+    --green-dark: #015c14;
+    --blue: #0841B4;
+    --orange: #C75209;
+    --orange-tint: #FEF0E7;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  }
+
+  body {
+    font-family: "Acherus Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--canvas);
+  }
+
+  .topbar { height: 4px; background: var(--teal); }
+
+  .showcase-header { max-width: 1500px; margin: 0 auto; padding: 20px 32px 16px; }
+  .breadcrumb { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .path { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .path .sep { margin: 0 6px; color: var(--hairline); }
+  .back-link { font-size: 12px; font-weight: 700; color: var(--teal); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  .issue-heading { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .issue-heading h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.005em; }
+  .header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .header-links { display: flex; align-items: baseline; gap: 18px; }
+  .related-link {
+    color: var(--teal); font-size: 12px; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+  }
+  .related-link:hover { text-decoration: underline; }
+  .wip {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-left: 10px; padding: 3px 11px; border-radius: 999px;
+    background: var(--orange-tint); border: 1px solid var(--orange);
+    color: #8a4a12; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    vertical-align: 3px;
+  }
+  .wip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+  .compare-grid {
+    max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+  }
+  @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .compare-col-label {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.01em;
+    color: #fff; padding: 14px 24px; border-radius: 6px 6px 0 0;
+  }
+  .compare-col-label.current { background: #FDF3F5; color: var(--red-dark); }
+  .compare-col-label.proposed { background: var(--teal); }
+
+  .sheet { position: relative; }
+  .sheet.current { transform: rotate(-0.4deg); }
+  @media (max-width: 900px) { .sheet.current { transform: none; } }
+  .stamp {
+    position: absolute; top: -11px; right: 20px;
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    background: #fff; padding: 3px 10px; border-radius: 3px; z-index: 5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .stamp.redline { color: var(--red); border: 1.5px solid var(--red); transform: rotate(-3deg); }
+  .stamp.proposed-stamp { color: var(--teal); border: 1.5px solid var(--teal); transform: rotate(2deg); }
+
+  /* ── Rule dialog recreation — just the Priority section of a catalog policy's
+     rule dialog, which is the only place this control lives. */
+  .page-wrapper {
+    background: #F7F8FA; border: 1px solid #ddd; border-radius: 6px;
+    padding: 24px 26px 30px; box-shadow: 0 6px 20px rgba(31,33,37,0.08); position: relative;
+  }
+  .inset {
+    background: #fff; border: 1px solid var(--hairline);
+    border-radius: 6px; padding: 14px 16px 16px;
+  }
+  .inset-cap {
+    font-size: 11px; color: var(--dim); letter-spacing: 0.01em; margin-bottom: 12px;
+  }
+  .inset h4 { font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 10px; }
+  .checkrow { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--ink); }
+  .checkbox {
+    width: 15px; height: 15px; border: 1.5px solid #6B768A; border-radius: 3px;
+    flex-shrink: 0; background: #fff;
+  }
+
+  .inset + .inset { margin-top: 22px; }
+  .builder-shot { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 4px; }
+
+
+  /* ── Rule dialog and Save as dialog recreations ── */
+  .rd, .dlg { background: #fff; border: 1px solid var(--hairline); border-radius: 4px; padding: 16px 18px; font-size: 12px; }
+  .dlg { max-width: 340px; margin: 0 auto; box-shadow: 0 6px 20px rgba(31,33,37,0.12); }
+  .rd-title { font-size: 20px; font-weight: 800; }
+  .dlg-title { font-size: 17px; font-weight: 800; min-height: 26px; margin-bottom: 4px; }
+  .rd-tabs { display: flex; background: #DCE3E7; border-radius: 999px; margin: 12px 0 8px; font-size: 11px; overflow: hidden; }
+  .rd-tab { padding: 5px 14px; color: #3d6a73; }
+  .rd-tab.on { background: #fff; color: var(--ink); font-weight: 700; }
+  .rd-label { font-size: 11px; font-weight: 700; color: #0B2563; margin: 8px 0 4px; }
+  .rd-input { border: 1px solid #9AA3B2; border-radius: 3px; min-height: 26px; padding: 5px 8px; font-size: 11.5px; background: #fff; }
+  .rd-help { font-size: 10.5px; color: var(--dim); margin-top: 4px; line-height: 1.4; }
+  .rd h4 { margin-top: 14px; }
+  .rd-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
+
+  /* ── Policy builder recreation (proposed column), matching builder.png ── */
+  .pb { background: #F3F4F6; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
+  .pb-bar { background: #EBEDF1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; padding: 7px 8px; }
+  .pb-btn {
+    font: inherit; font-size: 10px; padding: 4px 10px; border-radius: 3px;
+    border: 1px solid var(--blue); background: #fff; color: var(--blue);
+  }
+  .pb-btn.off { border-color: #D7DCE3; color: #AEB5C2; }
+  .pb-btn.off-fill { border-color: #E3EAF8; background: #E3EAF8; color: #AEB5C2; }
+  .pb-btn.primary { background: var(--blue); color: #fff; }
+  .pb-title { background: #fff; margin: 10px 8px 8px; padding: 10px 12px; border-radius: 3px; }
+  .pb-h { font-size: 22px; font-weight: 800; line-height: 1.15; color: #000; }
+  .pb-learn { margin-top: 4px; font-size: 12px; }
+  .pb-learn a { color: var(--blue); }
+  .pb-lanes { padding: 0 8px 10px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px 6px; }
+  .pb-cat { text-align: center; font-size: 10px; color: var(--ink); padding: 4px 0; overflow-wrap: anywhere; }
+  .pb-flow {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; color: var(--ink);
+  }
+  .pb-flow i { flex: 1; height: 3px; background: #0B2563; }
+  .pb-flow b { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .pb-flow b.r { border-left: 9px solid #0B2563; margin-left: -6px; }
+  .pb-flow b.l { border-right: 9px solid #0B2563; margin-right: -6px; }
+  .pb-slot {
+    height: 22px; background: #fff; border: 1px dashed #C9D3E6; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center; color: var(--blue); font-size: 14px;
+  }
+  .pb-slot.s4 { grid-column: 4; }
+
+  /* ── Pins + popovers ── */
+  .pin {
+    position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--red); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 300;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3); border: 2px solid #fff;
+    transition: transform 0.15s, background 0.15s; user-select: none;
+  }
+  .pin:hover { transform: scale(1.15); background: var(--red-dark); }
+  .pin.active { background: var(--red-dark); transform: scale(1.15); }
+  .pin.green { background: var(--green); }
+  .pin.green:hover { background: var(--green-dark); }
+  .pin.green.active { background: var(--green-dark); transform: scale(1.15); }
+
+  #pin-2, #pin-1, #green-pin-1 { top: -13px; left: -13px; right: auto; }
+  .shot-wrap { position: relative; }
+  .hot { position: absolute; border-radius: 4px; }
+  .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
+  .pb-btn-wrap { position: relative; display: inline-block; }
+  .pb-btn-wrap .pin { top: -3px; left: -20px; }
+
+  .highlighted { box-shadow: 0 0 0 2px var(--red); border-radius: 6px; }
+  .prop-highlighted { box-shadow: 0 0 0 2px var(--green); border-radius: 6px; }
+
+  .section-h {
+    max-width: 1500px; margin: 16px auto 0; padding: 0 32px 12px;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.005em; color: var(--ink);
+  }
+
+  /* Says what each mark on the page means, using the mark itself. */
+  .legend {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 8px 22px; margin-top: 10px; flex: 1 1 auto; min-width: 0;
+  }
+  .legend-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--dim); line-height: 1.4;
+  }
+  .legend-sym {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .legend-sym.red { background: var(--red); }
+  .legend-sym.green { background: var(--green); }
+
+  .popover {
+    display: none; position: fixed; width: 390px;
+    max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18); z-index: 400; overflow-y: auto;
+  }
+  .popover-header { background: var(--red); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .popover-header.green { background: var(--green); }
+  .popover-header .pin-label {
+    width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .popover-header h3 { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .popover-body { padding: 16px; }
+  .popover-problem { font-size: 13px; color: #333; line-height: 1.6; }
+  .popover-jump-btn {
+    display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 4px;
+    border: none; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .popover-jump-btn.to-fix { background: var(--green); color: #fff; }
+  .popover-jump-btn.to-problem { background: var(--red); color: #fff; }
+  .popover-footer {
+    padding: 10px 16px; background: #f8f8f8; display: flex; justify-content: space-between;
+    align-items: center; font-size: 12px; color: #888; border-top: 1px solid #eee;
+  }
+  .popover-nav { display: flex; gap: 8px; }
+  .popover-nav button { padding: 4px 12px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 12px; cursor: pointer; color: #444; }
+  .popover-nav button:hover { background: #f0f0f0; }
+  .popover-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .close-btn { background: none; border: none; font-size: 18px; color: #fff; cursor: pointer; margin-left: auto; line-height: 1; padding: 0 0 0 8px; }
+
+  /* Summary of proposed microcopy, help links, and UA, above the comparison. */
+  .summary { max-width: 1500px; margin: 4px auto 28px; padding: 0 32px; }
+  .summary h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .summary-table { width: 100%; border-collapse: collapse; background: #fff;
+    border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; font-size: 12.5px; color: var(--ink); }
+  .summary-table th, .summary-table td { text-align: left; vertical-align: top; padding: 5px 10px;
+    border-bottom: 1px solid var(--hairline); line-height: 1.5; }
+  .summary-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--dim); background: #F7F8FA; }
+  .summary-table tr.group th { font-size: 11.5px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--canvas); }
+  .summary-table td.el { width: 15%; font-weight: 600; }
+  .summary-table td.cur { width: 20%; color: var(--dim); }
+  .summary-table td.why { width: 26%; color: #444; }
+  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
+
+  .shot-note { margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #6b7280;
+    text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto; }
+
+  .summary-table td.el { width: 18%; }
+  .summary-table td.lnk { width: 34%; word-break: break-all; }
+  .summary-table td.lnk a { color: var(--blue); }
+  .summary p.sum-note { font-size: 12.5px; color: #444; line-height: 1.5; margin: 0 0 10px; max-width: 90ch; }
+  .rule-dlg { background: #fff; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
+  .rule-head { padding: 3.2% 4.5% 1.6%; }
+  .rule-title { font-size: 24px; font-weight: 800; line-height: 1.15; display: flex; align-items: center; gap: 10px; }
+  .rule-title .back { font-size: 20px; font-weight: 400; }
+  .rule-lead { margin-top: 8px; font-size: 13px; line-height: 1.5; color: var(--ink); }
+  .rule-lead a { color: var(--blue); }
+  .rule-crop { overflow: hidden; aspect-ratio: 1168 / 1288; }
+  .rule-crop img { display: block; width: 100%; height: auto; margin-top: -12.84%; }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<div class="showcase-header">
+  <div class="breadcrumb">
+    <a class="back-link" href="../index.html">← All APIM 3.0 issues</a>
+    <span class="path">apim-3 <span class="sep">/</span> manage <span class="sep">/</span> policy-catalog <span class="sep">/</span> policy <span class="sep">/</span> rule</span>
+  </div>
+  <div class="issue-heading">
+    <h1>Rules</h1>
+    <span class="wip"><span class="dot"></span>Work in progress</span>
+  </div>
+  <div class="header-row">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-sym red">1</span>Click for what's confusing</span>
+      <span class="legend-item"><span class="legend-sym green">1</span>Click for the proposed fix</span>
+    </div>
+    <div class="header-links">
+      <a class="related-link" href="../catalog-policy-rules/comparison.html">← Previous: Catalog policy</a>
+      <a class="related-link" href="../service-version-endpoints/comparison.html">Next: Service version: Endpoints tab →</a>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-h">Rule description and help link</h2>
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+
+        <div class="inset" id="block-rule" style="position: relative;">
+          <p class="inset-cap">The CORS Restriction rule, as an example. Every rule dialog opens the same way.</p>
+          <div class="shot-wrap">
+            <img class="builder-shot" src="cors-restriction.png" alt="The CORS Restriction rule dialog: the title, a When this policy should be applied field, the Access Control fields, a Description field, the Priority checkbox, and Cancel and Validate &amp; save buttons.">
+            <div class="hot" style="left:3.5%; top:3.4%; width:42%; height:6.4%;">
+              <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="shot-note">A screenshot of the CORS Restriction rule.</p>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <span class="stamp proposed-stamp">PROPOSED</span>
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page">
+
+        <div class="inset" id="prop-block-rule" style="position: relative;">
+          <p class="inset-cap">The same dialog, with a description and a Learn more link under the rule name.</p>
+          <div style="position: relative;">
+          <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
+          <div class="rule-dlg">
+            <div class="rule-head" style="position: relative;">
+              <div class="rule-title"><span class="back">‹</span>CORS Restriction</div>
+              <p class="rule-lead">Add the headers that stop a browser from blocking the response, including responses to Try it out in the Developer Portal. <a href="https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html" target="_blank" rel="noopener">Learn more.</a></p>
+            </div>
+            <div class="rule-crop"><img src="cors-restriction.png" alt=""></div>
+          </div>
+          </div>
+        </div>
+
+      </div>
+      <p class="shot-note">The title and description are a recreation. The fields below them are the same screenshot.</p>
+    </div>
+  </div>
+
+</div>
+
+<section class="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">Proposed descriptions and links for every rule</h2>
+  <p class="sum-note">None of the 29 rules has a description or a link today. The names are the rule titles in the dialog, in the order of the Policy builder's categories. Each link goes to the rule's page in the Rule reference.</p>
+  <table class="summary-table">
+    <thead>
+      <tr><th scope="col">Rule</th><th scope="col">Proposed description</th><th scope="col">Learn more</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="3" scope="colgroup">Validate</th></tr>
+      <tr><td class="el">Inbound TLS</td><td>Check that the client TLS certificate on requests to a Groundplex is in the Groundplex truststore and hasn&#x27;t expired.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-inbound-tls.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-inbound-tls.html</a></td></tr>
+      <tr><td class="el">CORS Restriction</td><td>Add the headers that stop a browser from blocking the response, including responses to Try it out in the Developer Portal.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html</a></td></tr>
+      <tr><td class="el">IP Restriction</td><td>Restrict access by the client IP address a request comes from.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-ip-restriction.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-ip-restriction.html</a></td></tr>
+      <tr><td class="el">Authorized Request Validator</td><td>Validate requests after authorization and return a custom response.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-auth-request-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-auth-request-validator.html</a></td></tr>
+      <tr><td class="el">Early Request Validator</td><td>Validate a request before authentication and return a custom response.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-early-request-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-early-request-validator.html</a></td></tr>
+      <tr><td class="el">Json Validator</td><td>Validate a request against a JSON schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-json-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-json-validator.html</a></td></tr>
+      <tr><td class="el">SQL Threat Detector</td><td>Protect against SQL injection in the header, path, query, and payload of a request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-sql-threat-detector.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-sql-threat-detector.html</a></td></tr>
+      <tr><td class="el">XML DTD Validator</td><td>Validate a request against an XML DTD schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-xml-dtd-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-xml-dtd-validator.html</a></td></tr>
+      <tr><td class="el">XML XSD Validator</td><td>Validate a request against an XML XSD schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-xml-xsd-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-xml-xsd-validator.html</a></td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">Authenticate</th></tr>
+      <tr><td class="el">Anonymous Authenticator</td><td>Allow anonymous access to a task, with the roles you set in this rule.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-anonymous-authenticator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-anonymous-authenticator.html</a></td></tr>
+      <tr><td class="el">API Key Authenticator</td><td>Authenticate a client with an API key in a header or query parameter.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-key-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-key-auth.html</a></td></tr>
+      <tr><td class="el">Basic Authentication</td><td>Authenticate requests to service endpoints with a username and password.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/basic-auth-rule.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/basic-auth-rule.html</a></td></tr>
+      <tr><td class="el">Callout Authenticator</td><td>Authenticate a client by calling a REST service to validate the token in the request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-callout-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-callout-auth.html</a></td></tr>
+      <tr><td class="el">OAuth2 Client Credential</td><td>Authenticate users with an OAuth 2.0 token.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-oauth2-client-credentials.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-oauth2-client-credentials.html</a></td></tr>
+      <tr><td class="el">Generic OAuth2</td><td>Authenticate users registered with an OAuth 1, OAuth 2, or OpenID Connect identity provider.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/generic-oauth2.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/generic-oauth2.html</a></td></tr>
+      <tr><td class="el">JWT Validator</td><td>Authenticate a request with a JSON Web Token (JWT).</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-jwt-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-jwt-validator.html</a></td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">Authorize</th></tr>
+      <tr><td class="el">Authorize By Role</td><td>Authorize a request by the client&#x27;s role and reject unauthorized requests with a 403 Forbidden error.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-authorize-by-role.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-authorize-by-role.html</a></td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">Shape</th></tr>
+      <tr><td class="el">Client Throttling</td><td>Limit how often a client can invoke a task in a time period, to protect the Snaplex from too many requests.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-client-throttling.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-client-throttling.html</a></td></tr>
+      <tr><td class="el">HTTP Retry</td><td>Set up retry logic for requests to your endpoints.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-http-retry.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-http-retry.html</a></td></tr>
+      <tr><td class="el">Request Size Limit</td><td>Limit the size of each request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-request-size-limit.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-request-size-limit.html</a></td></tr>
+      <tr><td class="el">HTTP Redirect</td><td>Manage HTTP redirection for API requests.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-http-redirect.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-http-redirect.html</a></td></tr>
+      <tr><td class="el">Response Cache</td><td>Manage response times for static responses that clients request often, and reduce the load on the upstream API and the proxy server.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-cache.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-cache.html</a></td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">Transform</th></tr>
+      <tr><td class="el">Request Transformer</td><td>Transform a request before the other rules and the pipeline process it.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-request-transformer.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-request-transformer.html</a></td></tr>
+      <tr><td class="el">Response Mapper</td><td>Transform the response body with expression and target path mappings.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-mapper.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-mapper.html</a></td></tr>
+      <tr><td class="el">Response Transformer</td><td>Add, remove, or change response headers.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-transformer.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-transformer.html</a></td></tr>
+      <tr class="group"><th colspan="3" scope="colgroup">Outbound</th></tr>
+      <tr><td class="el">Outbound Basic Auth</td><td>Set up a Basic Authentication account to verify a proxy endpoint when you connect to a service or system.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-basic-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-basic-auth.html</a></td></tr>
+      <tr><td class="el">Outbound JWT Policy</td><td>Authenticate outbound requests with a JWT.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-jwt.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-jwt.html</a></td></tr>
+      <tr><td class="el">Outbound Oauth2</td><td>Enforce OAuth2 authentication for upstream API calls with a client ID and client secret.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-oauth2.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-oauth2.html</a></td></tr>
+      <tr><td class="el">Outbound TLS</td><td>Verify outbound endpoints with TLS certificates during API processing.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-tls.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-tls.html</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- Shared pin popover -->
+<div class="popover" id="popover">
+  <div class="popover-header" id="pop-header">
+    <div class="pin-label" id="pop-num">1</div>
+    <h3 id="pop-title"></h3>
+    <button class="close-btn" onclick="closePopover()">×</button>
+  </div>
+  <div class="popover-body">
+    <div class="popover-problem" id="pop-problem"></div>
+    <button class="popover-jump-btn" id="pop-jump-btn"></button>
+  </div>
+  <div class="popover-footer">
+    <span id="pop-counter"></span>
+    <div class="popover-nav">
+      <button id="btn-prev" onclick="navigate(-1)">← Prev</button>
+      <button id="btn-next" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const annotations = [
+  {
+    title: "A rule has no description and no link to the docs",
+    problem: "The rule dialog opens with the rule name and its fields. Nothing says what the rule does or where to learn more, so a reader has to leave the dialog and find the rule's page in the docs. There are 29 rules.",
+    fix: "Add a one-sentence description and a Learn more link under the rule name in every rule. The table below proposes the sentence and the link for each rule.",
+    section: "block-rule",
+    propBlock: "prop-block-rule"
+  }
+];
+
+let current = null;
+let mode = 'red';
+
+function openPopover(n, e) {
+  if (e) e.stopPropagation();
+  mode = 'red';
+  current = n;
+  render();
+  clearHighlights();
+  const a = annotations[n - 1];
+  if (a.section) document.getElementById(a.section).classList.add('highlighted');
+  const pinEl = document.getElementById('pin-' + n);
+  pinEl.classList.add('active');
+  positionPopover(pinEl, document.getElementById('popover'));
+}
+
+function openGreenPopover(n, e) {
+  if (e) e.stopPropagation();
+  mode = 'green';
+  current = n;
+  render();
+  clearHighlights();
+  const a = annotations[n - 1];
+  if (a.propBlock) document.getElementById(a.propBlock).classList.add('prop-highlighted');
+  const pinEl = document.getElementById('green-pin-' + n);
+  pinEl.classList.add('active');
+  positionPopover(pinEl, document.getElementById('popover'));
+}
+
+// Open the pin named in the URL hash, so "Refer to pin N" lands on the pin itself.
+function openPinFromHash() {
+  const m = /^#(green-)?pin-(\d+)$/.exec(window.location.hash);
+  if (!m) return;
+  const n = Number(m[2]);
+  if (!(n >= 1 && n <= annotations.length)) return;
+  const pinEl = document.getElementById((m[1] || '') + 'pin-' + n);
+  if (!pinEl) return;
+  pinEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+  if (m[1]) openGreenPopover(n); else openPopover(n);
+}
+window.addEventListener('DOMContentLoaded', openPinFromHash);
+window.addEventListener('hashchange', openPinFromHash);
+
+function clearHighlights() {
+  document.querySelectorAll('.highlighted').forEach(s => s.classList.remove('highlighted'));
+  document.querySelectorAll('.prop-highlighted').forEach(s => s.classList.remove('prop-highlighted'));
+  document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+}
+
+function positionPopover(anchorEl, pop) {
+  pop.style.display = 'block';
+  const rect = anchorEl.getBoundingClientRect();
+  const margin = 8;
+  const popRect = pop.getBoundingClientRect();
+  let top = rect.bottom + margin;
+  if (top + popRect.height > window.innerHeight - margin) top = rect.top - popRect.height - margin;
+  top = Math.max(margin, Math.min(top, window.innerHeight - popRect.height - margin));
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+  pop.style.top = top + 'px';
+  pop.style.left = left + 'px';
+}
+
+function render() {
+  const a = annotations[current - 1];
+  const header = document.getElementById('pop-header');
+  const jumpBtn = document.getElementById('pop-jump-btn');
+  document.getElementById('pop-num').textContent = current;
+  document.getElementById('pop-title').textContent = a.title;
+
+  if (mode === 'red') {
+    header.classList.remove('green');
+    document.getElementById('pop-problem').textContent = a.problem;
+    jumpBtn.textContent = 'Refer to the proposed fix →';
+    jumpBtn.className = 'popover-jump-btn to-fix';
+    jumpBtn.onclick = function() { jumpTo('green', current); };
+    document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
+  } else {
+    header.classList.add('green');
+    document.getElementById('pop-problem').textContent = a.fix;
+    jumpBtn.textContent = '← Back to problem';
+    jumpBtn.className = 'popover-jump-btn to-problem';
+    jumpBtn.onclick = function() { jumpTo('red', current); };
+    document.getElementById('pop-counter').textContent = 'Fix ' + current + ' of ' + annotations.length;
+  }
+  document.getElementById('btn-prev').disabled = current === 1;
+  document.getElementById('btn-next').disabled = current === annotations.length;
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 1 || next > annotations.length) return;
+  if (mode === 'red') openPopover(next); else openGreenPopover(next);
+}
+
+function jumpTo(targetMode, n) {
+  closePopover();
+  const pinEl = document.getElementById((targetMode === 'green' ? 'green-pin-' : 'pin-') + n);
+  pinEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function() {
+    if (targetMode === 'green') openGreenPopover(n); else openPopover(n);
+  }, 300);
+}
+
+function closePopover() {
+  document.getElementById('popover').style.display = 'none';
+  clearHighlights();
+  current = null;
+}
+
+document.addEventListener('click', function(e) {
+  const pop = document.getElementById('popover');
+  if (pop.style.display === 'block' && !pop.contains(e.target) && !e.target.closest('.pin')) closePopover();
+});
+
+</script>
+</body>
+</html>

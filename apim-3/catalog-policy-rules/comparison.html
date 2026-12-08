@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Catalog policy rules</title>
+<title>Catalog policy</title>
 <style>
   @font-face {
     font-family: "Acherus Grotesque";
@@ -171,6 +171,11 @@
   }
   .clean-sub { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
   .clean-mount { max-width: 720px; }
+  .clean-mount .page-wrapper + .page-wrapper { margin-top: 22px; }
+  .section-h {
+    max-width: 1500px; margin: 16px auto 0; padding: 0 32px 12px;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.005em; color: var(--ink);
+  }
   .clean-mount .highlighted, .clean-mount .prop-highlighted { box-shadow: none; }
 
   /* Says what each mark on the page means, using the mark itself. */
@@ -236,7 +241,7 @@
     <span class="path">apim-3 <span class="sep">/</span> manage <span class="sep">/</span> policy-catalog <span class="sep">/</span> catalog-policy <span class="sep">/</span> rule</span>
   </div>
   <div class="issue-heading">
-    <h1>Catalog policy rules</h1>
+    <h1>Catalog policy</h1>
     <span class="wip"><span class="dot"></span>Work in progress</span>
   </div>
   <div class="header-row">
@@ -251,6 +256,7 @@
   </div>
 </div>
 
+<h2 class="section-h">Policy builder</h2>
 <div class="compare-grid">
 
   <!-- ── Current UI ── -->
@@ -266,15 +272,8 @@
           <img class="builder-shot" src="builder.png" alt="The Policy builder for the Catalog Policy: a toolbar, the title, and empty rule slots along the request and response flow.">
         </div>
 
-        <div class="inset" id="block-priority" style="position: relative;">
-          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
-          <p class="inset-cap">From the rule dialog, two levels in: a policy, then one of its rules.</p>
-          <h4>Priority</h4>
-          <div class="checkrow"><span class="checkbox"></span>Always use Catalog Rule</div>
-        </div>
-
       </div>
-      <p class="shot-note">A screenshot of the Policy builder, and a recreation of the rule dialog's Priority section.</p>
+      <p class="shot-note">A screenshot of the Policy builder.</p>
     </div>
   </div>
 
@@ -287,7 +286,6 @@
 
         <div class="inset" id="prop-block-builder" style="position: relative;">
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
-          <p class="inset-cap">The Policy builder, which opens when you select Catalog policy on the Policy catalog page.</p>
           <div class="pb">
             <div class="pb-bar">
               <button class="pb-btn" type="button">Add account</button>
@@ -298,7 +296,7 @@
             </div>
             <div class="pb-title">
               <div class="pb-h">Catalog policy</div>
-              <p class="pb-learn"><a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
+              <p class="pb-learn">Define rules for all services. To have them override rules on a service or an endpoint, select the <strong>Priority</strong> checkbox in each rule. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
             <div class="pb-lanes">
               <div class="pb-cat">Validate</div><div class="pb-cat">Authenticate</div><div class="pb-cat">Authorize</div>
@@ -311,6 +309,41 @@
             </div>
           </div>
         </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<h2 class="section-h">Priority</h2>
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+
+        <div class="inset" id="block-priority" style="position: relative;">
+          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+          <p class="inset-cap">From the rule dialog, two levels in: a policy, then one of its rules.</p>
+          <h4>Priority</h4>
+          <div class="checkrow"><span class="checkbox"></span>Always use Catalog Rule</div>
+        </div>
+
+      </div>
+      <p class="shot-note">A recreation of the rule dialog's Priority section.</p>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <span class="stamp proposed-stamp">PROPOSED</span>
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page-2">
 
         <div class="inset" id="prop-block-priority" style="position: relative;">
           <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
@@ -325,10 +358,10 @@
 
 </div>
 
-<!-- The proposed section on its own, cloned from the column above so the two can't drift. -->
+<!-- The proposed sections on their own, cloned from the columns above so the two can't drift. -->
 <div class="clean-view">
-  <h2>The proposed dialog, without the annotations</h2>
-  <p class="clean-sub">The same builder and section as the right-hand column above, as a customer would meet it.</p>
+  <h2>The proposed builder and rule dialog, without the annotations</h2>
+  <p class="clean-sub">The same builder and Priority section as the right-hand columns above, as a customer would meet them.</p>
   <div class="clean-mount" id="clean-mount"></div>
 </div>
 
@@ -356,8 +389,8 @@
 const annotations = [
   {
     title: "The Policy builder has no link to the docs",
-    problem: "The builder opens on empty rule slots, with nothing that leads to how the Catalog policy works or how its rules override a service's. The title is also in title case.",
-    fix: "A Learn more link under the title, and the title in sentence case to match the Policy catalog page.",
+    problem: "The builder opens with empty rules and no info about what the Catalog policy does. The name is also in title case.",
+    fix: "A description and a Learn more link under the name, and the name in sentence case to match the Policy catalog page.",
     section: "block-builder",
     propBlock: "prop-block-builder"
   },
@@ -487,14 +520,17 @@ document.addEventListener('click', function(e) {
 
 // The clean copy is cloned from the proposed column, so the two can never drift.
 function mountCleanView() {
-  var src = document.getElementById('proposed-page');
   var mount = document.getElementById('clean-mount');
-  if (!src || !mount) return;
-  var copy = src.cloneNode(true);
-  copy.querySelectorAll('.pin').forEach(function (pin) { pin.remove(); });
-  copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
-  copy.removeAttribute('id');
-  mount.appendChild(copy);
+  if (!mount) return;
+  ['proposed-page', 'proposed-page-2'].forEach(function (id) {
+    var src = document.getElementById(id);
+    if (!src) return;
+    var copy = src.cloneNode(true);
+    copy.querySelectorAll('.pin').forEach(function (pin) { pin.remove(); });
+    copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    copy.removeAttribute('id');
+    mount.appendChild(copy);
+  });
 }
 
 mountCleanView();

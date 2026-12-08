@@ -1170,7 +1170,7 @@
     {
       "id": "issue-34",
       "area": "APIM 3.0",
-      "title": "Catalog policy rules",
+      "title": "Catalog policy",
       "screen": "API Manager > Manage > Policy Catalog > Catalog Policy > rule",
       "page": "Catalog policy rule",
       "jira": "",
@@ -1184,7 +1184,7 @@
       "annotations": [
         {
           "target": "Policy builder title",
-          "callout": "No link to the docs, and the title is in title case."
+          "callout": "No link to the docs, and the name is in title case."
         },
         {
           "target": "Always use Catalog Rule checkbox",

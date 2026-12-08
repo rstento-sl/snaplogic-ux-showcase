@@ -1177,11 +1177,15 @@
       "unreportedLabel": "Unreported issue 03",
       "severity": "Low",
       "category": "Content clarity / labeling",
-      "summary": "The Always use Catalog Rule checkbox, two levels into a catalog policy's rule dialog, is in title case, and its label doesn't say what it does inside a single rule.",
+      "summary": "The Policy builder for the Catalog policy has no link to the docs. Two levels in, the Always use Catalog Rule checkbox is in title case, and its label doesn't say what it does inside a single rule.",
       "mockups": {
         "comparison": "apim-3/catalog-policy-rules/comparison.html"
       },
       "annotations": [
+        {
+          "target": "Policy builder title",
+          "callout": "No link to the docs, and the title is in title case."
+        },
         {
           "target": "Always use Catalog Rule checkbox",
           "callout": "Title case, and a reader has to infer what “always” means from inside one rule."

@@ -111,6 +111,39 @@
     flex-shrink: 0; background: #fff;
   }
 
+  .inset + .inset { margin-top: 22px; }
+  .builder-shot { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 4px; }
+
+  /* ── Policy builder recreation (proposed column), matching builder.png ── */
+  .pb { background: #F3F4F6; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
+  .pb-bar { background: #EBEDF1; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; padding: 7px 8px; }
+  .pb-btn {
+    font: inherit; font-size: 10px; padding: 4px 10px; border-radius: 3px;
+    border: 1px solid var(--blue); background: #fff; color: var(--blue);
+  }
+  .pb-btn.off { border-color: #D7DCE3; color: #AEB5C2; }
+  .pb-btn.off-fill { border-color: #E3EAF8; background: #E3EAF8; color: #AEB5C2; }
+  .pb-btn.primary { background: var(--blue); color: #fff; }
+  .pb-title { background: #fff; margin: 10px 8px 8px; padding: 10px 12px; border-radius: 3px; }
+  .pb-h { font-size: 22px; font-weight: 800; line-height: 1.15; color: #000; }
+  .pb-learn { margin-top: 4px; font-size: 12px; }
+  .pb-learn a { color: var(--blue); }
+  .pb-lanes { padding: 0 8px 10px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px 6px; }
+  .pb-cat { text-align: center; font-size: 10px; color: var(--ink); padding: 4px 0; overflow-wrap: anywhere; }
+  .pb-flow {
+    grid-column: 1 / -1; display: flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; color: var(--ink);
+  }
+  .pb-flow i { flex: 1; height: 3px; background: #0B2563; }
+  .pb-flow b { width: 0; height: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+  .pb-flow b.r { border-left: 9px solid #0B2563; margin-left: -6px; }
+  .pb-flow b.l { border-right: 9px solid #0B2563; margin-right: -6px; }
+  .pb-slot {
+    height: 22px; background: #fff; border: 1px dashed #C9D3E6; border-radius: 2px;
+    display: flex; align-items: center; justify-content: center; color: var(--blue); font-size: 14px;
+  }
+  .pb-slot.s4 { grid-column: 4; }
+
   /* ── Pins + popovers ── */
   .pin {
     position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
@@ -137,7 +170,7 @@
     color: var(--ink); margin-bottom: 4px;
   }
   .clean-sub { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
-  .clean-mount { max-width: 420px; }
+  .clean-mount { max-width: 720px; }
   .clean-mount .highlighted, .clean-mount .prop-highlighted { box-shadow: none; }
 
   /* Says what each mark on the page means, using the mark itself. */
@@ -227,15 +260,21 @@
       <div class="compare-col-label current">Current UI</div>
       <div class="page-wrapper">
 
-        <div class="inset" id="block-priority" style="position: relative;">
+        <div class="inset" id="block-builder" style="position: relative;">
           <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+          <p class="inset-cap">The Policy builder, which opens when you select Catalog Policy on the Policy catalog page.</p>
+          <img class="builder-shot" src="builder.png" alt="The Policy builder for the Catalog Policy: a toolbar, the title, and empty rule slots along the request and response flow.">
+        </div>
+
+        <div class="inset" id="block-priority" style="position: relative;">
+          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
           <p class="inset-cap">From the rule dialog, two levels in: a policy, then one of its rules.</p>
           <h4>Priority</h4>
           <div class="checkrow"><span class="checkbox"></span>Always use Catalog Rule</div>
         </div>
 
       </div>
-      <p class="shot-note">A recreation of the rule dialog's Priority section.</p>
+      <p class="shot-note">A screenshot of the Policy builder, and a recreation of the rule dialog's Priority section.</p>
     </div>
   </div>
 
@@ -246,8 +285,35 @@
       <div class="compare-col-label proposed">Proposed improvement</div>
       <div class="page-wrapper" id="proposed-page">
 
-        <div class="inset" id="prop-block-priority" style="position: relative;">
+        <div class="inset" id="prop-block-builder" style="position: relative;">
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
+          <p class="inset-cap">The Policy builder, which opens when you select Catalog policy on the Policy catalog page.</p>
+          <div class="pb">
+            <div class="pb-bar">
+              <button class="pb-btn" type="button">Add account</button>
+              <button class="pb-btn" type="button">Close</button>
+              <button class="pb-btn off" type="button">Clear</button>
+              <button class="pb-btn off-fill" type="button">Save as</button>
+              <button class="pb-btn primary" type="button">Save</button>
+            </div>
+            <div class="pb-title">
+              <div class="pb-h">Catalog policy</div>
+              <p class="pb-learn"><a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
+            </div>
+            <div class="pb-lanes">
+              <div class="pb-cat">Validate</div><div class="pb-cat">Authenticate</div><div class="pb-cat">Authorize</div>
+              <div class="pb-cat">Shape</div><div class="pb-cat">Transform</div><div class="pb-cat">Outbound</div>
+              <div class="pb-flow"><i></i>Request<i></i><b class="r"></b></div>
+              <div class="pb-slot">+</div><div class="pb-slot">+</div><div class="pb-slot">+</div>
+              <div class="pb-slot">+</div><div class="pb-slot">+</div><div class="pb-slot">+</div>
+              <div class="pb-flow"><b class="l"></b><i></i>Response<i></i></div>
+              <div class="pb-slot s4">+</div><div class="pb-slot">+</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="inset" id="prop-block-priority" style="position: relative;">
+          <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
           <p class="inset-cap">From the rule dialog, two levels in: a policy, then one of its rules.</p>
           <h4>Priority</h4>
           <div class="checkrow"><span class="checkbox"></span>Catalog rule overrides the same rule on a service or an endpoint</div>
@@ -262,7 +328,7 @@
 <!-- The proposed section on its own, cloned from the column above so the two can't drift. -->
 <div class="clean-view">
   <h2>The proposed dialog, without the annotations</h2>
-  <p class="clean-sub">The same section as the right-hand column above, as a customer would meet it.</p>
+  <p class="clean-sub">The same builder and section as the right-hand column above, as a customer would meet it.</p>
   <div class="clean-mount" id="clean-mount"></div>
 </div>
 
@@ -288,6 +354,13 @@
 
 <script>
 const annotations = [
+  {
+    title: "The Policy builder has no link to the docs",
+    problem: "The builder opens on empty rule slots, with nothing that leads to how the Catalog policy works or how its rules override a service's. The title is also in title case.",
+    fix: "A Learn more link under the title, and the title in sentence case to match the Policy catalog page.",
+    section: "block-builder",
+    propBlock: "prop-block-builder"
+  },
   {
     title: "Always use Catalog Rule doesn't say what it does",
     problem: "From inside one rule, a reader has to work out what “always” means. JellyRoll also specifies sentence case.",

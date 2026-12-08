@@ -678,7 +678,7 @@
       "severity": "Medium",
       "category": "Content clarity / labeling",
       "page": "Add/Update Snaplex dialog",
-      "summary": "Several dialog fields — Select project, Load balancer, Ultra load balancer — have real access or reliability consequences that go unexplained, compounded by field tooltips hidden behind hover on every tab, ungrouped notification fields, and intro text that's identical across all four tabs instead of describing what each one configures.",
+      "summary": "Several dialog fields — Select project, Load balancer, Ultra load balancer — have real access or reliability consequences that go unexplained, compounded by field tooltips hidden behind hover on every tab, ungrouped notification fields, repeater fields with no visible labels, and intro text that's identical across all four tabs instead of describing what each one configures.",
       "mockups": {
         "comparison": "admin-manager/add-update-snaplex-dialog/comparison.html"
       },
@@ -738,6 +738,10 @@
         {
           "target": "Add Snaplex dialog, Node proxies tab intro text",
           "callout": "Same issue as the Logging tab — the intro text here is the generic dialog-level description, not specific to what this tab configures."
+        },
+        {
+          "target": "Add Snaplex dialog, Node properties and Node proxies repeater rows",
+          "callout": "Hostname, Server type, Key, Value, and Host pattern appear only as placeholder text, which disappears when someone types. A filled-in row doesn't say what its values are."
         }
       ],
       "inAppHelp": true

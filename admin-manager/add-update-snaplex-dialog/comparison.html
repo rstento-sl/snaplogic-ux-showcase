@@ -218,6 +218,10 @@
   .link-action { font-size: 13px; font-weight: 700; color: var(--blue); text-decoration: none; white-space: nowrap; }
   .link-action:hover { text-decoration: underline; }
   .repeater-divider { color: #ccc; }
+  .repeater-row.labeled { align-items: flex-end; }
+  .repeater-row.labeled .field-input { box-sizing: border-box; }
+  .dialog-field-row + .repeater-row.labeled { margin-top: 18px; }
+  .repeater-row.labeled > span, .repeater-row.labeled > a { line-height: 38px; }
 
   .dialog-footer-row { display: flex; align-items: center; gap: 12px; margin-top: 24px; }
   .btn-cancel {
@@ -823,13 +827,16 @@
         <div class="field-group"><div class="field-label">HTTPS Port</div><input class="field-input" readonly></div>
       </div>
 
-      <div class="section-label">Snaplex node types</div>
-      <div class="repeater-row">
-        <input class="field-input" placeholder="Hostname" readonly>
-        <div class="git-dropdown-static" style="min-width: 160px;"><span style="font-style: italic; color: #888;">Server type</span><span class="arrow">⌄</span></div>
-        <span class="link-disabled">Remove</span>
-        <span class="repeater-divider">|</span>
-        <a class="link-action" href="#">+ Add new node type</a>
+      <div id="block-node-types" class="pin-block">
+        <div class="pin" id="pin-15" onclick="openPopover(15, event)">15</div>
+        <div class="section-label">Snaplex node types</div>
+        <div class="repeater-row">
+          <input class="field-input" placeholder="Hostname" readonly>
+          <div class="git-dropdown-static" style="min-width: 160px;"><span style="font-style: italic; color: #888;">Server type</span><span class="arrow">⌄</span></div>
+          <span class="link-disabled">Remove</span>
+          <span class="repeater-divider">|</span>
+          <a class="link-action" href="#">+ Add new node type</a>
+        </div>
       </div>
 
       <div class="section-label">Global properties</div>
@@ -1104,19 +1111,22 @@
         <div class="field-group"><div class="field-label">HTTPS Port</div><input class="field-input" readonly></div>
       </div>
 
-      <div class="section-label">Snaplex node types</div>
-      <div class="repeater-row">
-        <input class="field-input" placeholder="Hostname" readonly>
-        <div class="git-dropdown-static" style="min-width: 160px;"><span style="font-style: italic; color: #888;">Server type</span><span class="arrow">⌄</span></div>
-        <span class="link-disabled">Remove</span>
-        <span class="repeater-divider">|</span>
-        <a class="link-action" href="#">+ Add new node type</a>
+      <div id="prop-block-node-types" class="pin-block green">
+        <div class="pin green" id="green-pin-15" onclick="openGreenPopover(15, event)">15</div>
+        <div class="section-label">Snaplex node types</div>
+        <div class="repeater-row labeled">
+          <div class="field-group" style="flex: 1; min-width: 0;"><div class="field-label">Hostname</div><input class="field-input" readonly></div>
+          <div class="field-group" style="flex: 0 0 160px; min-width: 0;"><div class="field-label">Server type</div><div class="git-dropdown-static"><span></span><span class="arrow">⌄</span></div></div>
+          <span class="link-disabled">Remove</span>
+          <span class="repeater-divider">|</span>
+          <a class="link-action" href="#">+ Add new node type</a>
+        </div>
       </div>
 
       <div class="section-label">Global properties</div>
-      <div class="repeater-row">
-        <input class="field-input" placeholder="Key" readonly>
-        <input class="field-input" placeholder="Value" readonly>
+      <div class="repeater-row labeled">
+        <div class="field-group" style="flex: 1; min-width: 0;"><div class="field-label">Key</div><input class="field-input" readonly></div>
+        <div class="field-group" style="flex: 1; min-width: 0;"><div class="field-label">Value</div><input class="field-input" readonly></div>
         <span class="link-disabled">Remove</span>
         <span class="repeater-divider">|</span>
         <a class="link-action" href="#">+ Add new global property</a>
@@ -1158,8 +1168,8 @@
         <div class="field-group"><div class="field-label">Port</div><input class="field-input" readonly></div>
       </div>
 
-      <div class="repeater-row">
-        <input class="field-input" placeholder="Host pattern" readonly>
+      <div class="repeater-row labeled">
+        <div class="field-group" style="flex: 1; min-width: 0;"><div class="field-label">Host pattern</div><input class="field-input" readonly></div>
         <span class="link-disabled">Remove</span>
         <span class="repeater-divider">|</span>
         <a class="link-action" href="#">+ Add new non-proxy host</a>
@@ -1170,8 +1180,8 @@
         <div class="field-group"><div class="field-label">Port</div><input class="field-input" readonly></div>
       </div>
 
-      <div class="repeater-row">
-        <input class="field-input" placeholder="Host pattern" readonly>
+      <div class="repeater-row labeled">
+        <div class="field-group" style="flex: 1; min-width: 0;"><div class="field-label">Host pattern</div><input class="field-input" readonly></div>
         <span class="link-disabled">Remove</span>
         <span class="repeater-divider">|</span>
         <a class="link-action" href="#">+ Add new non-proxy host</a>
@@ -1322,6 +1332,13 @@ const annotations = [
     fix: "Same fix as pin 12 — write intro text specific to what this tab actually configures.",
     block: "block-intro-node-proxies",
     propBlock: "prop-block-intro-node-proxies"
+  },
+  {
+    title: "Repeater fields have no visible labels",
+    problem: "Hostname, Server type, Key, Value, and Host pattern appear only as placeholder text, which disappears when someone types. A filled-in row doesn't say what its values are.",
+    fix: "Label every repeater field with visible text. JellyRoll requires a label on every field, and a placeholder isn't one.",
+    block: "block-node-types",
+    propBlock: "prop-block-node-types"
   }
 ];
 

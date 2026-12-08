@@ -1183,12 +1183,12 @@
       },
       "annotations": [
         {
-          "target": "Add account button",
-          "callout": "Reads as adding an existing account to the policy. It creates a new account."
-        },
-        {
           "target": "Policy builder title",
           "callout": "No link to the docs, and the name is in title case."
+        },
+        {
+          "target": "Add account button",
+          "callout": "Reads as adding an existing account to the policy. It creates a new account."
         },
         {
           "target": "Save as dialog",

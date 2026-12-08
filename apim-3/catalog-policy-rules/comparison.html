@@ -173,7 +173,7 @@
   .pin.green:hover { background: var(--green-dark); }
   .pin.green.active { background: var(--green-dark); transform: scale(1.15); }
 
-  #pin-1, #pin-2, #green-pin-2 { top: -13px; left: -13px; right: auto; }
+  #pin-2, #pin-1, #green-pin-1 { top: -13px; left: -13px; right: auto; }
   .shot-wrap { position: relative; }
   .hot { position: absolute; border-radius: 4px; }
   .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
@@ -289,8 +289,8 @@
     </thead>
     <tbody>
       <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
-      <tr><td class="el">Toolbar button</td><td class="cur">Add account</td><td>Create account</td><td class="why">To use Create for an object, as JellyRoll specifies.</td></tr>
       <tr><td class="el">Policy name</td><td class="cur">Catalog Policy</td><td>Catalog policy</td><td class="why">To use sentence case, as on the Policy catalog page.</td></tr>
+      <tr><td class="el">Toolbar button</td><td class="cur">Add account</td><td>Create account</td><td class="why">To use Create for an object, as JellyRoll specifies.</td></tr>
       <tr><td class="el">Save as dialog title (Catalog policy only)</td><td class="cur">None</td><td>Save as standard policy</td><td class="why">To say what the copy is.</td></tr>
       <tr><td class="el">Save as Name field (Catalog policy only)</td><td class="cur">Catalog Policy</td><td>Empty and required</td><td class="why">The copy is a standard policy, so it shouldn't keep the Catalog policy's name.</td></tr>
       <tr><td class="el">Priority checkbox</td><td class="cur">Always use Catalog Rule</td><td>Override service and endpoint rules</td><td class="why">To say what the checkbox does, in sentence case.</td></tr>
@@ -319,10 +319,10 @@
           <div class="shot-wrap">
             <img class="builder-shot" src="builder.png" alt="The Policy builder for the Catalog Policy: a toolbar, the title, and empty rule slots along the request and response flow.">
             <div class="hot" id="block-addaccount" style="left:64.8%; top:6%; width:9.6%; height:8.4%;">
-              <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+              <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
             </div>
             <div class="hot" id="block-title" style="left:1.5%; top:19.5%; width:97%; height:19%;">
-              <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+              <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
             </div>
           </div>
         </div>
@@ -342,14 +342,14 @@
         <div class="inset" id="prop-block-builder" style="position: relative;">
           <div class="pb">
             <div class="pb-bar">
-              <span class="pb-btn-wrap" id="prop-block-addaccount"><div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div><button class="pb-btn" type="button">Create account</button></span>
+              <span class="pb-btn-wrap" id="prop-block-addaccount"><div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div><button class="pb-btn" type="button">Create account</button></span>
               <button class="pb-btn" type="button">Close</button>
               <button class="pb-btn off" type="button">Clear</button>
               <button class="pb-btn off-fill" type="button">Save as</button>
               <button class="pb-btn primary" type="button">Save</button>
             </div>
             <div class="pb-title" id="prop-block-title" style="position: relative;">
-              <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
+              <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
               <div class="pb-h">Catalog policy</div>
               <p class="pb-learn">Define rules for all services. Select the <strong>Priority</strong> checkbox to have a rule override service and endpoint rules. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
@@ -549,18 +549,18 @@
 <script>
 const annotations = [
   {
-    title: "Add account suggests an account belongs to the policy",
-    problem: "The button sits in the policy toolbar, so Add account reads as adding an existing account to the policy. Accounts aren't associated with policies. The button creates a new account in the global shared project, and only a rule can reference it.",
-    fix: "Rename the button to Create account, because JellyRoll uses Create for objects and Add for items in a collection.",
-    section: "block-addaccount",
-    propBlock: "prop-block-addaccount"
-  },
-  {
     title: "The Policy builder has no link to the docs",
     problem: "The builder opens with empty rules and no info about what the Catalog policy does. The name is also in title case.",
     fix: "A description and a Learn more link under the name, and the name in sentence case to match the Policy catalog page.",
     section: "block-title",
     propBlock: "prop-block-title"
+  },
+  {
+    title: "Add account suggests an account belongs to the policy",
+    problem: "The button sits in the policy toolbar, so Add account reads as adding an existing account to the policy. Accounts aren't associated with policies. The button creates a new account in the global shared project, and only a rule can reference it.",
+    fix: "Rename the button to Create account, because JellyRoll uses Create for objects and Add for items in a collection.",
+    section: "block-addaccount",
+    propBlock: "prop-block-addaccount"
   },
   {
     title: "Save as doesn't say it creates a standard policy",

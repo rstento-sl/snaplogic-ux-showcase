@@ -173,25 +173,20 @@
   .pin.green:hover { background: var(--green-dark); }
   .pin.green.active { background: var(--green-dark); transform: scale(1.15); }
 
-  #pin-1, #green-pin-1 { top: -13px; left: -13px; right: auto; }
+  #pin-1, #pin-2, #green-pin-2 { top: -13px; left: -13px; right: auto; }
+  .shot-wrap { position: relative; }
+  .hot { position: absolute; border-radius: 4px; }
+  .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
+  .pb-btn-wrap { position: relative; display: inline-block; }
+  .pb-btn-wrap .pin { top: -3px; left: -20px; }
 
   .highlighted { box-shadow: 0 0 0 2px var(--red); border-radius: 6px; }
   .prop-highlighted { box-shadow: 0 0 0 2px var(--green); border-radius: 6px; }
 
-  /* The proposed dialog on its own, below the comparison. */
-  .clean-view { max-width: 1500px; margin: 40px auto 0; padding: 0 32px; }
-  .clean-view h2 {
-    font-size: 19px; font-weight: 800; letter-spacing: -0.005em;
-    color: var(--ink); margin-bottom: 4px;
-  }
-  .clean-sub { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
-  .clean-mount { max-width: 720px; }
-  .clean-mount .page-wrapper + .page-wrapper { margin-top: 22px; }
   .section-h {
     max-width: 1500px; margin: 16px auto 0; padding: 0 32px 12px;
     font-size: 17px; font-weight: 800; letter-spacing: -0.005em; color: var(--ink);
   }
-  .clean-mount .highlighted, .clean-mount .prop-highlighted { box-shadow: none; }
 
   /* Says what each mark on the page means, using the mark itself. */
   .legend {
@@ -294,11 +289,12 @@
     </thead>
     <tbody>
       <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
-      <tr><td class="el">Policy name</td><td class="cur">Catalog Policy</td><td>Catalog policy</td><td class="why">To use sentence case, as on the Policy catalog page.</td></tr>
-      <tr><td class="el">Priority checkbox</td><td class="cur">Always use Catalog Rule</td><td>Override service and endpoint rules</td><td class="why">To say what the checkbox does, in sentence case.</td></tr>
       <tr><td class="el">Toolbar button</td><td class="cur">Add account</td><td>Create account</td><td class="why">To use Create for an object, as JellyRoll specifies.</td></tr>
-      <tr><td class="el">Account Reference help text</td><td class="cur">None</td><td>Select an account from the global shared project. To create one, close this rule and click Create account.</td><td class="why">Nothing says how to get an account.</td></tr>
+      <tr><td class="el">Policy name</td><td class="cur">Catalog Policy</td><td>Catalog policy</td><td class="why">To use sentence case, as on the Policy catalog page.</td></tr>
       <tr><td class="el">Save as dialog title (Catalog policy only)</td><td class="cur">None</td><td>Save as standard policy</td><td class="why">To say what the copy is.</td></tr>
+      <tr><td class="el">Save as Name field (Catalog policy only)</td><td class="cur">Catalog Policy</td><td>Empty and required</td><td class="why">To make the reader name the copy.</td></tr>
+      <tr><td class="el">Priority checkbox</td><td class="cur">Always use Catalog Rule</td><td>Override service and endpoint rules</td><td class="why">To say what the checkbox does, in sentence case.</td></tr>
+      <tr><td class="el">Account Reference help text</td><td class="cur">None</td><td>Select an account from the global shared project. To create one, close this rule and click Create account.</td><td class="why">Nothing says how to get an account.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
       <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html</a></td><td class="why">No link to the docs.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">User assistance</th></tr>
@@ -306,6 +302,7 @@
     </tbody>
   </table>
 </section>
+
 
 <h2 class="section-h">Policy builder</h2>
 <div class="compare-grid">
@@ -318,9 +315,16 @@
       <div class="page-wrapper">
 
         <div class="inset" id="block-builder" style="position: relative;">
-          <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
           <p class="inset-cap">The Policy builder, which opens when you select Catalog Policy on the Policy catalog page.</p>
-          <img class="builder-shot" src="builder.png" alt="The Policy builder for the Catalog Policy: a toolbar, the title, and empty rule slots along the request and response flow.">
+          <div class="shot-wrap">
+            <img class="builder-shot" src="builder.png" alt="The Policy builder for the Catalog Policy: a toolbar, the title, and empty rule slots along the request and response flow.">
+            <div class="hot" id="block-addaccount" style="left:64.8%; top:6%; width:9.6%; height:8.4%;">
+              <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+            </div>
+            <div class="hot" id="block-title" style="left:1.5%; top:19.5%; width:97%; height:19%;">
+              <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -336,16 +340,16 @@
       <div class="page-wrapper" id="proposed-page">
 
         <div class="inset" id="prop-block-builder" style="position: relative;">
-          <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
           <div class="pb">
             <div class="pb-bar">
-              <button class="pb-btn" type="button">Create account</button>
+              <span class="pb-btn-wrap" id="prop-block-addaccount"><div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div><button class="pb-btn" type="button">Create account</button></span>
               <button class="pb-btn" type="button">Close</button>
               <button class="pb-btn off" type="button">Clear</button>
               <button class="pb-btn off-fill" type="button">Save as</button>
               <button class="pb-btn primary" type="button">Save</button>
             </div>
-            <div class="pb-title">
+            <div class="pb-title" id="prop-block-title" style="position: relative;">
+              <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
               <div class="pb-h">Catalog policy</div>
               <p class="pb-learn">Define rules for all services. Select the <strong>Priority</strong> checkbox to have a rule override service and endpoint rules. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
@@ -367,153 +371,6 @@
 
 </div>
 
-<h2 class="section-h">Rule priority</h2>
-<div class="compare-grid">
-
-  <!-- ── Current UI ── -->
-  <div>
-    <div class="sheet current">
-      <span class="stamp redline">REDLINE</span>
-      <div class="compare-col-label current">Current UI</div>
-      <div class="page-wrapper">
-
-        <div class="inset" id="block-priority" style="position: relative;">
-          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
-          <p class="inset-cap">The last field in every catalog rule is the Priority checkbox:</p>
-          <h4>Priority</h4>
-          <div class="checkrow"><span class="checkbox"></span>Always use Catalog Rule</div>
-        </div>
-
-      </div>
-      <p class="shot-note">A recreation of the rule dialog's Priority section.</p>
-    </div>
-  </div>
-
-  <!-- ── Proposed ── -->
-  <div>
-    <div class="sheet proposed">
-      <span class="stamp proposed-stamp">PROPOSED</span>
-      <div class="compare-col-label proposed">Proposed improvement</div>
-      <div class="page-wrapper" id="proposed-page-2">
-
-        <div class="inset" id="prop-block-priority" style="position: relative;">
-          <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
-          <h4>Priority</h4>
-          <div class="checkrow"><span class="checkbox"></span>Override service and endpoint rules</div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<h2 class="section-h">Accounts in outbound rules</h2>
-<div class="compare-grid">
-
-  <!-- ── Current UI ── -->
-  <div>
-    <div class="sheet current">
-      <span class="stamp redline">REDLINE</span>
-      <div class="compare-col-label current">Current UI</div>
-      <div class="page-wrapper">
-
-        <div class="inset" id="block-toolbar" style="position: relative;">
-          <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
-          <p class="inset-cap">The toolbar of the Policy builder:</p>
-          <div class="pb">
-            <div class="pb-bar">
-              <button class="pb-btn" type="button">Add account</button>
-              <button class="pb-btn" type="button">Close</button>
-              <button class="pb-btn off" type="button">Clear</button>
-              <button class="pb-btn off-fill" type="button">Save as</button>
-              <button class="pb-btn primary" type="button">Save</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-      <p class="shot-note">A recreation of the Policy builder toolbar.</p>
-    </div>
-  </div>
-
-  <!-- ── Proposed ── -->
-  <div>
-    <div class="sheet proposed">
-      <span class="stamp proposed-stamp">PROPOSED</span>
-      <div class="compare-col-label proposed">Proposed improvement</div>
-      <div class="page-wrapper" id="proposed-page-3">
-
-        <div class="inset" id="prop-block-toolbar" style="position: relative;">
-          <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
-          <div class="pb">
-            <div class="pb-bar">
-              <button class="pb-btn" type="button">Create account</button>
-              <button class="pb-btn" type="button">Close</button>
-              <button class="pb-btn off" type="button">Clear</button>
-              <button class="pb-btn off-fill" type="button">Save as</button>
-              <button class="pb-btn primary" type="button">Save</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-</div>
-
-<div class="compare-grid">
-
-  <!-- ── Current UI ── -->
-  <div>
-    <div class="sheet current">
-      <div class="compare-col-label current">Current UI</div>
-      <div class="page-wrapper">
-
-        <div class="inset" id="block-accounts" style="position: relative;">
-          <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
-          <p class="inset-cap">The Account tab of an outbound rule, shown here for the Outbound JWT policy.</p>
-          <img class="builder-shot" src="outbound-jwt.png" alt="The Outbound JWT Policy rule dialog on its Account tab: an empty required Account Reference field, a Description field, the Priority checkbox Always use Catalog Rule, and Cancel and Validate &amp; save buttons.">
-        </div>
-
-      </div>
-      <p class="shot-note">A screenshot of the Outbound JWT rule's Account tab.</p>
-    </div>
-  </div>
-
-  <!-- ── Proposed ── -->
-  <div>
-    <div class="sheet proposed">
-      <div class="compare-col-label proposed">Proposed improvement</div>
-      <div class="page-wrapper" id="proposed-page-4">
-
-        <div class="inset" id="prop-block-accounts" style="position: relative;">
-          <div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div>
-          <p class="inset-cap">The same Account tab with help text under the field.</p>
-          <div class="rd">
-            <div class="rd-title">Outbound JWT Policy</div>
-            <div class="rd-tabs"><span class="rd-tab">Settings</span><span class="rd-tab on">Account</span></div>
-            <div class="rd-label">Account Reference*</div>
-            <div class="rd-input"></div>
-            <p class="rd-help">Select an account from the global shared project. To create one, close this rule and click Create account.</p>
-            <div class="rd-label">Description</div>
-            <div class="rd-input">Outbound requests are being authenticated using specified JWT token</div>
-            <h4>Priority</h4>
-            <div class="checkrow"><span class="checkbox"></span>Override service and endpoint rules</div>
-            <div class="rd-foot">
-              <button class="pb-btn" type="button">Cancel</button>
-              <button class="pb-btn primary" type="button">Validate &amp; save</button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </div>
-
-</div>
-
 <h2 class="section-h">Save as</h2>
 <div class="compare-grid">
 
@@ -525,7 +382,7 @@
       <div class="page-wrapper">
 
         <div class="inset" id="block-saveas" style="position: relative;">
-          <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
+          <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
           <p class="inset-cap">The dialog that opens when you click Save as on the Catalog policy:</p>
           <div class="dlg">
             <div class="dlg-title"></div>
@@ -553,12 +410,12 @@
       <div class="page-wrapper" id="proposed-page-5">
 
         <div class="inset" id="prop-block-saveas" style="position: relative;">
-          <div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>
-          <p class="inset-cap">The same dialog, with a title only when you click Save as on the Catalog policy:</p>
+          <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
+          <p class="inset-cap">The same dialog, with a title and an empty Name field only when you click Save as on the Catalog policy:</p>
           <div class="dlg">
             <div class="dlg-title">Save as standard policy</div>
-            <div class="rd-label">Name</div>
-            <div class="rd-input">Catalog policy</div>
+            <div class="rd-label">Name*</div>
+            <div class="rd-input"></div>
             <div class="rd-label">Project</div>
             <div class="rd-input"></div>
             <div class="rd-foot">
@@ -574,12 +431,100 @@
 
 </div>
 
-<!-- The proposed sections on their own, cloned from the columns above so the two can't drift. -->
-<div class="clean-view">
-  <h2>The proposed Catalog policy changes</h2>
-  <p class="clean-sub">The proposed changes without pins.</p>
-  <div class="clean-mount" id="clean-mount"></div>
+<h2 class="section-h">Rule priority</h2>
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+
+        <div class="inset" id="block-priority" style="position: relative;">
+          <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
+          <p class="inset-cap">The last field in every catalog rule is the Priority checkbox:</p>
+          <h4>Priority</h4>
+          <div class="checkrow"><span class="checkbox"></span>Always use Catalog Rule</div>
+        </div>
+
+      </div>
+      <p class="shot-note">A recreation of the rule dialog's Priority section.</p>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <span class="stamp proposed-stamp">PROPOSED</span>
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page-2">
+
+        <div class="inset" id="prop-block-priority" style="position: relative;">
+          <div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div>
+          <h4>Priority</h4>
+          <div class="checkrow"><span class="checkbox"></span>Override service and endpoint rules</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
 </div>
+
+<h2 class="section-h">Accounts in outbound rules</h2>
+
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+
+        <div class="inset" id="block-accounts" style="position: relative;">
+          <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
+          <p class="inset-cap">The Account tab of an outbound rule, shown here for the Outbound JWT policy.</p>
+          <img class="builder-shot" src="outbound-jwt.png" alt="The Outbound JWT Policy rule dialog on its Account tab: an empty required Account Reference field, a Description field, the Priority checkbox Always use Catalog Rule, and Cancel and Validate &amp; save buttons.">
+        </div>
+
+      </div>
+      <p class="shot-note">A screenshot of the Outbound JWT rule's Account tab.</p>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page-4">
+
+        <div class="inset" id="prop-block-accounts" style="position: relative;">
+          <div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>
+          <p class="inset-cap">The same Account tab with help text under the field.</p>
+          <div class="rd">
+            <div class="rd-title">Outbound JWT Policy</div>
+            <div class="rd-tabs"><span class="rd-tab">Settings</span><span class="rd-tab on">Account</span></div>
+            <div class="rd-label">Account Reference*</div>
+            <div class="rd-input"></div>
+            <p class="rd-help">Select an account from the global shared project. To create one, close this rule and click Create account.</p>
+            <div class="rd-label">Description</div>
+            <div class="rd-input">Outbound requests are being authenticated using specified JWT token</div>
+            <h4>Priority</h4>
+            <div class="checkrow"><span class="checkbox"></span>Override service and endpoint rules</div>
+            <div class="rd-foot">
+              <button class="pb-btn" type="button">Cancel</button>
+              <button class="pb-btn primary" type="button">Validate &amp; save</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
 
 <!-- Shared pin popover -->
 <div class="popover" id="popover">
@@ -604,11 +549,25 @@
 <script>
 const annotations = [
   {
+    title: "Add account suggests an account belongs to the policy",
+    problem: "The button sits in the policy toolbar, so Add account reads as adding an existing account to the policy. Accounts aren't associated with policies. The button creates a new account in the global shared project, and only a rule can reference it.",
+    fix: "Rename the button to Create account, because JellyRoll uses Create for objects and Add for items in a collection.",
+    section: "block-addaccount",
+    propBlock: "prop-block-addaccount"
+  },
+  {
     title: "The Policy builder has no link to the docs",
     problem: "The builder opens with empty rules and no info about what the Catalog policy does. The name is also in title case.",
     fix: "A description and a Learn more link under the name, and the name in sentence case to match the Policy catalog page.",
-    section: "block-builder",
-    propBlock: "prop-block-builder"
+    section: "block-title",
+    propBlock: "prop-block-title"
+  },
+  {
+    title: "Save as doesn't say it creates a standard policy",
+    problem: "Save as sits next to Save. The dialog has no title, and the Name field already reads Catalog Policy, so a reader can save the copy under the Catalog policy's name. The copy is a standard policy, and its rules don't have the Priority box. The Catalog policy stays as it is.",
+    fix: "Title the dialog “Save as standard policy” and leave the Name field empty and required, so the reader names the copy. Show the title and the empty field only when you click Save as on the Catalog policy.",
+    section: "block-saveas",
+    propBlock: "prop-block-saveas"
   },
   {
     title: "Always use Catalog Rule doesn't say what it does",
@@ -618,25 +577,11 @@ const annotations = [
     propBlock: "prop-block-priority"
   },
   {
-    title: "Add account suggests an account belongs to the policy",
-    problem: "The button sits in the policy toolbar, so Add account reads as adding an existing account to the policy. Accounts aren't associated with policies. The button creates a new account in the global shared project, and only a rule can reference it.",
-    fix: "Rename the button to Create account, because JellyRoll uses Create for objects and Add for items in a collection.",
-    section: "block-toolbar",
-    propBlock: "prop-block-toolbar"
-  },
-  {
     title: "The Account Reference field doesn't say how to get an account",
     problem: "On the Account tab, the Account Reference field is empty and has no way to create an account. A reader who needs a new account has to know to close the rule and use the toolbar button.",
     fix: "Add help text under the field: “Select an account from the global shared project. To create one, close this rule and click Create account.” The field gets no placeholder, because JellyRoll placeholders show a format, not an instruction.",
     section: "block-accounts",
     propBlock: "prop-block-accounts"
-  },
-  {
-    title: "Save as doesn't say it creates a standard policy",
-    problem: "Save as sits next to Save. The dialog has no title and asks only for a name and a project. The copy is a standard policy, and its rules don't have the Priority box. The Catalog policy stays as it is.",
-    fix: "Title the dialog “Save as standard policy”. Show the title only when you click Save as on the Catalog policy.",
-    section: "block-saveas",
-    propBlock: "prop-block-saveas"
   }
 ];
 
@@ -755,22 +700,6 @@ document.addEventListener('click', function(e) {
   if (pop.style.display === 'block' && !pop.contains(e.target) && !e.target.closest('.pin')) closePopover();
 });
 
-// The clean copy is cloned from the proposed column, so the two can never drift.
-function mountCleanView() {
-  var mount = document.getElementById('clean-mount');
-  if (!mount) return;
-  ['proposed-page', 'proposed-page-2', 'proposed-page-3', 'proposed-page-4', 'proposed-page-5'].forEach(function (id) {
-    var src = document.getElementById(id);
-    if (!src) return;
-    var copy = src.cloneNode(true);
-    copy.querySelectorAll('.pin').forEach(function (pin) { pin.remove(); });
-    copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
-    copy.removeAttribute('id');
-    mount.appendChild(copy);
-  });
-}
-
-mountCleanView();
 </script>
 </body>
 </html>

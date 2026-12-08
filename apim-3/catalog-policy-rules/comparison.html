@@ -91,8 +91,8 @@
   .stamp.redline { color: var(--red); border: 1.5px solid var(--red); transform: rotate(-3deg); }
   .stamp.proposed-stamp { color: var(--teal); border: 1.5px solid var(--teal); transform: rotate(2deg); }
 
-  /* ── Rule dialog recreation — just the Priority section, two levels into a
-     catalog policy's rule dialog, which is the only place this control lives. */
+  /* ── Rule dialog recreation — just the Priority section of a catalog policy's
+     rule dialog, which is the only place this control lives. */
   .page-wrapper {
     background: #F7F8FA; border: 1px solid #ddd; border-radius: 6px;
     padding: 24px 26px 30px; box-shadow: 0 6px 20px rgba(31,33,37,0.08); position: relative;
@@ -227,6 +227,21 @@
   .popover-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
   .close-btn { background: none; border: none; font-size: 18px; color: #fff; cursor: pointer; margin-left: auto; line-height: 1; padding: 0 0 0 8px; }
 
+  /* Summary of proposed microcopy, help links, and UA, above the comparison. */
+  .summary { max-width: 1500px; margin: 4px auto 28px; padding: 0 32px; }
+  .summary h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .summary-table { width: 100%; border-collapse: collapse; background: #fff;
+    border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; font-size: 12.5px; color: var(--ink); }
+  .summary-table th, .summary-table td { text-align: left; vertical-align: top; padding: 5px 10px;
+    border-bottom: 1px solid var(--hairline); line-height: 1.5; }
+  .summary-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--dim); background: #F7F8FA; }
+  .summary-table tr.group th { font-size: 11.5px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--canvas); }
+  .summary-table td.el { width: 15%; font-weight: 600; }
+  .summary-table td.cur { width: 20%; color: var(--dim); }
+  .summary-table td.why { width: 26%; color: #444; }
+  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
+
   .shot-note { margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #6b7280;
     text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto; }
 </style>
@@ -255,6 +270,25 @@
     </div>
   </div>
 </div>
+
+<section class="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">Summary</h2>
+  <table class="summary-table">
+    <thead>
+      <tr><th scope="col">Element</th><th scope="col">Current</th><th scope="col">Proposed</th><th scope="col">Why</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
+      <tr><td class="el">Page title</td><td class="cur">Catalog Policy</td><td>Catalog policy</td><td class="why">To use sentence case, as on the Policy catalog page.</td></tr>
+      <tr><td class="el">Priority section heading</td><td class="cur">Priority</td><td>Rule priority</td><td class="why">To name the thing the setting belongs to.</td></tr>
+      <tr><td class="el">Priority checkbox</td><td class="cur">Always use Catalog Rule</td><td>Catalog rule overrides the same rule on a service or an endpoint</td><td class="why">To say what the checkbox does, in sentence case.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
+      <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html</a></td><td class="why">No link to the docs.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">User assistance</th></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Define rules for all services. In a rule, select Catalog rule overrides the same rule on a service or an endpoint to have it override service and endpoint rules.</td><td class="why">Nothing explains what the Catalog policy does or how a rule takes priority.</td></tr>
+    </tbody>
+  </table>
+</section>
 
 <h2 class="section-h">Policy builder</h2>
 <div class="compare-grid">
@@ -296,7 +330,7 @@
             </div>
             <div class="pb-title">
               <div class="pb-h">Catalog policy</div>
-              <p class="pb-learn">Define rules for all services. To have them override rules on a service or an endpoint, select the <strong>Priority</strong> checkbox in each rule. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
+              <p class="pb-learn">Define rules for all services. In a rule, select <strong>Catalog rule overrides the same rule on a service or an endpoint</strong> to have it override service and endpoint rules. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
             <div class="pb-lanes">
               <div class="pb-cat">Validate</div><div class="pb-cat">Authenticate</div><div class="pb-cat">Authorize</div>
@@ -316,7 +350,7 @@
 
 </div>
 
-<h2 class="section-h">Priority</h2>
+<h2 class="section-h">Rule priority</h2>
 <div class="compare-grid">
 
   <!-- ── Current UI ── -->
@@ -328,7 +362,7 @@
 
         <div class="inset" id="block-priority" style="position: relative;">
           <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
-          <p class="inset-cap">From the rule dialog, two levels in: a policy, then one of its rules.</p>
+          <p class="inset-cap">The last field in every catalog rule is the Priority checkbox:</p>
           <h4>Priority</h4>
           <div class="checkrow"><span class="checkbox"></span>Always use Catalog Rule</div>
         </div>
@@ -347,8 +381,7 @@
 
         <div class="inset" id="prop-block-priority" style="position: relative;">
           <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
-          <p class="inset-cap">From the rule dialog, two levels in: a policy, then one of its rules.</p>
-          <h4>Priority</h4>
+          <h4>Rule priority</h4>
           <div class="checkrow"><span class="checkbox"></span>Catalog rule overrides the same rule on a service or an endpoint</div>
         </div>
 
@@ -358,10 +391,32 @@
 
 </div>
 
+<h2 class="section-h">Accounts in outbound rules</h2>
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+
+        <div class="inset" id="block-accounts">
+          <p class="inset-cap">The Account tab of an outbound rule, shown here for the Outbound JWT policy.</p>
+          <img class="builder-shot" src="outbound-jwt.png" alt="The Outbound JWT Policy rule dialog on its Account tab: an empty required Account Reference field, a Description field, the Priority checkbox Always use Catalog Rule, and Cancel and Validate &amp; save buttons.">
+        </div>
+
+      </div>
+      <p class="shot-note">A screenshot of the Outbound JWT rule's Account tab.</p>
+    </div>
+  </div>
+
+</div>
+
 <!-- The proposed sections on their own, cloned from the columns above so the two can't drift. -->
 <div class="clean-view">
-  <h2>The proposed builder and rule dialog, without the annotations</h2>
-  <p class="clean-sub">The same builder and Priority section as the right-hand columns above, as a customer would meet them.</p>
+  <h2>The proposed catalog policy builder and rule Priority checkbox</h2>
+  <p class="clean-sub">The proposed changes without pins.</p>
   <div class="clean-mount" id="clean-mount"></div>
 </div>
 

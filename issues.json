@@ -1177,7 +1177,7 @@
       "unreportedLabel": "Unreported issue 03",
       "severity": "Low",
       "category": "Content clarity / labeling",
-      "summary": "The Policy builder for the Catalog policy has no link to the docs. Two levels in, the Always use Catalog Rule checkbox is in title case, and its label doesn't say what it does inside a single rule.",
+      "summary": "The Policy builder for the Catalog policy has no link to the docs. The Always use Catalog Rule checkbox is in title case, and its label doesn't say what it does inside a single rule.",
       "mockups": {
         "comparison": "apim-3/catalog-policy-rules/comparison.html"
       },

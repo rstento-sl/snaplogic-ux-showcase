@@ -1177,7 +1177,7 @@
       "unreportedLabel": "Unreported issue 03",
       "severity": "Low",
       "category": "Content clarity / labeling",
-      "summary": "The Policy builder for the Catalog policy has no link to the docs. The Always use Catalog Rule checkbox is in title case, and its label doesn't say what it does inside a single rule.",
+      "summary": "The Policy builder for the Catalog policy has no link to the docs. The Always use Catalog Rule checkbox is in title case, and its label doesn't say what it does inside a single rule. The Add account button and the Save as dialog don't say what they do, and the Account Reference field doesn't say how to get an account.",
       "mockups": {
         "comparison": "apim-3/catalog-policy-rules/comparison.html"
       },
@@ -1189,6 +1189,18 @@
         {
           "target": "Always use Catalog Rule checkbox",
           "callout": "Title case, and a reader has to infer what “always” means from inside one rule."
+        },
+        {
+          "target": "Add account button",
+          "callout": "Reads as adding an existing account to the policy. It creates a new account."
+        },
+        {
+          "target": "Account Reference field",
+          "callout": "Doesn't say how to get an account."
+        },
+        {
+          "target": "Save as dialog",
+          "callout": "Doesn't say the copy is a standard policy."
         }
       ]
     },

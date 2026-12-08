@@ -1192,7 +1192,7 @@
         },
         {
           "target": "Save as dialog",
-          "callout": "Doesn't say the copy is a standard policy, and keeps the Catalog policy's name."
+          "callout": "Doesn't say the copy is a standard policy, and prefills the name Catalog Policy."
         },
         {
           "target": "Always use Catalog Rule checkbox",

@@ -292,7 +292,7 @@
       <tr><td class="el">Toolbar button</td><td class="cur">Add account</td><td>Create account</td><td class="why">To use Create for an object, as JellyRoll specifies.</td></tr>
       <tr><td class="el">Policy name</td><td class="cur">Catalog Policy</td><td>Catalog policy</td><td class="why">To use sentence case, as on the Policy catalog page.</td></tr>
       <tr><td class="el">Save as dialog title (Catalog policy only)</td><td class="cur">None</td><td>Save as standard policy</td><td class="why">To say what the copy is.</td></tr>
-      <tr><td class="el">Save as Name field (Catalog policy only)</td><td class="cur">Catalog Policy</td><td>Empty and required</td><td class="why">To make the reader name the copy.</td></tr>
+      <tr><td class="el">Save as Name field (Catalog policy only)</td><td class="cur">Catalog Policy</td><td>Empty and required</td><td class="why">The copy is a standard policy, so it shouldn't keep the Catalog policy's name.</td></tr>
       <tr><td class="el">Priority checkbox</td><td class="cur">Always use Catalog Rule</td><td>Override service and endpoint rules</td><td class="why">To say what the checkbox does, in sentence case.</td></tr>
       <tr><td class="el">Account Reference help text</td><td class="cur">None</td><td>Select an account from the global shared project. To create one, close this rule and click Create account.</td><td class="why">Nothing says how to get an account.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
@@ -564,8 +564,8 @@ const annotations = [
   },
   {
     title: "Save as doesn't say it creates a standard policy",
-    problem: "Save as sits next to Save. The dialog has no title, and the Name field already reads Catalog Policy, so a reader can save the copy under the Catalog policy's name. The copy is a standard policy, and its rules don't have the Priority box. The Catalog policy stays as it is.",
-    fix: "Title the dialog “Save as standard policy” and leave the Name field empty and required, so the reader names the copy. Show the title and the empty field only when you click Save as on the Catalog policy.",
+    problem: "Save as sits next to Save. The dialog has no title, and the Name field already reads Catalog Policy. The copy is a standard policy, not a second Catalog policy, because an org can have only one. Its rules don't have the Priority box, and the Catalog policy stays as it is.",
+    fix: "Title the dialog “Save as standard policy” and leave the Name field empty and required, so the reader names the new standard policy instead of reusing Catalog Policy. Show the title and the empty field only when you click Save as on the Catalog policy.",
     section: "block-saveas",
     propBlock: "prop-block-saveas"
   },

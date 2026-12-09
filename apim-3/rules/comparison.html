@@ -255,8 +255,14 @@
   .shot-note { margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #6b7280;
     text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto; }
 
-  .summary-table td.el { width: 18%; }
-  .summary-table td.lnk { width: 34%; word-break: break-all; }
+  .summary-table td.el { width: 16%; }
+  .summary-table td.cur { width: 16%; }
+  .summary-table td.lnk { width: 28%; word-break: break-all; }
+  .summary + .summary { margin-top: 36px; }
+  .rule-crop-wrap { position: relative; }
+  .desc-over { position: absolute; left: 4.97%; width: 90.2%; top: 78.4%; height: 4.1%; background: #fff; border: 1px solid #9AA3B2; border-radius: 3px; font-size: 12px; padding: 0 1.2%; display: flex; align-items: center; color: var(--ink); }
+  .rule-crop-wrap .pin { top: 76%; left: auto; right: 1px; }
+  #pin-2 { left: auto; right: -13px; }
   .summary-table td.lnk a { color: var(--blue); }
   .summary p.sum-note { font-size: 12.5px; color: #444; line-height: 1.5; margin: 0 0 10px; max-width: 90ch; }
   .rule-dlg { background: #fff; border: 1px solid var(--hairline); border-radius: 4px; overflow: hidden; }
@@ -311,6 +317,9 @@
             <div class="hot" style="left:3.5%; top:3.4%; width:42%; height:6.4%;">
               <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
             </div>
+            <div class="hot" id="block-desc" style="left:4.2%; top:78.2%; width:92.4%; height:6.4%;">
+              <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+            </div>
           </div>
         </div>
 
@@ -327,7 +336,7 @@
       <div class="page-wrapper" id="proposed-page">
 
         <div class="inset" id="prop-block-rule" style="position: relative;">
-          <p class="inset-cap">The same dialog, with a description and a Learn more link under the rule name.</p>
+          <p class="inset-cap">The same dialog, with a lead-in and a Learn more link under the rule name, and a rewritten Description.</p>
           <div style="position: relative;">
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
           <div class="rule-dlg">
@@ -335,13 +344,13 @@
               <div class="rule-title"><span class="back">‹</span>CORS Restriction</div>
               <p class="rule-lead">Add the headers that stop a browser from blocking the response, including responses to Try it out in the Developer Portal. <a href="https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
-            <div class="rule-crop"><img src="cors-restriction.png" alt=""></div>
+            <div class="rule-crop-wrap"><div class="rule-crop"><img src="cors-restriction.png" alt=""></div><div class="desc-over" id="prop-block-desc">Sets the specified CORS headers.</div><div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div></div>
           </div>
           </div>
         </div>
 
       </div>
-      <p class="shot-note">The title and description are a recreation. The fields below them are the same screenshot.</p>
+      <p class="shot-note">The title, the lead-in, and the Description text are a recreation. The rest is the same screenshot.</p>
     </div>
   </div>
 
@@ -349,47 +358,94 @@
 
 <section class="summary" aria-labelledby="summary-h">
   <h2 id="summary-h">Proposed descriptions and links for every rule</h2>
-  <p class="sum-note">None of the 29 rules has a description or a link today. The names are the rule titles in the dialog, in the order of the Policy builder's categories. Each link goes to the rule's page in the Rule reference.</p>
+  <p class="sum-note">None of the 29 rules has a description or a link today. Each rule's current title is on the left, with the title in the casing JellyRoll specifies beside it: sentence case, with <em>JSON</em> and <em>OAuth 2.0</em> written as its Terminology page lists them. Each link goes to the rule's page in the Rule reference.</p>
   <table class="summary-table">
     <thead>
-      <tr><th scope="col">Rule</th><th scope="col">Proposed description</th><th scope="col">Learn more</th></tr>
+      <tr><th scope="col">Current title</th><th scope="col">Title in JellyRoll casing</th><th scope="col">Proposed description</th><th scope="col">Learn more</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="4" scope="colgroup">Validate</th></tr>
+      <tr><td class="cur">Inbound TLS</td><td class="el">Inbound TLS</td><td>Check that the client TLS certificate on requests to a Groundplex is in the Groundplex truststore and hasn&#x27;t expired.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-inbound-tls.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-inbound-tls.html</a></td></tr>
+      <tr><td class="cur">CORS Restriction</td><td class="el">CORS restriction</td><td>Add the headers that stop a browser from blocking the response, including responses to Try it out in the Developer Portal.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html</a></td></tr>
+      <tr><td class="cur">IP Restriction</td><td class="el">IP restriction</td><td>Restrict access by the client IP address a request comes from.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-ip-restriction.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-ip-restriction.html</a></td></tr>
+      <tr><td class="cur">Authorized Request Validator</td><td class="el">Authorized request validator</td><td>Validate requests after authorization and return a custom response.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-auth-request-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-auth-request-validator.html</a></td></tr>
+      <tr><td class="cur">Early Request Validator</td><td class="el">Early request validator</td><td>Validate a request before authentication and return a custom response.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-early-request-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-early-request-validator.html</a></td></tr>
+      <tr><td class="cur">Json Validator</td><td class="el">JSON validator</td><td>Validate a request against a JSON schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-json-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-json-validator.html</a></td></tr>
+      <tr><td class="cur">SQL Threat Detector</td><td class="el">SQL threat detector</td><td>Protect against SQL injection in the header, path, query, and payload of a request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-sql-threat-detector.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-sql-threat-detector.html</a></td></tr>
+      <tr><td class="cur">XML DTD Validator</td><td class="el">XML DTD validator</td><td>Validate a request against an XML DTD schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-xml-dtd-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-xml-dtd-validator.html</a></td></tr>
+      <tr><td class="cur">XML XSD Validator</td><td class="el">XML XSD validator</td><td>Validate a request against an XML XSD schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-xml-xsd-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-xml-xsd-validator.html</a></td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Authenticate</th></tr>
+      <tr><td class="cur">Anonymous Authenticator</td><td class="el">Anonymous authenticator</td><td>Allow anonymous access to a task, with the roles you set in this rule.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-anonymous-authenticator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-anonymous-authenticator.html</a></td></tr>
+      <tr><td class="cur">API Key Authenticator</td><td class="el">API key authenticator</td><td>Authenticate a client with an API key in a header or query parameter.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-key-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-key-auth.html</a></td></tr>
+      <tr><td class="cur">Basic Authentication</td><td class="el">Basic authentication</td><td>Authenticate requests to service endpoints with a username and password.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/basic-auth-rule.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/basic-auth-rule.html</a></td></tr>
+      <tr><td class="cur">Callout Authenticator</td><td class="el">Callout authenticator</td><td>Authenticate a client by calling a REST service to validate the token in the request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-callout-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-callout-auth.html</a></td></tr>
+      <tr><td class="cur">OAuth2 Client Credential</td><td class="el">OAuth 2.0 client credential</td><td>Authenticate users with an OAuth 2.0 token.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-oauth2-client-credentials.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-oauth2-client-credentials.html</a></td></tr>
+      <tr><td class="cur">Generic OAuth2</td><td class="el">Generic OAuth 2.0</td><td>Authenticate users registered with an OAuth 1, OAuth 2, or OpenID Connect identity provider.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/generic-oauth2.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/generic-oauth2.html</a></td></tr>
+      <tr><td class="cur">JWT Validator</td><td class="el">JWT validator</td><td>Authenticate a request with a JSON Web Token (JWT).</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-jwt-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-jwt-validator.html</a></td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Authorize</th></tr>
+      <tr><td class="cur">Authorize By Role</td><td class="el">Authorize by role</td><td>Authorize a request by the client&#x27;s role and reject unauthorized requests with a 403 Forbidden error.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-authorize-by-role.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-authorize-by-role.html</a></td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Shape</th></tr>
+      <tr><td class="cur">Client Throttling</td><td class="el">Client throttling</td><td>Limit how often a client can invoke a task in a time period, to protect the Snaplex from too many requests.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-client-throttling.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-client-throttling.html</a></td></tr>
+      <tr><td class="cur">HTTP Retry</td><td class="el">HTTP retry</td><td>Set up retry logic for requests to your endpoints.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-http-retry.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-http-retry.html</a></td></tr>
+      <tr><td class="cur">Request Size Limit</td><td class="el">Request size limit</td><td>Limit the size of each request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-request-size-limit.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-request-size-limit.html</a></td></tr>
+      <tr><td class="cur">HTTP Redirect</td><td class="el">HTTP redirect</td><td>Manage HTTP redirection for API requests.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-http-redirect.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-http-redirect.html</a></td></tr>
+      <tr><td class="cur">Response Cache</td><td class="el">Response cache</td><td>Manage response times for static responses that clients request often, and reduce the load on the upstream API and the proxy server.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-cache.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-cache.html</a></td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Transform</th></tr>
+      <tr><td class="cur">Request Transformer</td><td class="el">Request transformer</td><td>Transform a request before the other rules and the pipeline process it.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-request-transformer.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-request-transformer.html</a></td></tr>
+      <tr><td class="cur">Response Mapper</td><td class="el">Response mapper</td><td>Transform the response body with expression and target path mappings.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-mapper.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-mapper.html</a></td></tr>
+      <tr><td class="cur">Response Transformer</td><td class="el">Response transformer</td><td>Add, remove, or change response headers.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-transformer.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-transformer.html</a></td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Outbound</th></tr>
+      <tr><td class="cur">Outbound Basic Auth</td><td class="el">Outbound basic auth</td><td>Set up a Basic Authentication account to verify a proxy endpoint when you connect to a service or system.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-basic-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-basic-auth.html</a></td></tr>
+      <tr><td class="cur">Outbound JWT Policy</td><td class="el">Outbound JWT policy</td><td>Authenticate outbound requests with a JWT.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-jwt.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-jwt.html</a></td></tr>
+      <tr><td class="cur">Outbound Oauth2</td><td class="el">Outbound OAuth 2.0</td><td>Enforce OAuth 2.0 authentication for upstream API calls with a client ID and client secret.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-oauth2.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-oauth2.html</a></td></tr>
+      <tr><td class="cur">Outbound TLS</td><td class="el">Outbound TLS</td><td>Verify outbound endpoints with TLS certificates during API processing.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-tls.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-tls.html</a></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="summary" aria-labelledby="summary-d">
+  <h2 id="summary-d">Default Description for every rule</h2>
+  <p class="sum-note">The Description field opens with the default below, and the person who creates the rule can change it. Each proposed default says what the rule does, in the active voice, so it reads the same way as the others.</p>
+  <table class="summary-table">
+    <thead>
+      <tr><th scope="col">Rule</th><th scope="col">Current default</th><th scope="col">Proposed default</th></tr>
     </thead>
     <tbody>
       <tr class="group"><th colspan="3" scope="colgroup">Validate</th></tr>
-      <tr><td class="el">Inbound TLS</td><td>Check that the client TLS certificate on requests to a Groundplex is in the Groundplex truststore and hasn&#x27;t expired.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-inbound-tls.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-inbound-tls.html</a></td></tr>
-      <tr><td class="el">CORS Restriction</td><td>Add the headers that stop a browser from blocking the response, including responses to Try it out in the Developer Portal.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-cors-restriction.html</a></td></tr>
-      <tr><td class="el">IP Restriction</td><td>Restrict access by the client IP address a request comes from.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-ip-restriction.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-ip-restriction.html</a></td></tr>
-      <tr><td class="el">Authorized Request Validator</td><td>Validate requests after authorization and return a custom response.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-auth-request-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-auth-request-validator.html</a></td></tr>
-      <tr><td class="el">Early Request Validator</td><td>Validate a request before authentication and return a custom response.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-early-request-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-early-request-validator.html</a></td></tr>
-      <tr><td class="el">Json Validator</td><td>Validate a request against a JSON schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-json-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-json-validator.html</a></td></tr>
-      <tr><td class="el">SQL Threat Detector</td><td>Protect against SQL injection in the header, path, query, and payload of a request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-sql-threat-detector.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-sql-threat-detector.html</a></td></tr>
-      <tr><td class="el">XML DTD Validator</td><td>Validate a request against an XML DTD schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-xml-dtd-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-xml-dtd-validator.html</a></td></tr>
-      <tr><td class="el">XML XSD Validator</td><td>Validate a request against an XML XSD schema.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-xml-xsd-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-xml-xsd-validator.html</a></td></tr>
+      <tr><td class="el">Inbound TLS</td><td class="cur">Requests are being verified by TLS certificates</td><td>Checks the client TLS certificate against the Groundplex truststore.</td></tr>
+      <tr><td class="el">CORS restriction</td><td class="cur">Requests are having the specified CORS headers added</td><td>Sets the specified CORS headers.</td></tr>
+      <tr><td class="el">IP restriction</td><td class="cur">Only requests from the specified IP addresses are being accepted</td><td>Accepts only requests from the specified IP addresses.</td></tr>
+      <tr><td class="el">Authorized request validator</td><td class="cur">Requests are being authorized against specified rules</td><td>Validates authorized requests against the specified rules.</td></tr>
+      <tr><td class="el">Early request validator</td><td class="cur">Requests are being validated against specified rule</td><td>Validates requests against the specified rules before authentication.</td></tr>
+      <tr><td class="el">JSON validator</td><td class="cur">Requests are being validated against the specified schema</td><td>Validates requests against the specified JSON schema.</td></tr>
+      <tr><td class="el">SQL threat detector</td><td class="cur">Requests are being checked for SQL injection attempts</td><td>Checks requests for SQL injection attempts.</td></tr>
+      <tr><td class="el">XML DTD validator</td><td class="cur">Requests are being validated against the specified DTD</td><td>Validates requests against the specified DTD.</td></tr>
+      <tr><td class="el">XML XSD validator</td><td class="cur">Requests are being validated against the specified XSD</td><td>Validates requests against the specified XSD.</td></tr>
       <tr class="group"><th colspan="3" scope="colgroup">Authenticate</th></tr>
-      <tr><td class="el">Anonymous Authenticator</td><td>Allow anonymous access to a task, with the roles you set in this rule.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-anonymous-authenticator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-anonymous-authenticator.html</a></td></tr>
-      <tr><td class="el">API Key Authenticator</td><td>Authenticate a client with an API key in a header or query parameter.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-key-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-key-auth.html</a></td></tr>
-      <tr><td class="el">Basic Authentication</td><td>Authenticate requests to service endpoints with a username and password.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/basic-auth-rule.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/basic-auth-rule.html</a></td></tr>
-      <tr><td class="el">Callout Authenticator</td><td>Authenticate a client by calling a REST service to validate the token in the request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-callout-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-callout-auth.html</a></td></tr>
-      <tr><td class="el">OAuth2 Client Credential</td><td>Authenticate users with an OAuth 2.0 token.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-oauth2-client-credentials.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-oauth2-client-credentials.html</a></td></tr>
-      <tr><td class="el">Generic OAuth2</td><td>Authenticate users registered with an OAuth 1, OAuth 2, or OpenID Connect identity provider.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/generic-oauth2.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/generic-oauth2.html</a></td></tr>
-      <tr><td class="el">JWT Validator</td><td>Authenticate a request with a JSON Web Token (JWT).</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-jwt-validator.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-jwt-validator.html</a></td></tr>
+      <tr><td class="el">Anonymous authenticator</td><td class="cur">Authenticating anonymous requests as specified role</td><td>Authenticates anonymous requests with the specified role.</td></tr>
+      <tr><td class="el">API key authenticator</td><td class="cur">Authenticating requests only for specified API keys</td><td>Authenticates requests that have the specified API keys.</td></tr>
+      <tr><td class="el">Basic authentication</td><td class="cur">Authenticating requests using supplied username/password</td><td>Authenticates requests with a username and password.</td></tr>
+      <tr><td class="el">Callout authenticator</td><td class="cur">Authenticating requests’ credentials using the specified service</td><td>Authenticates requests by calling the specified service.</td></tr>
+      <tr><td class="el">OAuth 2.0 client credential</td><td class="cur">Authenticating requests using specified OAuth service</td><td>Authenticates requests with the specified OAuth 2.0 service.</td></tr>
+      <tr><td class="el">Generic OAuth 2.0</td><td class="cur">Authorizes requests using specified OAuth service</td><td>Authenticates requests with the specified OAuth service.</td></tr>
+      <tr><td class="el">JWT validator</td><td class="cur">Authenticating requests using specified JWT token</td><td>Authenticates requests with the specified JWT.</td></tr>
       <tr class="group"><th colspan="3" scope="colgroup">Authorize</th></tr>
-      <tr><td class="el">Authorize By Role</td><td>Authorize a request by the client&#x27;s role and reject unauthorized requests with a 403 Forbidden error.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-authorize-by-role.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-authorize-by-role.html</a></td></tr>
+      <tr><td class="el">Authorize by role</td><td class="cur">Authorizing requests only for specified roles</td><td>Authorizes requests only for the specified roles.</td></tr>
       <tr class="group"><th colspan="3" scope="colgroup">Shape</th></tr>
-      <tr><td class="el">Client Throttling</td><td>Limit how often a client can invoke a task in a time period, to protect the Snaplex from too many requests.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-client-throttling.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-client-throttling.html</a></td></tr>
-      <tr><td class="el">HTTP Retry</td><td>Set up retry logic for requests to your endpoints.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-http-retry.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-http-retry.html</a></td></tr>
-      <tr><td class="el">Request Size Limit</td><td>Limit the size of each request.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-request-size-limit.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-request-size-limit.html</a></td></tr>
-      <tr><td class="el">HTTP Redirect</td><td>Manage HTTP redirection for API requests.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-http-redirect.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-http-redirect.html</a></td></tr>
-      <tr><td class="el">Response Cache</td><td>Manage response times for static responses that clients request often, and reduce the load on the upstream API and the proxy server.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-cache.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-cache.html</a></td></tr>
+      <tr><td class="el">Client throttling</td><td class="cur">Repeat requests are being limited to no more than the specified limit</td><td>Limits repeat requests to the specified limit.</td></tr>
+      <tr><td class="el">HTTP retry</td><td class="cur">Requests that meet the specified criteria are being retried on failure</td><td>Retries requests that meet the specified criteria when they fail.</td></tr>
+      <tr><td class="el">Request size limit</td><td class="cur">Only requests under the specified size limit are being accepted</td><td>Accepts only requests under the specified size limit.</td></tr>
+      <tr><td class="el">HTTP redirect</td><td class="cur">Requests that meet the criteria are being redirected according to the specified rules</td><td>Redirects requests that meet the specified criteria.</td></tr>
+      <tr><td class="el">Response cache</td><td class="cur">Requests that meet the specified criteria are returning cached responses</td><td>Returns cached responses for requests that meet the specified criteria.</td></tr>
       <tr class="group"><th colspan="3" scope="colgroup">Transform</th></tr>
-      <tr><td class="el">Request Transformer</td><td>Transform a request before the other rules and the pipeline process it.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-request-transformer.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-request-transformer.html</a></td></tr>
-      <tr><td class="el">Response Mapper</td><td>Transform the response body with expression and target path mappings.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-mapper.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-mapper.html</a></td></tr>
-      <tr><td class="el">Response Transformer</td><td>Add, remove, or change response headers.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-response-transformer.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-response-transformer.html</a></td></tr>
+      <tr><td class="el">Request transformer</td><td class="cur">Requests’ headers are being transformed as specified</td><td>Transforms request headers as specified.</td></tr>
+      <tr><td class="el">Response mapper</td><td class="cur">Response body fields are being remapped as specified</td><td>Remaps response body fields as specified.</td></tr>
+      <tr><td class="el">Response transformer</td><td class="cur">Responses’ headers are being transformed as specified</td><td>Transforms response headers as specified.</td></tr>
       <tr class="group"><th colspan="3" scope="colgroup">Outbound</th></tr>
-      <tr><td class="el">Outbound Basic Auth</td><td>Set up a Basic Authentication account to verify a proxy endpoint when you connect to a service or system.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-basic-auth.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-basic-auth.html</a></td></tr>
-      <tr><td class="el">Outbound JWT Policy</td><td>Authenticate outbound requests with a JWT.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-jwt.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-jwt.html</a></td></tr>
-      <tr><td class="el">Outbound Oauth2</td><td>Enforce OAuth2 authentication for upstream API calls with a client ID and client secret.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-oauth2.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-oauth2.html</a></td></tr>
-      <tr><td class="el">Outbound TLS</td><td>Verify outbound endpoints with TLS certificates during API processing.</td><td class="lnk"><a href="https://docs.snaplogic.com/api-m/reference/apic-outbound-tls.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/reference/apic-outbound-tls.html</a></td></tr>
+      <tr><td class="el">Outbound basic auth</td><td class="cur">Outbound requests are being authenticated with Basic Auth</td><td>Authenticates outbound requests with Basic Authentication.</td></tr>
+      <tr><td class="el">Outbound JWT policy</td><td class="cur">Outbound requests are being authenticated using specified JWT token</td><td>Authenticates outbound requests with the specified JWT.</td></tr>
+      <tr><td class="el">Outbound OAuth 2.0</td><td class="cur">Outbound requests are being authenticated using specified OAuth2 service</td><td>Authenticates outbound requests with the specified OAuth 2.0 service.</td></tr>
+      <tr><td class="el">Outbound TLS</td><td class="cur">Outbound requests are being verified using specified TLS certificates</td><td>Verifies outbound endpoints with the specified TLS certificates.</td></tr>
     </tbody>
   </table>
 </section>
@@ -419,9 +475,16 @@ const annotations = [
   {
     title: "A rule has no description and no link to the docs",
     problem: "The rule dialog opens with the rule name and its fields. Nothing says what the rule does or where to learn more, so a reader has to leave the dialog and find the rule's page in the docs. There are 29 rules.",
-    fix: "Add a one-sentence description and a Learn more link under the rule name in every rule. The table below proposes the sentence and the link for each rule.",
+    fix: "Add a one-sentence description and a Learn more link under the rule name in every rule. The first table below proposes the sentence and the link for each rule.",
     section: "block-rule",
     propBlock: "prop-block-rule"
+  },
+  {
+    title: "The default Description is passive and inconsistent",
+    problem: "The Description field opens with “Requests are having the specified CORS headers added.” It's in the passive voice and the progressive tense. Across the rules, some defaults start with the request (“Requests are being validated…”), some with a verb in -ing (“Authenticating requests…”), and some with a verb in -s (“Authorizes requests…”).",
+    fix: "Write every default in the active voice and the present tense, starting with a verb: “Sets the specified CORS headers.” The second table below proposes a default for each rule.",
+    section: "block-desc",
+    propBlock: "prop-block-desc"
   }
 ];
 

@@ -1214,7 +1214,7 @@
       "unreportedLabel": "Unreported issue 04",
       "severity": "Low",
       "category": "Content clarity / labeling",
-      "summary": "None of the 29 rules has a description or a link to the docs, so a reader can't tell from the rule dialog what the rule does. The page proposes a description and a Learn more link for every rule.",
+      "summary": "None of the 29 rules has a description or a link to the docs, and the default Description is passive and inconsistent. The page proposes a description, a Learn more link, a title in JellyRoll casing, and a default Description for every rule.",
       "mockups": {
         "comparison": "apim-3/rules/comparison.html"
       },
@@ -1222,6 +1222,10 @@
         {
           "target": "Rule title",
           "callout": "No description and no link to the docs."
+        },
+        {
+          "target": "Description field",
+          "callout": "The default is passive and inconsistent across rules."
         }
       ]
     },

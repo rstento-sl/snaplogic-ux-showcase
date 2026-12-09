@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Service version: Subscriptions tab</title>
+<style>
+  @font-face {
+    font-family: "Acherus Grotesque";
+    font-style: normal; font-weight: 400; font-display: swap;
+    src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-regular.woff2") format("woff2");
+  }
+  @font-face {
+    font-family: "Acherus Grotesque";
+    font-style: normal; font-weight: 800; font-display: swap;
+    src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-extrabold.woff2") format("woff2");
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #131C35;
+    --dim: #7D8695;
+    --canvas: #EBEDF1;
+    --hairline: #D7DCE3;
+    --teal: #09817F;
+    --red: #E31C3D;
+    --red-dark: #B61631;
+    --green: #017D1B;
+    --green-dark: #015c14;
+    --blue: #0841B4;
+    --orange: #C75209;
+    --orange-tint: #FEF0E7;
+    --mono: ui-monospace, "SF Mono", "Menlo", "Consolas", monospace;
+  }
+
+  body {
+    font-family: "Acherus Grotesque", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: var(--canvas);
+  }
+
+  .topbar { height: 4px; background: var(--teal); }
+
+  .showcase-header { max-width: 1500px; margin: 0 auto; padding: 20px 32px 16px; }
+  .breadcrumb { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+  .path { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .path .sep { margin: 0 6px; color: var(--hairline); }
+  .back-link { font-size: 12px; font-weight: 700; color: var(--teal); text-decoration: none; }
+  .back-link:hover { text-decoration: underline; }
+  .issue-heading { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+  .issue-heading h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.005em; }
+  .header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+  .header-links { margin-left: auto; display: flex; align-items: baseline; gap: 18px; }
+  .related-link {
+    color: var(--teal); font-size: 12px; font-weight: 700;
+    text-decoration: none; white-space: nowrap;
+  }
+  .related-link:hover { text-decoration: underline; }
+  .wip {
+    display: inline-flex; align-items: center; gap: 7px;
+    margin-left: 10px; padding: 3px 11px; border-radius: 999px;
+    background: var(--orange-tint); border: 1px solid var(--orange);
+    color: #8a4a12; font-size: 11px; font-weight: 700; letter-spacing: 0.02em;
+    vertical-align: 3px;
+  }
+  .wip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--orange); flex-shrink: 0; }
+
+  .section-h {
+    max-width: 1500px; margin: 16px auto 0; padding: 0 32px 12px;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.005em; color: var(--ink);
+  }
+
+  .compare-grid {
+    max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
+  }
+  @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; gap: 40px; } }
+
+  .compare-col-label {
+    font-size: 20px; font-weight: 800; letter-spacing: -0.01em;
+    color: #fff; padding: 14px 24px; border-radius: 6px 6px 0 0;
+  }
+  .compare-col-label.current { background: #FDF3F5; color: var(--red-dark); }
+  .compare-col-label.proposed { background: var(--teal); }
+
+  .sheet { position: relative; }
+  .sheet.current { transform: rotate(-0.4deg); }
+  @media (max-width: 900px) { .sheet.current { transform: none; } }
+  .stamp {
+    position: absolute; top: -11px; right: 20px;
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    background: #fff; padding: 3px 10px; border-radius: 3px; z-index: 5;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+  }
+  .stamp.redline { color: var(--red); border: 1.5px solid var(--red); transform: rotate(-3deg); }
+  .stamp.proposed-stamp { color: var(--teal); border: 1.5px solid var(--teal); transform: rotate(2deg); }
+
+  .page-wrapper {
+    background: #F7F8FA; border: 1px solid #ddd; border-radius: 6px;
+    padding: 24px 26px 30px; box-shadow: 0 6px 20px rgba(31,33,37,0.08); position: relative;
+  }
+
+  /* ── Screenshots with hotspots ── */
+  .shot-wrap { position: relative; }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 4px; background: #fff; }
+  .hot { position: absolute; border-radius: 4px; }
+  .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
+  .shot-note { margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #6b7280;
+    text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto; }
+
+  /* ── Pins + popovers ── */
+  .pin {
+    position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
+    border-radius: 50%; background: var(--red); color: #fff; font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 300;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3); border: 2px solid #fff;
+    transition: transform 0.15s, background 0.15s; user-select: none;
+  }
+  .pin:hover { transform: scale(1.15); background: var(--red-dark); }
+  .pin.active { background: var(--red-dark); transform: scale(1.15); }
+  .pin.green { background: var(--green); }
+  .pin.green:hover { background: var(--green-dark); }
+  .pin.green.active { background: var(--green-dark); transform: scale(1.15); }
+
+  .highlighted { box-shadow: 0 0 0 2px var(--red); border-radius: 6px; }
+  .prop-highlighted { box-shadow: 0 0 0 2px var(--green); border-radius: 6px; }
+
+  /* Summary of proposed microcopy and help links, above the comparison. */
+  .summary { max-width: 1500px; margin: 4px auto 28px; padding: 0 32px; }
+  .summary h2 { font-size: 19px; font-weight: 800; color: var(--ink); margin-bottom: 4px; }
+  .summary-table { width: 100%; border-collapse: collapse; background: #fff;
+    border: 1px solid var(--hairline); border-radius: 8px; overflow: hidden; font-size: 12.5px; color: var(--ink); }
+  .summary-table th, .summary-table td { text-align: left; vertical-align: top; padding: 5px 10px;
+    border-bottom: 1px solid var(--hairline); line-height: 1.5; }
+  .summary-table thead th { font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.04em; color: var(--dim); background: #F7F8FA; }
+  .summary-table tr.group th { font-size: 11.5px; padding: 4px 10px; font-weight: 700; color: var(--ink); background: var(--canvas); }
+  .summary-table td.el { width: 15%; font-weight: 600; }
+  .summary-table td.cur { width: 20%; color: var(--dim); }
+  .summary-table td.why { width: 26%; color: #444; }
+  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
+
+  /* The proposed page on its own, below the comparison. */
+  .clean-view { max-width: 1500px; margin: 40px auto 0; padding: 0 32px 40px; }
+  .clean-view h2 {
+    font-size: 19px; font-weight: 800; letter-spacing: -0.005em;
+    color: var(--ink); margin-bottom: 4px;
+  }
+  .clean-sub { font-size: 12px; color: var(--dim); margin-bottom: 14px; }
+  .clean-cap { font-size: 13px; font-weight: 700; color: var(--ink); margin: 22px 0 8px; }
+  .clean-mount { max-width: 734px; }
+  .clean-mount .highlighted, .clean-mount .prop-highlighted { box-shadow: none; }
+
+  /* Says what each mark on the page means, using the mark itself. */
+  .legend {
+    display: flex; flex-wrap: wrap; align-items: center;
+    gap: 8px 22px; margin-top: 10px; flex: 1 1 auto; min-width: 0;
+  }
+  .legend-item {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; color: var(--dim); line-height: 1.4;
+  }
+  .legend-sym {
+    width: 20px; height: 20px; border-radius: 50%; flex-shrink: 0;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: #fff;
+    border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .legend-sym.red { background: var(--red); }
+  .legend-sym.green { background: var(--green); }
+
+  .popover {
+    display: none; position: fixed; width: 390px;
+    max-width: calc(100vw - 16px); max-height: calc(100vh - 16px);
+    background: #fff; border: 1px solid #ddd; border-radius: 8px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.18); z-index: 400; overflow-y: auto;
+  }
+  .popover-header { background: var(--red); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 10px; }
+  .popover-header.green { background: var(--green); }
+  .popover-header .pin-label {
+    width: 22px; height: 22px; border-radius: 50%; background: rgba(255,255,255,0.25);
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .popover-header h3 { font-size: 14px; font-weight: 700; line-height: 1.3; }
+  .popover-body { padding: 16px; }
+  .popover-problem { font-size: 13px; color: #333; line-height: 1.6; }
+  .popover-jump-btn {
+    display: inline-block; margin-top: 14px; padding: 8px 16px; border-radius: 4px;
+    border: none; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .popover-jump-btn.to-fix { background: var(--green); color: #fff; }
+  .popover-jump-btn.to-problem { background: var(--red); color: #fff; }
+  .popover-footer {
+    padding: 10px 16px; background: #f8f8f8; display: flex; justify-content: space-between;
+    align-items: center; font-size: 12px; color: #888; border-top: 1px solid #eee;
+  }
+  .popover-nav { display: flex; gap: 8px; }
+  .popover-nav button { padding: 4px 12px; border: 1px solid #ccc; border-radius: 4px; background: #fff; font-size: 12px; cursor: pointer; color: #444; }
+  .popover-nav button:hover { background: #f0f0f0; }
+  .popover-nav button:disabled { opacity: 0.4; cursor: not-allowed; }
+  .close-btn { background: none; border: none; font-size: 18px; color: #fff; cursor: pointer; margin-left: auto; line-height: 1; padding: 0 0 0 8px; }
+
+  /* ── Service version page ── */
+  .sv-head { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid #EDF0F4; }
+  .sv-back { font-size: 18px; color: #131C35; line-height: 1; }
+  .sv-status { border: 1.5px solid #0B43B8; color: #0B43B8; border-radius: 999px; padding: 2px 12px; font-size: 12px; white-space: nowrap; }
+  .sv-name { font-size: 20px; font-weight: 800; white-space: nowrap; }
+  .sv-name .ver { font-weight: 400; }
+  .sv-name .chev { font-size: 13px; margin-left: 4px; color: #131C35; }
+  .out-btn { border: 1px solid #0B43B8; color: #0B43B8; background: #fff; border-radius: 4px;
+    font-size: 12px; font-weight: 600; padding: 7px 12px; white-space: nowrap; font-family: inherit; }
+
+  .menu { background: #fff; border: 1px solid #9DB3E0; border-radius: 6px; padding: 6px 0;
+    box-shadow: 0 4px 14px rgba(11,67,184,0.12); font-size: 12.5px; min-width: 210px; }
+  .menu .grp { color: #3E6BC6; font-weight: 600; padding: 5px 14px 3px; }
+  .menu .item { padding: 4px 14px 4px 24px; }
+  /* Proposed: one menu button rather than a split button, as on the Endpoints tab page. */
+  .mb-wrap { margin-left: auto; position: relative; }
+  .menu-btn { display: inline-flex; align-items: center; gap: 10px; background: #0B43B8; color: #fff; border: 0;
+    border-radius: 4px; font-family: inherit; font-size: 12px; font-weight: 700; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+  .menu-btn:hover { background: #09379A; }
+  .menu-btn:focus-visible { outline: 2px solid #0B43B8; outline-offset: 2px; }
+  .mb-caret { transition: transform 0.15s; }
+  .menu-btn[aria-expanded="true"] .mb-caret { transform: rotate(180deg); }
+  .pop-menu { display: none; position: absolute; top: calc(100% + 4px); right: 0; z-index: 60; text-align: left; }
+  .pop-menu.open { display: block; }
+  .pop-menu .item { display: block; width: 100%; text-align: left; background: none; border: 0; font-family: inherit;
+    font-size: 12.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
+  .pop-menu .item:hover { background: var(--canvas); }
+  .pop-menu .item:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
+
+  .sv-meta { display: grid; grid-template-columns: 1fr auto; gap: 14px 24px; padding: 14px 0 6px; font-size: 12.5px; }
+  .sv-desc { color: #131C35; }
+  .sv-dates { display: grid; gap: 8px; }
+  .lbl { font-size: 10.5px; font-weight: 600; color: #131C35; margin-bottom: 2px; }
+  .lbl.caps { font-variant: small-caps; text-transform: lowercase; font-size: 13px; letter-spacing: 0.02em; }
+  .val { color: #131C35; }
+  .val.none { color: #6B768A; }
+  .sv-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 0 16px; font-size: 12.5px; }
+
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid #D7DCE3; font-size: 13.5px; margin-bottom: 12px; }
+  .tabs span { padding: 6px 0 8px; color: #131C35; }
+  .tabs .on { color: #0B43B8; font-weight: 700; border-bottom: 3px solid #0B43B8; }
+  .tab-sub { font-size: 12.5px; color: #444; line-height: 1.5; margin: 0 0 12px; }
+  .tab-sub a { color: var(--blue); text-decoration: none; }
+  .tab-sub a:hover { text-decoration: underline; }
+
+  .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: #fff; border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 6px rgba(11,67,184,0.14); margin-bottom: 14px; }
+  .dd { border: 1px solid #0B43B8; color: #0B43B8; border-radius: 4px; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+  .dd.off { border-color: #C9D2E0; color: #9AA3B2; }
+  .dd-wrap { display: flex; align-items: center; gap: 6px; font-size: 12px; }
+  .counts { display: flex; align-items: center; gap: 12px; font-size: 12.5px; }
+  .counts span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .counts svg { width: 15px; height: 15px; }
+
+  /* Subscriptions off */
+  .sub-off { text-align: center; padding: 22px 0 8px; font-size: 13px; }
+  .sub-off p { margin-bottom: 14px; }
+
+  /* Proposed stats: one grid, so every value shares a size and a baseline.
+     The time-window label spans only the two stats it covers, as on the Endpoints tab page. */
+  .stats-prop { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12px;
+    text-align: center; padding: 4px 0 14px; }
+  .sp-win { grid-column: 3 / 5; grid-row: 1; font-size: 10.5px; font-weight: 700; color: #5E6470;
+    padding-bottom: 4px; margin-bottom: 6px; border-bottom: 1px solid #C9D2E0; position: relative; }
+  .sp-v { grid-row: 2; font-size: 18px; font-weight: 700; line-height: 26px; color: #131C35; white-space: nowrap; }
+  .sp-v.none { font-weight: 600; color: #5E6470; }
+  .sp-k { grid-row: 3; font-size: 10.5px; color: #5E6470; letter-spacing: 0.04em; margin-top: 2px; }
+
+  .h-sec { font-size: 15px; font-weight: 800; margin: 4px 0 8px; }
+
+  /* Subscription table */
+  .st { background: #fff; border: 1px solid #C9D2E0; border-radius: 4px; font-size: 12px; }
+  .st-bar { display: flex; align-items: center; gap: 14px; padding: 9px 12px; border-bottom: 1px solid #E2E6EC; }
+  .st-bar .n { font-weight: 700; padding-right: 14px; border-right: 1px solid #C9D2E0; }
+  .st-bar .f { color: #0B43B8; }
+  .st-bar .c { color: #9DB3E0; }
+  .st-bar .cfg { margin-left: auto; display: inline-flex; }
+  .st-bar .cfg svg { width: 16px; height: 16px; display: block; }
+  .st-head { display: grid; grid-template-columns: 1.6fr 1fr 1fr; font-weight: 700; border-bottom: 1px solid #E2E6EC; }
+  .st-head > div { padding: 9px 12px; position: relative; white-space: nowrap; }
+  .st-empty { padding: 18px 12px 14px; font-style: italic; color: #5E6470; position: relative; }
+
+  /* Pins run top to bottom. */
+  #green-pin-1 { top: -2px; left: -32px; right: auto; }
+  #green-pin-6 { top: 22px; left: -32px; right: auto; }
+</style>
+</head>
+<body>
+
+<div class="topbar"></div>
+
+<div class="showcase-header">
+  <div class="breadcrumb">
+    <a class="back-link" href="../index.html">← All APIM 3.0 issues</a>
+    <span class="path">apim-3 <span class="sep">/</span> manage <span class="sep">/</span> service-version <span class="sep">/</span> subscriptions</span>
+  </div>
+  <div class="issue-heading">
+    <h1>Service version: Subscriptions tab</h1>
+    <span class="wip"><span class="dot"></span>Work in progress</span>
+  </div>
+  <div class="header-row">    <div class="header-links">
+      <a class="related-link" href="../service-version-assets/comparison.html">← Previous: Service version: Assets tab</a>
+    </div>
+  </div>
+</div>
+
+<section class="summary" aria-labelledby="summary-h">
+  <h2 id="summary-h">Summary</h2>
+  <table class="summary-table">
+    <thead>
+      <tr><th scope="col">Element</th><th scope="col">Current</th><th scope="col">Proposed</th><th scope="col">Why</th></tr>
+    </thead>
+    <tbody>
+      <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Configure subscriptions, approve, reject, renew, or revoke them.</td><td class="why">Nothing says what you do on this tab.</td></tr>
+      <tr><td class="el">Message when subscriptions are off</td><td class="cur">Subscriptions are not currently enabled for this Service.</td><td>Configure subscriptions and publish to enable subscriptions.</td><td class="why">Subscriptions start only when you publish the version.</td></tr>
+      <tr><td class="el">Section dropdown label</td><td class="cur">None</td><td>Go to</td><td class="why">The dropdown jumps to a section. It doesn&#8217;t filter.</td></tr>
+      <tr><td class="el">Toolbar counts</td><td class="cur">Icons only</td><td>Pending · Warnings · Errors</td><td class="why">Nothing says the alarm clock counts pending requests.</td></tr>
+      <tr><td class="el">Stats with a value of zero</td><td class="cur">N/A</td><td>0, or None for Avg. time pending</td><td class="why">N/A stands for zero.</td></tr>
+      <tr><td class="el">Table column</td><td class="cur">Owner</td><td>Subscriber</td><td class="why">The header&#8217;s Owner is the service owner.</td></tr>
+      <tr><td class="el">Table column</td><td class="cur">Request pending</td><td>Time pending</td><td class="why">The column shows how long each request has waited, to match Avg. time pending.</td></tr>
+      <tr><td class="el">Empty Pending subscriptions table</td><td class="cur">No items to display.</td><td>No pending requests. New requests appear here for you to approve or reject.</td><td class="why">Nothing says what&#8217;s missing.</td></tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
+      <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/workflows/enable-subscription.html</a></td><td class="why">No link to the docs.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="header-row legend-row" style="max-width:1500px;margin:-12px auto 10px;padding:0 32px">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-sym red">1</span>Click for what's confusing</span>
+      <span class="legend-item"><span class="legend-sym green">1</span>Click for the proposed fix</span>
+    </div>
+</div>
+
+
+<!-- ═══════════ Subscriptions off ═══════════ -->
+<h2 class="section-h">Subscriptions off</h2>
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+        <div class="shot-wrap">
+          <img class="shot" src="subscriptions-off.png" alt="The Subscriptions tab of an unpublished service version with subscriptions off. A disabled Pending subscriptions dropdown, warning and error counts, and a Subscription settings button sit above the message: Subscriptions are not currently enabled for this Service. A Turn on subscription button sits under it.">
+          <div class="hot" id="block-tabs" style="left:0.5%; top:54.5%; width:99%; height:6.6%;">
+            <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+          </div>
+          <div class="hot" id="block-off" style="left:33.5%; top:75.5%; width:33%; height:17.5%;">
+            <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+          </div>
+        </div>
+        <p class="shot-note">A screenshot of the Subscriptions tab before you configure subscriptions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <span class="stamp proposed-stamp">PROPOSED</span>
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page">
+        <div class="sv-head">
+            <span class="sv-back">‹</span>
+            <span class="sv-status">Unpublished</span>
+            <span class="sv-name">Hello World/ <span class="ver">0.1</span><span class="chev">⌄</span></span>
+            <span class="mb-wrap">
+              <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false"><span>Service and version actions</span><span class="mb-caret">⌄</span></button>
+              <div class="menu pop-menu" role="menu">
+                <div class="grp">Service</div>
+                <button class="item" type="button" role="menuitem">Edit service details</button>
+                <button class="item" type="button" role="menuitem">New version</button>
+                <button class="item" type="button" role="menuitem">Import new version</button>
+                <div class="grp">Service version</div>
+                <button class="item" type="button" role="menuitem">Edit version details</button>
+                <button class="item" type="button" role="menuitem">Duplicate version</button>
+                <button class="item" type="button" role="menuitem">Delete version</button>
+              </div>
+            </span>
+        </div>
+        <div class="sv-meta">
+          <div class="sv-desc">First version of Hello World</div>
+          <div class="sv-dates">
+            <div><div class="lbl caps">Last updated</div><div class="val">Dec 02, 2026 12:13:56 PM</div></div>
+            <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
+            <div><div class="lbl caps">Owner</div><div class="val">rstento@snaplogic.com</div></div>
+          </div>
+        </div>
+        <div class="sv-fields">
+          <div><div class="lbl caps">Servers</div><div class="val none">None</div></div>
+          <div><div class="lbl caps">URL slug</div><div class="val">hello-world</div></div>
+          <div><div class="lbl caps">Tags</div><div class="val none">None</div></div>
+        </div>
+
+        <div id="prop-block-tabs" style="position: relative;">
+          <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
+          <div class="tabs"><span>Endpoints</span><span>Policies</span><span>Assets</span><span class="on">Subscriptions</span><span>Documentation</span></div>
+          <p class="tab-sub">Configure subscriptions, approve, reject, renew, or revoke them. <a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">Learn more.</a></p>
+        </div>
+
+        <div class="toolbar">
+          <div class="dd-wrap"><span>Go to</span><span class="dd off">Pending subscriptions ⌄</span></div>
+          <div class="counts">
+            <span><svg viewBox="0 0 24 24" fill="#131C35"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>0 warnings</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#131C35" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#131C35"/><path d="M9 9h6v7a3 3 0 0 1-6 0z" stroke="#fff"/><path d="M12 9v9M7 12h2M15 12h2" stroke="#fff"/></svg>0 errors</span>
+          </div>
+          <span class="out-btn">Subscription settings</span>
+        </div>
+
+        <div class="sub-off" id="prop-block-off" style="position: relative;">
+          <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
+          <p>Configure subscriptions and publish to enable subscriptions.</p>
+          <span class="out-btn">Turn on subscription</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+
+<!-- ═══════════ Subscriptions on ═══════════ -->
+<h2 class="section-h">Subscriptions on</h2>
+<div class="compare-grid">
+
+  <!-- ── Current UI ── -->
+  <div>
+    <div class="sheet current">
+      <span class="stamp redline">REDLINE</span>
+      <div class="compare-col-label current">Current UI</div>
+      <div class="page-wrapper">
+        <div class="shot-wrap">
+          <img class="shot" src="subscriptions-on.png" alt="The Subscriptions tab with subscriptions configured. The toolbar holds a Pending subscriptions dropdown, alarm clock, warning, and error counts, and a Subscription settings button. Under the Last 24 hours heading, four stats read N/A: Pending, Subscribed, Avg. time pending, and Daily requests. The Pending subscriptions table has the columns Application, Owner, and Request pending, and reads No items to display.">
+          <div class="hot" id="block-goto" style="left:5.3%; top:46.4%; width:15.9%; height:5%;">
+            <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
+          </div>
+          <div class="hot" id="block-counts" style="left:43.8%; top:46.8%; width:11%; height:3.8%;">
+            <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
+          </div>
+          <div class="hot" id="block-window" style="left:0.8%; top:55.3%; width:10.4%; height:3.8%;">
+            <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
+          </div>
+          <div class="hot" id="block-values" style="left:8%; top:61.6%; width:84%; height:7.2%;">
+            <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
+          </div>
+          <div class="hot" id="block-owner" style="left:43.6%; top:87.2%; width:24.6%; height:4.4%;">
+            <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
+          </div>
+          <div class="hot" id="block-pending" style="left:68.6%; top:87.2%; width:18.7%; height:4.4%;">
+            <div class="pin" id="pin-8" onclick="openPopover(8, event)">8</div>
+          </div>
+          <div class="hot" id="block-empty" style="left:6.4%; top:93.8%; width:86%; height:3.8%;">
+            <div class="pin" id="pin-9" onclick="openPopover(9, event)">9</div>
+          </div>
+        </div>
+        <p class="shot-note">A screenshot of the Subscriptions tab after you configure subscriptions.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Proposed ── -->
+  <div>
+    <div class="sheet proposed">
+      <span class="stamp proposed-stamp">PROPOSED</span>
+      <div class="compare-col-label proposed">Proposed improvement</div>
+      <div class="page-wrapper" id="proposed-page-on">
+        <div class="sv-head">
+            <span class="sv-back">‹</span>
+            <span class="sv-status">Unpublished</span>
+            <span class="sv-name">Hello World/ <span class="ver">0.1</span><span class="chev">⌄</span></span>
+            <span class="mb-wrap">
+              <button class="menu-btn" type="button" aria-haspopup="true" aria-expanded="false"><span>Service and version actions</span><span class="mb-caret">⌄</span></button>
+              <div class="menu pop-menu" role="menu">
+                <div class="grp">Service</div>
+                <button class="item" type="button" role="menuitem">Edit service details</button>
+                <button class="item" type="button" role="menuitem">New version</button>
+                <button class="item" type="button" role="menuitem">Import new version</button>
+                <div class="grp">Service version</div>
+                <button class="item" type="button" role="menuitem">Edit version details</button>
+                <button class="item" type="button" role="menuitem">Duplicate version</button>
+                <button class="item" type="button" role="menuitem">Delete version</button>
+              </div>
+            </span>
+        </div>
+        <div class="sv-meta">
+          <div class="sv-desc">First version of Hello World</div>
+          <div class="sv-dates">
+            <div><div class="lbl caps">Last updated</div><div class="val">Dec 02, 2026 12:13:56 PM</div></div>
+            <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
+            <div><div class="lbl caps">Owner</div><div class="val">rstento@snaplogic.com</div></div>
+          </div>
+        </div>
+        <div class="sv-fields">
+          <div><div class="lbl caps">Servers</div><div class="val none">None</div></div>
+          <div><div class="lbl caps">URL slug</div><div class="val">hello-world</div></div>
+          <div><div class="lbl caps">Tags</div><div class="val none">None</div></div>
+        </div>
+
+        <div class="tabs"><span>Endpoints</span><span>Policies</span><span>Assets</span><span class="on">Subscriptions</span><span>Documentation</span></div>
+        <p class="tab-sub">Configure subscriptions, approve, reject, renew, or revoke them. <a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">Learn more.</a></p>
+
+        <div class="toolbar">
+          <div id="prop-block-goto" style="position: relative;" class="dd-wrap">
+            <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
+            <span>Go to</span><span class="dd">Pending subscriptions ⌄</span>
+          </div>
+          <div id="prop-block-counts" style="position: relative;" class="counts">
+            <div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#131C35" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M3.5 5.5 6.5 3M20.5 5.5 17.5 3"/></svg>0 pending</span>
+            <span><svg viewBox="0 0 24 24" fill="#131C35"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>0 warnings</span>
+            <span><svg viewBox="0 0 24 24" fill="none" stroke="#131C35" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#131C35"/><path d="M9 9h6v7a3 3 0 0 1-6 0z" stroke="#fff"/><path d="M12 9v9M7 12h2M15 12h2" stroke="#fff"/></svg>0 errors</span>
+          </div>
+          <span class="out-btn">Subscription settings</span>
+        </div>
+
+        <div class="stats-prop" id="prop-block-values" style="position: relative;">
+          <div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div>
+          <div class="sp-win" id="prop-block-window"><div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>Last 24 hours</div>
+          <div class="sp-v" style="grid-column: 1;">0</div>
+          <div class="sp-v" style="grid-column: 2;">0</div>
+          <div class="sp-v none" style="grid-column: 3;">None</div>
+          <div class="sp-v" style="grid-column: 4;">0</div>
+          <div class="sp-k" style="grid-column: 1;">PENDING</div>
+          <div class="sp-k" style="grid-column: 2;">SUBSCRIBED</div>
+          <div class="sp-k" style="grid-column: 3;">AVG. TIME PENDING</div>
+          <div class="sp-k" style="grid-column: 4;">DAILY REQUESTS</div>
+        </div>
+
+        <div class="h-sec">Pending subscriptions</div>
+        <div class="st">
+          <div class="st-bar"><span class="n">0 items</span><span class="f">No filters set</span><span class="c">Clear all filters</span><span class="cfg"><svg viewBox="0 0 24 24" fill="none" stroke="#131C35" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="15" cy="6" r="2" fill="#fff"/><circle cx="8" cy="12" r="2" fill="#fff"/><circle cx="15" cy="18" r="2" fill="#fff"/></svg></span></div>
+          <div class="st-head">
+            <div>Application</div>
+            <div id="prop-block-owner"><div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>Subscriber</div>
+            <div id="prop-block-pending"><div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>Time pending</div>
+          </div>
+          <div class="st-empty" id="prop-block-empty"><div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>No pending requests. New requests appear here for you to approve or reject.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="clean-view">
+  <h2>The proposed page, without the annotations</h2>
+  <p class="clean-sub">The same page as the right-hand columns above, as a customer would meet it.</p>
+  <div class="clean-mount">
+    <p class="clean-cap">Subscriptions off</p>
+    <div id="clean-mount"></div>
+    <p class="clean-cap">Subscriptions on</p>
+    <div id="clean-mount-on"></div>
+  </div>
+</div>
+
+<!-- Shared pin popover -->
+<div class="popover" id="popover">
+  <div class="popover-header" id="pop-header">
+    <div class="pin-label" id="pop-num">1</div>
+    <h3 id="pop-title"></h3>
+    <button class="close-btn" onclick="closePopover()">×</button>
+  </div>
+  <div class="popover-body">
+    <div class="popover-problem" id="pop-problem"></div>
+    <button class="popover-jump-btn" id="pop-jump-btn"></button>
+  </div>
+  <div class="popover-footer">
+    <span id="pop-counter"></span>
+    <div class="popover-nav">
+      <button id="btn-prev" onclick="navigate(-1)">← Prev</button>
+      <button id="btn-next" onclick="navigate(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+const annotations = [
+  {
+    title: "Nothing says what you do on this tab",
+    problem: "The tab has no description and no link to the docs, so nothing says this is where you approve and revoke subscriptions.",
+    fix: "Add a description under the tab row on the <strong>Subscriptions</strong> tab: “Configure subscriptions, approve, reject, renew, or revoke them.” Add a <strong>Learn more</strong> link after it.",
+    section: "block-tabs",
+    propBlock: "prop-block-tabs"
+  },
+  {
+    title: "The empty state doesn't say subscriptions need a published version",
+    problem: "Turning on subscriptions isn't enough. They start only when you publish the version, and the message doesn't say so.",
+    fix: "Replace the message with “Configure subscriptions and publish to enable subscriptions.”",
+    section: "block-off",
+    propBlock: "prop-block-off"
+  },
+  {
+    title: "The dropdown looks like a filter but jumps to a section",
+    problem: "Pending subscriptions reads as a filter that hides the other requests. The dropdown jumps to the Pending, Active, or Rejected subscriptions table, and its label changes as you scroll.",
+    fix: "Add the label <strong>Go to</strong> before the dropdown.",
+    section: "block-goto",
+    propBlock: "prop-block-goto"
+  },
+  {
+    title: "The alarm clock count has no label",
+    problem: "Nothing says the alarm clock counts pending subscription requests.",
+    fix: "Keep the icons and add a text label after each count: <strong>pending</strong>, <strong>warnings</strong>, and <strong>errors</strong>, as on the <strong>Endpoints</strong> tab.",
+    section: "block-counts",
+    propBlock: "prop-block-counts"
+  },
+  {
+    title: "Pending and Subscribed sit under Last 24 hours",
+    problem: "Pending and Subscribed count every request, not only the last 24 hours. Only Avg. time pending and Daily requests cover that window.",
+    fix: "Limit the <strong>Last 24 hours</strong> heading to the <strong>AVG. TIME PENDING</strong> and <strong>DAILY REQUESTS</strong> stats, as on the <strong>Endpoints</strong> tab.",
+    section: "block-window",
+    propBlock: "prop-block-window"
+  },
+  {
+    title: "N/A stands for zero",
+    problem: "Every stat shows N/A when its value is zero, so the toolbar shows 0 pending while Pending shows N/A.",
+    fix: "Show <strong>0</strong> for <strong>PENDING</strong>, <strong>SUBSCRIBED</strong>, and <strong>DAILY REQUESTS</strong>. Show <strong>None</strong> for <strong>AVG. TIME PENDING</strong> when no one approved or rejected a request in the last 24 hours.",
+    section: "block-values",
+    propBlock: "prop-block-values"
+  },
+  {
+    title: "Owner means two people on one page",
+    problem: "The header's Owner is the service owner. The table's Owner is the subscriber.",
+    fix: "Rename the column <strong>Subscriber</strong>.",
+    section: "block-owner",
+    propBlock: "prop-block-owner"
+  },
+  {
+    title: "Request pending reads as a status, not a time",
+    problem: "Every row in the table is a pending request, so the header reads as a status. The column shows how long each request has waited.",
+    fix: "Rename the column <strong>Time pending</strong>, to match the <strong>AVG. TIME PENDING</strong> stat.",
+    section: "block-pending",
+    propBlock: "prop-block-pending"
+  },
+  {
+    title: "The empty table doesn't say what's missing",
+    problem: "“No items to display.” doesn't say there are no pending requests, or that new requests appear here.",
+    fix: "Replace the message with “No pending requests. New requests appear here for you to approve or reject.”",
+    section: "block-empty",
+    propBlock: "prop-block-empty"
+  }
+];
+
+let current = null;
+let mode = 'red';
+
+function openPopover(n, e) {
+  if (e) e.stopPropagation();
+  mode = 'red';
+  current = n;
+  render();
+  clearHighlights();
+  const a = annotations[n - 1];
+  if (a.section) document.getElementById(a.section).classList.add('highlighted');
+  const pinEl = document.getElementById('pin-' + n);
+  pinEl.classList.add('active');
+  positionPopover(pinEl, document.getElementById('popover'));
+}
+
+function openGreenPopover(n, e) {
+  if (e) e.stopPropagation();
+  mode = 'green';
+  current = n;
+  render();
+  clearHighlights();
+  const a = annotations[n - 1];
+  if (a.propBlock) document.getElementById(a.propBlock).classList.add('prop-highlighted');
+  const pinEl = document.getElementById('green-pin-' + n);
+  pinEl.classList.add('active');
+  positionPopover(pinEl, document.getElementById('popover'));
+}
+
+// Open the pin named in the URL hash, so "Refer to pin N" lands on the pin itself.
+function openPinFromHash() {
+  const m = /^#(green-)?pin-(\d+)$/.exec(window.location.hash);
+  if (!m) return;
+  const n = Number(m[2]);
+  if (!(n >= 1 && n <= annotations.length)) return;
+  const pinEl = document.getElementById((m[1] || '') + 'pin-' + n);
+  if (!pinEl) return;
+  pinEl.scrollIntoView({ block: 'center', behavior: 'auto' });
+  if (m[1]) openGreenPopover(n); else openPopover(n);
+}
+window.addEventListener('DOMContentLoaded', openPinFromHash);
+window.addEventListener('hashchange', openPinFromHash);
+
+function clearHighlights() {
+  document.querySelectorAll('.highlighted').forEach(s => s.classList.remove('highlighted'));
+  document.querySelectorAll('.prop-highlighted').forEach(s => s.classList.remove('prop-highlighted'));
+  document.querySelectorAll('.pin').forEach(p => p.classList.remove('active'));
+}
+
+function positionPopover(anchorEl, pop) {
+  pop.style.display = 'block';
+  const rect = anchorEl.getBoundingClientRect();
+  const margin = 8;
+  const popRect = pop.getBoundingClientRect();
+  let top = rect.bottom + margin;
+  if (top + popRect.height > window.innerHeight - margin) top = rect.top - popRect.height - margin;
+  top = Math.max(margin, Math.min(top, window.innerHeight - popRect.height - margin));
+  let left = rect.left + rect.width / 2 - popRect.width / 2;
+  left = Math.max(margin, Math.min(left, window.innerWidth - popRect.width - margin));
+  pop.style.top = top + 'px';
+  pop.style.left = left + 'px';
+}
+
+function render() {
+  const a = annotations[current - 1];
+  const header = document.getElementById('pop-header');
+  const jumpBtn = document.getElementById('pop-jump-btn');
+  document.getElementById('pop-num').textContent = current;
+  document.getElementById('pop-title').textContent = a.title;
+
+  if (mode === 'red') {
+    header.classList.remove('green');
+    document.getElementById('pop-problem').textContent = a.problem;
+    jumpBtn.textContent = 'Refer to the proposed fix →';
+    jumpBtn.className = 'popover-jump-btn to-fix';
+    jumpBtn.onclick = function() { jumpTo('green', current); };
+    document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
+  } else {
+    header.classList.add('green');
+    document.getElementById('pop-problem').innerHTML = a.fix;
+    jumpBtn.textContent = '← Back to problem';
+    jumpBtn.className = 'popover-jump-btn to-problem';
+    jumpBtn.onclick = function() { jumpTo('red', current); };
+    document.getElementById('pop-counter').textContent = 'Fix ' + current + ' of ' + annotations.length;
+  }
+  document.getElementById('btn-prev').disabled = current === 1;
+  document.getElementById('btn-next').disabled = current === annotations.length;
+}
+
+function navigate(dir) {
+  const next = current + dir;
+  if (next < 1 || next > annotations.length) return;
+  if (mode === 'red') openPopover(next); else openGreenPopover(next);
+}
+
+function jumpTo(targetMode, n) {
+  closePopover();
+  const pinEl = document.getElementById((targetMode === 'green' ? 'green-pin-' : 'pin-') + n);
+  pinEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  setTimeout(function() {
+    if (targetMode === 'green') openGreenPopover(n); else openPopover(n);
+  }, 300);
+}
+
+function closePopover() {
+  document.getElementById('popover').style.display = 'none';
+  clearHighlights();
+  current = null;
+}
+
+document.addEventListener('click', function(e) {
+  const pop = document.getElementById('popover');
+  if (pop.style.display === 'block' && !pop.contains(e.target) && !e.target.closest('.pin')) closePopover();
+});
+
+// The clean copies are cloned from the proposed columns, so the two can never drift.
+function cloneInto(srcId, mountId) {
+  var src = document.getElementById(srcId);
+  var mount = document.getElementById(mountId);
+  if (!src || !mount) return;
+  var copy = src.cloneNode(true);
+  copy.querySelectorAll('.pin').forEach(function (el) { el.remove(); });
+  copy.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+  copy.removeAttribute('id');
+  mount.appendChild(copy);
+  initMenus(mount);
+}
+
+function mountCleanView() {
+  cloneInto('proposed-page', 'clean-mount');
+  cloneInto('proposed-page-on', 'clean-mount-on');
+}
+
+// Proposed menu buttons work, so the mockup shows the fix rather than describing it.
+function initMenus(root) {
+  root.querySelectorAll('.mb-wrap').forEach(function (wrap) {
+    var btn = wrap.querySelector('.menu-btn');
+    var menu = wrap.querySelector('.pop-menu');
+    function close() { menu.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var open = menu.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    document.addEventListener('click', function (e) {
+      if (menu.classList.contains('open') && !wrap.contains(e.target)) close();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  });
+}
+
+initMenus(document);
+mountCleanView();
+
+</script>
+</body>
+</html>

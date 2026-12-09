@@ -1357,6 +1357,58 @@
           "callout": "Imply you create assets on this tab."
         }
       ]
+    },
+    {
+      "id": "issue-39",
+      "area": "APIM 3.0",
+      "title": "Service version: Subscriptions tab",
+      "screen": "API Manager > Manage > Services Catalog > service version > Subscriptions",
+      "page": "Service version: Subscriptions",
+      "jira": "",
+      "severity": "Medium",
+      "category": "Content clarity / labeling",
+      "summary": "The Subscriptions tab doesn't say what you do on it or that subscriptions need a published version, and its stats show N/A for zero. The page proposes a description, clearer labels, and empty states that say what's missing.",
+      "mockups": {
+        "comparison": "apim-3/service-version-subscriptions/comparison.html"
+      },
+      "annotations": [
+        {
+          "target": "Subscriptions tab",
+          "callout": "No description and no link to the docs."
+        },
+        {
+          "target": "Message when subscriptions are off",
+          "callout": "Doesn't say subscriptions need a published version."
+        },
+        {
+          "target": "Pending subscriptions dropdown",
+          "callout": "Looks like a filter but jumps to a section."
+        },
+        {
+          "target": "Toolbar counts",
+          "callout": "Nothing says the alarm clock counts pending requests."
+        },
+        {
+          "target": "Last 24 hours heading",
+          "callout": "Covers two stats that count every request."
+        },
+        {
+          "target": "Stats",
+          "callout": "N/A stands for zero."
+        },
+        {
+          "target": "Owner column",
+          "callout": "The header's Owner is a different person."
+        },
+        {
+          "target": "Request pending column",
+          "callout": "Reads as a status, but holds a time."
+        },
+        {
+          "target": "Empty Pending subscriptions table",
+          "callout": "Doesn't say what's missing."
+        }
+      ]
     }
   ]
 }

@@ -1165,7 +1165,8 @@
           "target": "Catalog policy row",
           "callout": "Sits above the project folders unexplained, though its rules can override a service's."
         }
-      ]
+      ],
+      "inAppHelp": true
     },
     {
       "id": "issue-34",

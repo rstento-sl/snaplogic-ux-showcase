@@ -656,7 +656,7 @@ const annotations = [
   {
     title: "The title refers only to the statistics box and doesn't match the page title in the navigation pane",
     problem: "All Admin Manager and Monitor pages have a title that matches their nav link.",
-    fix: "Singular Service catalog matches Policy catalog.",
+    fix: "Retitle the page <strong>Service catalog</strong>, the same as its link in the left navigation pane.",
     section: "block-header",
     propBlock: "prop-block-header"
   },
@@ -705,7 +705,7 @@ const annotations = [
   {
     title: "Services sit inside folders",
     problem: "To find a service if they are not sure of its name, customers must dig through nested project folders.",
-    fix: "A service with more than one version is still one row — click it to see its versions.",
+    fix: "The list opens flat, with one row per service. Each row shows the project path and the version count. Click a row to show its versions.",
     section: "block-list",
     propBlock: "prop-block-list"
   }
@@ -791,7 +791,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

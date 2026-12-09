@@ -353,7 +353,7 @@
             <div class="pb-title" id="prop-block-title" style="position: relative;">
               <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
               <div class="pb-h">Catalog policy</div>
-              <p class="pb-learn">Define rules for all services. Select the <strong>Priority</strong> checkbox to have a rule override service and endpoint rules. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
+              <p class="pb-learn">Define rules for all services. In a rule, select the <strong>Priority</strong> checkbox to have a rule override service and endpoint rules. <a href="https://docs.snaplogic.com/api-m/workflows/create-catalog-policy.html" target="_blank" rel="noopener">Learn more.</a></p>
             </div>
             <div class="pb-lanes">
               <div class="pb-cat">Validate</div><div class="pb-cat">Authenticate</div><div class="pb-cat">Authorize</div>
@@ -553,35 +553,35 @@ const annotations = [
   {
     title: "The Policy builder has no link to the docs",
     problem: "The builder opens with empty rules and no info about what the Catalog policy does. The name is also in title case.",
-    fix: "A description and a Learn more link under the name, and the name in sentence case to match the Policy catalog page.",
+    fix: "Add a description under the name: “Define rules for all services. In a rule, select the <strong>Priority</strong> checkbox to have a rule override service and endpoint rules.” Add a <strong>Learn more</strong> link after it. Change the name from Catalog Policy to <strong>Catalog policy</strong>.",
     section: "block-title",
     propBlock: "prop-block-title"
   },
   {
     title: "Add account suggests an account belongs to the policy",
     problem: "The button sits in the policy toolbar, so Add account reads as adding an existing account to the policy. Accounts aren't associated with policies. The button creates a new account in the global shared project, and only a rule can reference it.",
-    fix: "Rename the button to Create account, because JellyRoll uses Create for objects and Add for items in a collection.",
+    fix: "Rename the button from Add account to <strong>Create account</strong>. JellyRoll uses Create for objects and Add for items in a collection.",
     section: "block-addaccount",
     propBlock: "prop-block-addaccount"
   },
   {
     title: "Save as doesn't say it creates a standard policy",
     problem: "Save as sits next to Save. The dialog has no title, and the Name field already reads Catalog Policy. The copy is a standard policy, not a second Catalog policy, because an org can have only one. Its rules don't have the Priority box, and the Catalog policy stays as it is.",
-    fix: "Title the dialog “Save as standard policy” and leave the Name field empty and required, so the reader names the new standard policy instead of reusing Catalog Policy. Show the title and the empty field only when you click Save as on the Catalog policy.",
+    fix: "Title the dialog <strong>Save as standard policy</strong>. Leave the <strong>Name</strong> field empty and required, so the customer names the new standard policy instead of reusing Catalog Policy. Show the title and the empty field only when you click <strong>Save as</strong> on the Catalog policy.",
     section: "block-saveas",
     propBlock: "prop-block-saveas"
   },
   {
     title: "Always use Catalog Rule doesn't say what it does",
     problem: "From inside one rule, a reader has to work out what “always” means. JellyRoll also specifies sentence case.",
-    fix: "The label names the override, in sentence case.",
+    fix: "Rename the checkbox label from Always use Catalog Rule to <strong>Override service and endpoint rules</strong>. This names what the checkbox does, in sentence case.",
     section: "block-priority",
     propBlock: "prop-block-priority"
   },
   {
     title: "The Account Reference field doesn't say how to get an account",
     problem: "On the Account tab, the Account Reference field is empty and has no way to create an account. A reader who needs a new account has to know to close the rule and use the toolbar button.",
-    fix: "Add help text under the field: “Select an account from the global shared project. To create one, close this rule and click Create account.” The field gets no placeholder, because JellyRoll placeholders show a format, not an instruction.",
+    fix: "Add help text under the <strong>Account Reference</strong> field: “Select an account from the global shared project. To create one, close this rule and click <strong>Create account</strong>.” Leave the field without a placeholder. JellyRoll placeholders show a format, not an instruction.",
     section: "block-accounts",
     propBlock: "prop-block-accounts"
   }
@@ -666,7 +666,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

@@ -602,28 +602,28 @@ const annotations = [
   {
     title: "Nothing says what the blue and red mean",
     problem: "Rules appear in blue, or in red and crossed out, but nothing on the tab explains either, and there's no link to the docs.",
-    fix: "Lead-in and Learn more link match the other pages.",
+    fix: "Add a one-line description under the tabs that explains the blue and red rules, with a <strong>Learn more</strong> link to the policy docs.",
     section: "block-tabs",
     propBlock: "prop-block-tabs"
   },
   {
     title: "Catalog rules in effect might not be in effect",
     problem: "A service or endpoint rule can override a catalog rule.",
-    fix: "The heading drops “in effect.”",
+    fix: "Rename the heading from Catalog rules in effect to <strong>Catalog rules</strong>.",
     section: "block-cathead",
     propBlock: "prop-block-cathead"
   },
   {
     title: "The pencil doesn't say where it goes",
     problem: "It opens the catalog policy, a different page, with no tooltip to say so.",
-    fix: "A labeled button replaces the pencil.",
+    fix: "Replace the pencil with a button labeled <strong>Edit catalog policy</strong>.",
     section: "block-pencil",
     propBlock: "prop-block-pencil"
   },
   {
     title: "The empty state says rules get created here",
     problem: "You create catalog rules in the catalog policy, not on this tab.",
-    fix: "Says the catalog policy has no rules.",
+    fix: "Replace the heading and the sentence under it with one line: <strong>The catalog policy has no rules.</strong>",
     section: "block-empty",
     propBlock: "prop-block-empty"
   },
@@ -637,7 +637,7 @@ const annotations = [
   {
     title: "The + tile has no label",
     problem: "Nothing says the tile applies a policy.",
-    fix: "The label matches the docs topic Apply a Policy to a Service. It reads Apply policy until the first one is applied.",
+    fix: "Add the label <strong>Apply policy</strong> next to the plus icon. After the first policy, change it to <strong>Apply another policy</strong>. The label matches the docs topic Apply a Policy to a Service.",
     section: "block-tile",
     propBlock: "prop-block-tile"
   },
@@ -729,7 +729,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

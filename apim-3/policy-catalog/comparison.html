@@ -502,7 +502,7 @@ const annotations = [
   {
     title: "No page title",
     problem: "All Admin Manager and Monitor pages have a title that matches their nav link. This page has none.",
-    fix: "Title matches the Service catalog page.",
+    fix: "Add the page title <strong>Policy catalog</strong>, the same as its link in the left navigation pane.",
     section: "block-header",
     propBlock: "prop-block-header"
   },
@@ -515,8 +515,8 @@ const annotations = [
   },
   {
     title: "Nothing says what a policy does",
-    problem: "The page has no lead-in and no link to the docs.",
-    fix: "Lead-in and Learn more link match the Service catalog page.",
+    problem: "The page has no description and no link to the docs.",
+    fix: "Add a one-line description under the title that says what a policy does, with a <strong>Learn more</strong> link to the policy docs.",
     section: "block-header",
     propBlock: "prop-block-header"
   },
@@ -609,7 +609,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

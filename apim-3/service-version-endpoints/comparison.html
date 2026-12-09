@@ -408,7 +408,7 @@
       <tr><td class="el">Edit version details menu</td><td class="cur">Duplicate current version · Delete current version</td><td>Duplicate version · Delete version</td><td class="why">“Current” is redundant.</td></tr>
       <tr><td class="el">Empty fields</td><td class="cur">Blank</td><td>None</td><td class="why">Blank could mean not set or not loaded.</td></tr>
       <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Each endpoint calls a Triggered or Ultra Task, or forwards requests to an external URL.</td><td class="why">Nothing says what an endpoint is.</td></tr>
-      <tr><td class="el">Group dropdown</td><td class="cur">No label</td><td>Group by tag</td><td class="why">Nothing says tags set the groups.</td></tr>
+      <tr><td class="el">Group dropdown</td><td class="cur">No label</td><td>Tag</td><td class="why">Nothing says tags set the groups.</td></tr>
       <tr><td class="el">Issue counts</td><td class="cur">Icons only</td><td>Warnings · Errors</td><td class="why">Nothing says the bug icon means errors.</td></tr>
       <tr><td class="el">Time window heading</td><td class="cur">Last 24 Hours</td><td>Last 24 hours</td><td class="why">To match the other headings, such as Service assets.</td></tr>
       <tr><td class="el">Stats with no data</td><td class="cur">N/A</td><td>No calls</td><td class="why">N/A doesn't say there have been no calls.</td></tr>
@@ -588,7 +588,7 @@
         <div class="toolbar">
           <div id="prop-block-group" style="position: relative;" class="dd-wrap">
             <div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div>
-            <span>Group by tag</span><span class="dd">Ungrouped ⌄</span>
+            <span>Tag</span><span class="dd">No tag ⌄</span>
           </div>
           <div id="prop-block-counts" style="position: relative;" class="counts">
             <div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>
@@ -614,7 +614,7 @@
           </div>
         </div>
 
-        <div class="h-sec">Ungrouped</div>
+        <div class="h-sec">No tag</div>
         <div id="prop-block-card" style="position: relative;">
           <div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>
           <div class="ep-card">
@@ -684,21 +684,21 @@ const annotations = [
   {
     title: "Blank Servers and Tags look like missing data",
     problem: "An empty field could mean nothing is set or that the page didn't load.",
-    fix: "None.",
+    fix: "Servers and Tags show <strong>None</strong> when nothing is set.",
     section: "block-fields",
     propBlock: "prop-block-fields"
   },
   {
     title: "Nothing says what an endpoint is",
-    problem: "The tab has no lead-in and no link to the docs.",
-    fix: "Lead-in and Learn more link match the Service catalog page.",
+    problem: "The tab has no description and no link to the docs.",
+    fix: "Add a one-line description under the tabs that says what an endpoint does, with a <strong>Learn more</strong> link to the endpoint docs.",
     section: "block-tabs",
     propBlock: "prop-block-tabs"
   },
   {
-    title: "Ungrouped doesn't say it groups by tag",
-    problem: "Endpoints without a tag land in Ungrouped, but nothing on the tab says tags set the groups.",
-    fix: "Matches Filter by tags on the Services catalog page.",
+    title: "The dropdown doesn't say it groups by tag",
+    problem: "The dropdown shows a group name with no label. It expands to the groups, endpoints and paths, and nothing says tags set the groups. Endpoints with no tag land under Ungrouped, which doesn't say what they lack.",
+    fix: "Add the label <strong>Tag</strong> before the dropdown. Name the group for endpoints with no tag <strong>No tag</strong>.",
     section: "block-group",
     propBlock: "prop-block-group"
   },
@@ -732,8 +732,8 @@ const annotations = [
   },
   {
     title: "The endpoint's Servers field doesn't say it's an override",
-    problem: "The header and the endpoint both say Servers, so a reader can't tell this endpoint overrides the Service's server.",
-    fix: "The label matches the field in Edit endpoint.",
+    problem: "The header and the endpoint both say Servers, so a user can't tell this endpoint overrides the service's server.",
+    fix: "Rename the endpoint's Servers label to <strong>Server overrides</strong>, the same name the Edit endpoint form uses.",
     section: "block-override",
     propBlock: "prop-block-override"
   }
@@ -818,7 +818,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

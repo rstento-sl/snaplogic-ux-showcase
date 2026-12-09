@@ -475,7 +475,7 @@ const annotations = [
   {
     title: "A rule has no description and no link to the docs",
     problem: "The rule dialog opens with the rule name and its fields. Nothing says what the rule does or where to learn more, so a reader has to leave the dialog and find the rule's page in the docs. There are 29 rules.",
-    fix: "Add a one-sentence description and a Learn more link under the rule name in every rule. The first table below proposes the sentence and the link for each rule.",
+    fix: "Add a one-sentence description and a <strong>Learn more</strong> link under the rule name in every rule. The rule Snap Pack already defines a help link, but it goes to the Classic APIM docs. Point the <strong>Learn more</strong> link to the APIM 3.0 docs instead. The first table below proposes the sentence and the link for each rule.",
     section: "block-rule",
     propBlock: "prop-block-rule"
   },
@@ -567,7 +567,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

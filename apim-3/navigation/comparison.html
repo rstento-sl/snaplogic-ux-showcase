@@ -520,42 +520,42 @@ const annotations = [
   {
     title: "API Manager names two things",
     problem: "The toolbar and the first Classic page are both named API Manager. Clicking the familiar name opens Classic APIM, not APIM 3.0.",
-    fix: "The toolbar names the product, which has two versions.",
+    fix: "Rename the toolbar from API Manager to <strong>API Management</strong>, so it no longer shares a name with the first Classic page.",
     section: "block-apimanager",
     propBlock: "prop-block-apimanager"
   },
   {
     title: "Migration sits between the two versions",
     problem: "In the middle of the nav, it reads as part of whichever version it seems closest to.",
-    fix: "Migration moves to the end, after both versions, because it bridges them.",
+    fix: "Move the <strong>MIGRATION</strong> group to the end of the nav, after <strong>CLASSIC APIM</strong>. It bridges the two versions, so it doesn't belong with either one.",
     section: "block-migration",
     propBlock: "prop-block-migration"
   },
   {
     title: "Nothing says how Classic and APIM 3.0 relate",
     problem: "The MANAGE heading doesn't name APIM 3.0, and nothing says whether Classic API Versions and Proxies keep handling calls after migration.",
-    fix: "Each version gets its own heading, and a note under Classic APIM says how long it keeps handling calls.",
+    fix: "Rename the <strong>MANAGE</strong> heading to <strong>APIM 3.0</strong>, and the <strong>CLASSIC API MANAGEMENT</strong> heading to <strong>CLASSIC APIM</strong>. Add a note under <strong>CLASSIC APIM</strong>: “Classic API Versions and Proxies keep handling calls until you publish the migrated service.” Add a <strong>Learn more</strong> link after it.",
     section: "block-classic",
     propBlock: "prop-block-classic"
   },
   {
     title: "Collapsed items have no labels",
     problem: "Collapsed, the nav shows six icons with no names, and hovering one shows no tooltip.",
-    fix: "A JellyRoll tooltip names the page on hover and on keyboard focus.",
+    fix: "Add a JellyRoll tooltip to every icon in the collapsed nav. It shows the page name, such as <strong>Policy catalog</strong>, when you hover over the icon or move keyboard focus to it.",
     section: "block-nolabel",
     propBlock: "prop-block-nolabel"
   },
   {
     title: "Group headings disappear when the nav collapses",
     problem: "Collapsed, MANAGE, MIGRATION, and CLASSIC API MANAGEMENT become thin lines, so nothing separates APIM 3.0 from Classic.",
-    fix: "Short forms of the pin 3 headings stay visible.",
+    fix: "Keep a short heading above each group in the collapsed nav: <strong>APIM 3.0</strong>, <strong>CLASSIC</strong>, and <strong>MIGRATION</strong>.",
     section: "block-nohead",
     propBlock: "prop-block-nohead"
   },
   {
     title: "The icons don't tell the pages apart",
     problem: "Service catalog and Policy catalog share one outline, and the three Classic pages share another. With no labels, customers navigate by position.",
-    fix: "Each page gets a two-letter tile. Migration keeps its icon, which is already unique.",
+    fix: "Replace the shared icons in the collapsed left navigation pane with a two-letter tile for each page: <strong>SC</strong>, <strong>PC</strong>, <strong>AM</strong>, <strong>PM</strong>, and <strong>SM</strong>. Keep the icon for <strong>Migrate to 3.0</strong>, which is already unique.",
     section: "block-sameicons",
     propBlock: "prop-block-sameicons"
   }
@@ -640,7 +640,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

@@ -677,14 +677,14 @@ const annotations = [
   {
     title: "Edit version details hides its other actions behind the caret",
     problem: "Nobody knows what else the button does until they click the caret, as with Add service on the Service catalog page.",
-    fix: "A menu button, as on the Service catalog page. Its label names both scopes, because the menu holds more than edits. Click it to try.",
+    fix: "Replace the split button with a menu button labeled <strong>Service and version actions</strong>. The label names both scopes, because the menu holds more than edits.",
     section: "block-menu",
     propBlock: "prop-block-menu"
   },
   {
     title: "Blank Servers and Tags look like missing data",
     problem: "An empty field could mean nothing is set or that the page didn't load.",
-    fix: "Servers and Tags show <strong>None</strong> when nothing is set.",
+    fix: "Show <strong>None</strong> in the <strong>Servers</strong> and <strong>Tags</strong> fields when they have no value.",
     section: "block-fields",
     propBlock: "prop-block-fields"
   },
@@ -705,14 +705,14 @@ const annotations = [
   {
     title: "Two icon counts with no labels",
     problem: "Nothing says the bug icon means errors.",
-    fix: "Labels name each count. Clicking either one still opens its messages.",
+    fix: "Add a label after each count: <strong>warnings</strong> and <strong>errors</strong>. Clicking a count still opens its messages.",
     section: "block-counts",
     propBlock: "prop-block-counts"
   },
   {
     title: "Paths and Validation status sit under Last 24 Hours",
     problem: "Only the error rate and the latency cover a time window. The path count and validation status don't.",
-    fix: "The heading covers only the two time-based stats and takes sentence case, like the other headings.",
+    fix: "Limit the <strong>Last 24 hours</strong> heading to the error rate and latency stats, and use sentence case like the other headings.",
     section: "block-stats",
     propBlock: "prop-block-stats"
   },

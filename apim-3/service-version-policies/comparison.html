@@ -429,11 +429,11 @@
     </thead>
     <tbody>
       <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
-      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Blue highlights the rules that apply. Red indicates overridden rules.</td><td class="why">Nothing says what the blue and red mean.</td></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Blue highlights the rules that apply. Red indicates overridden rules. When rules conflict, the lowest number wins: (1) catalog rules set to override, (2) endpoint rules, (3) service rules, (4) catalog rules not set to override.</td><td class="why">Nothing says what the blue and red mean, or which rule wins.</td></tr>
       <tr><td class="el">Catalog heading</td><td class="cur">Catalog rules in effect</td><td>Catalog rules</td><td class="why">A service or endpoint rule can override a catalog rule.</td></tr>
       <tr><td class="el">Catalog edit control</td><td class="cur">Pencil icon</td><td>Edit catalog policy button</td><td class="why">Nothing says the pencil opens the catalog policy.</td></tr>
       <tr><td class="el">Catalog empty state</td><td class="cur">No rules yet · Once your rule is created, your rules will be displayed here</td><td>The catalog policy has no rules.</td><td class="why">You create catalog rules in the catalog policy, not here.</td></tr>
-      <tr><td class="el">Add tile</td><td class="cur">+</td><td>+ Apply policy, then + Apply another policy</td><td class="why">Nothing says the tile applies a policy, or that a service or endpoint can have more than one. The label matches the docs.</td></tr>
+      <tr><td class="el">Add tile</td><td class="cur">Plus icon only</td><td>Plus icon and Apply policy, then plus icon and Apply another policy</td><td class="why">Nothing says the tile applies a policy, or that a service or endpoint can have more than one. The label matches the docs.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
       <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/workflows/policies-rules.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/workflows/policies-rules.html</a></td><td class="why">No link to the docs.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">User assistance</th></tr>
@@ -546,7 +546,7 @@
         <div id="prop-block-tabs" style="position: relative;">
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
           <div class="tabs"><span>Endpoints</span><span class="on">Policies</span><span>Assets</span><span>Subscriptions</span><span>Documentation</span></div>
-          <p class="tab-sub">Blue highlights the rules that apply. Red indicates overridden rules. <a href="https://docs.snaplogic.com/api-m/workflows/policies-rules.html" target="_blank" rel="noopener">Learn more.</a></p>
+          <p class="tab-sub">Blue highlights the rules that apply. Red indicates overridden rules. When rules conflict, the lowest number wins: (1) catalog rules set to override, (2) endpoint rules, (3) service rules, (4) catalog rules not set to override. <a href="https://docs.snaplogic.com/api-m/workflows/policies-rules.html" target="_blank" rel="noopener">Learn more.</a></p>
         </div>
 
         <div class="pol-h" id="prop-block-cathead" style="position: relative;"><div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>Catalog rules</div>
@@ -600,9 +600,9 @@
 <script>
 const annotations = [
   {
-    title: "Nothing says what the blue and red mean",
+    title: "Nothing says what the blue and red mean, or which rule wins",
     problem: "Rules appear in blue, or in red and crossed out, but nothing on the tab explains either, and there's no link to the docs.",
-    fix: "Add a one-line description under the tabs that explains the blue and red rules, with a <strong>Learn more</strong> link to the policy docs.",
+    fix: "Add a one-line description under the tabs that explains the blue and red rules and which rule wins, with a <strong>Learn more</strong> link to the policy docs.",
     section: "block-tabs",
     propBlock: "prop-block-tabs"
   },
@@ -630,12 +630,12 @@ const annotations = [
   {
     title: "The trash icon reads as delete",
     problem: "It removes the policy from the service, but a trash icon suggests deleting the policy itself.",
-    fix: "A tooltip reads Remove from service, so no one mistakes the icon for deleting the policy. Hover it to try.",
+    fix: "Add a tooltip to the trash icon: <strong>Remove from service</strong> on a service, <strong>Remove from endpoint</strong> on an endpoint.",
     section: "block-trash",
     propBlock: "prop-block-trash"
   },
   {
-    title: "The + tile has no label",
+    title: "The tile with the plus icon has no label",
     problem: "Nothing says the tile applies a policy.",
     fix: "Add the label <strong>Apply policy</strong> next to the plus icon. After the first policy, change it to <strong>Apply another policy</strong>. The label matches the docs topic Apply a Policy to a Service.",
     section: "block-tile",
@@ -644,7 +644,7 @@ const annotations = [
   {
     title: "A crossed-out rule doesn't say what overrode it",
     problem: "A catalog rule and an endpoint rule cross out a service rule the same way.",
-    fix: "A tooltip names what overrode the rule, such as Overridden by the Message endpoint's policy. Hover the rule to try.",
+    fix: "Add a tooltip to each crossed-out rule that names what overrode it, such as <strong>Overridden by the Message endpoint's policy</strong>.",
     section: "block-lost",
     propBlock: "prop-block-lost"
   }

@@ -558,28 +558,28 @@ const annotations = [
   {
     title: "Tasks shows 0, though the endpoint runs a task",
     problem: "The tab counts only assets saved in the service version's folder, and nothing on it says so.",
-    fix: "Lead-in and Learn more link match the other tabs.",
+    fix: "Add a description under the tab row on the <strong>Assets</strong> tab: “Shows the assets saved in this service version’s folder and its subfolders. Assets stored elsewhere don’t appear.” Add a <strong>Learn more</strong> link after it.",
     section: "block-tabs",
     propBlock: "prop-block-tabs"
   },
   {
     title: "Asset Summary uses title case",
     problem: "Other headings on the version page use sentence case, such as Service assets and Service policies.",
-    fix: "Sentence case.",
+    fix: "Change the heading from <strong>Asset Summary</strong> to <strong>Asset summary</strong>, to match the sentence case of the other headings on the version page.",
     section: "block-summary",
     propBlock: "prop-block-summary"
   },
   {
     title: "APISERVICEVERSION and APISERVICE are internal type names",
     problem: "Every other stat names its asset in plain words.",
-    fix: "Plain names, in the same caps as the other stats.",
+    fix: "Rename the <strong>APISERVICEVERSION</strong> stat to <strong>SERVICE VERSIONS</strong> and the <strong>APISERVICE</strong> stat to <strong>SERVICES</strong>. Keep the all-caps style of the other stats.",
     section: "block-names",
     propBlock: "prop-block-names"
   },
   {
     title: "The empty state implies you create assets here",
     problem: "You can create assets in Designer and Project Manager, but not on this tab.",
-    fix: "Says the folder has none.",
+    fix: "Replace the empty-state text in <strong>Service assets</strong> and <strong>Endpoint assets</strong> with “None in this service version’s folder.” It states what’s missing and doesn’t imply you create assets on this tab.",
     section: "block-empty",
     propBlock: "prop-block-empty"
   }
@@ -664,7 +664,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };

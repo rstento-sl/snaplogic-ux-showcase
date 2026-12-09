@@ -55,6 +55,11 @@ Name issue folders descriptively (`sso-config`), never by ticket number (`app-22
 
 Run these in order. Skipping them is what produces three rounds of feedback on one small element.
 
+0. **Draft against the pin checklist, then lint.** Read `~/Git/usability-skill/skills/usability-review/ux-showcase-checklist.md`
+   before drafting any pin, summary row or proposed string. Before showing anything, run
+   `python3 ~/Git/usability-skill/skills/usability-review/tools/pin-lint.py <file>` beside the style check, and
+   paste both outputs with a decision per hit. Sources for factual claims live in `~/Git/ux-pin-sources.json`.
+
 1. **Search before you build.** `grep -rl "<component>" --include="*.html" .` before writing CSS for
    a tooltip, badge, popover, card, or anything else that might already exist here. If it exists,
    reuse it.

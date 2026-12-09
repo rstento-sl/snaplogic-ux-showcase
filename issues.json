@@ -1176,7 +1176,7 @@
       "page": "Catalog policy",
       "jira": "",
       "unreportedLabel": "Unreported issue 03",
-      "severity": "Medium",
+      "severity": "High",
       "category": "Content clarity / labeling",
       "summary": "The Policy builder for the Catalog policy has no link to the docs. The Always use Catalog Rule checkbox is in title case, and its label doesn't say what it does inside a single rule. The Add account button and the Save as dialog don't say what they do, and the Account Reference field doesn't say how to get an account.",
       "mockups": {

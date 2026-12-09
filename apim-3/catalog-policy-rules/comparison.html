@@ -51,7 +51,7 @@
   .issue-heading { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
   .issue-heading h1 { font-size: 19px; font-weight: 800; letter-spacing: -0.005em; }
   .header-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
-  .header-links { display: flex; align-items: baseline; gap: 18px; }
+  .header-links { margin-left: auto; display: flex; align-items: baseline; gap: 18px; }
   .related-link {
     color: var(--teal); font-size: 12px; font-weight: 700;
     text-decoration: none; white-space: nowrap;
@@ -269,12 +269,7 @@
     <h1>Catalog policy</h1>
     <span class="wip"><span class="dot"></span>Work in progress</span>
   </div>
-  <div class="header-row">
-    <div class="legend">
-      <span class="legend-item"><span class="legend-sym red">1</span>Click for what's confusing</span>
-      <span class="legend-item"><span class="legend-sym green">1</span>Click for the proposed fix</span>
-    </div>
-    <div class="header-links">
+  <div class="header-row">    <div class="header-links">
       <a class="related-link" href="../policy-catalog/comparison.html">← Previous: Policy catalog</a>
       <a class="related-link" href="../rules/comparison.html">Next: Rules →</a>
     </div>
@@ -302,6 +297,14 @@
     </tbody>
   </table>
 </section>
+
+<div class="header-row legend-row" style="max-width:1500px;margin:-12px auto 10px;padding:0 32px">
+    <div class="legend">
+      <span class="legend-item"><span class="legend-sym red">1</span>Click for what's confusing</span>
+      <span class="legend-item"><span class="legend-sym green">1</span>Click for the proposed fix</span>
+    </div>
+</div>
+
 
 
 <h2 class="section-h">Policy builder</h2>

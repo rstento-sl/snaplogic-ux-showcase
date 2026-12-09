@@ -676,7 +676,7 @@
 const annotations = [
   {
     title: "Edit version details hides its other actions behind the caret",
-    problem: "Nobody knows what else the button does until they click the caret, as with Add service on the Service catalog page.",
+    problem: "Nobody knows what else the button does until they click the caret, as with Add service on the Service catalog page. And, the actions apply at two levels, service and version, which is also not evident from the visible label.",
     fix: "Replace the split button with a menu button labeled <strong>Service and version actions</strong>. The label names both scopes, because the menu holds more than edits.",
     section: "block-menu",
     propBlock: "prop-block-menu"
@@ -703,9 +703,9 @@ const annotations = [
     propBlock: "prop-block-group"
   },
   {
-    title: "Two icon counts with no labels",
-    problem: "Nothing says the bug icon means errors.",
-    fix: "Add a label after each count: <strong>warnings</strong> and <strong>errors</strong>. Clicking a count still opens its messages.",
+    title: "The icon counts are hard to read and have no labels",
+    problem: "For customers with bad eyesight, the bug icon is impossible to read.",
+    fix: "Replace the icons with a text label after each count: <strong>warnings</strong> and <strong>errors</strong>. Clicking a count still opens its messages.",
     section: "block-counts",
     propBlock: "prop-block-counts"
   },

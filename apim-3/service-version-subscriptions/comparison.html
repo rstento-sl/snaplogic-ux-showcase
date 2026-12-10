@@ -315,14 +315,14 @@
     </thead>
     <tbody>
       <tr class="group"><th colspan="4" scope="colgroup">Microcopy</th></tr>
-      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Configure subscriptions, approve, reject, renew, or revoke them.</td><td class="why">Nothing says what you do on this tab.</td></tr>
-      <tr><td class="el">Message when subscriptions are off</td><td class="cur">Subscriptions are not currently enabled for this Service.</td><td>Configure subscriptions and publish to enable subscriptions.</td><td class="why">Subscriptions start only when you publish the version.</td></tr>
+      <tr><td class="el">Lead-in</td><td class="cur">None</td><td>Configure subscriptions and approve, reject, renew, or revoke them.</td><td class="why">Nothing says what you do on this tab.</td></tr>
+      <tr><td class="el">Message when subscriptions are off</td><td class="cur">Subscriptions are not currently enabled for this Service.</td><td>Add subscription settings and publish the version to enable the subscription.</td><td class="why">Subscriptions start only when you publish the version.</td></tr>
       <tr><td class="el">Section dropdown label</td><td class="cur">None</td><td>Go to</td><td class="why">The dropdown jumps to a section. It doesn&#8217;t filter.</td></tr>
       <tr><td class="el">Toolbar counts</td><td class="cur">Icons only</td><td>Pending · Warnings · Errors</td><td class="why">Nothing says the alarm clock counts pending requests.</td></tr>
       <tr><td class="el">Stats with a value of zero</td><td class="cur">N/A</td><td>0, or None for Avg. time pending</td><td class="why">N/A stands for zero.</td></tr>
       <tr><td class="el">Table column</td><td class="cur">Owner</td><td>Subscriber</td><td class="why">The header&#8217;s Owner is the service owner.</td></tr>
       <tr><td class="el">Table column</td><td class="cur">Request pending</td><td>Time pending</td><td class="why">The column shows how long each request has waited, to match Avg. time pending.</td></tr>
-      <tr><td class="el">Empty Pending subscriptions table</td><td class="cur">No items to display.</td><td>No pending requests. New requests appear here for you to approve or reject.</td><td class="why">Nothing says what&#8217;s missing.</td></tr>
+      <tr><td class="el">Empty Pending subscriptions table</td><td class="cur">No items to display.</td><td>No pending requests. New requests display for approval.</td><td class="why">Nothing says what&#8217;s missing.</td></tr>
       <tr class="group"><th colspan="4" scope="colgroup">Help links</th></tr>
       <tr><td class="el">Learn more</td><td class="cur">None</td><td><a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">https://docs.snaplogic.com/api-m/workflows/enable-subscription.html</a></td><td class="why">No link to the docs.</td></tr>
     </tbody>
@@ -402,7 +402,7 @@
         <div id="prop-block-tabs" style="position: relative;">
           <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
           <div class="tabs"><span>Endpoints</span><span>Policies</span><span>Assets</span><span class="on">Subscriptions</span><span>Documentation</span></div>
-          <p class="tab-sub">Configure subscriptions, approve, reject, renew, or revoke them. <a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">Learn more.</a></p>
+          <p class="tab-sub">Configure subscriptions and approve, reject, renew, or revoke them. <a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">Learn more.</a></p>
         </div>
 
         <div class="toolbar">
@@ -416,8 +416,7 @@
 
         <div class="sub-off" id="prop-block-off" style="position: relative;">
           <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
-          <p>Configure subscriptions and publish to enable subscriptions.</p>
-          <span class="out-btn">Turn on subscription</span>
+          <p>Add subscription settings and publish the version to enable the subscription.</p>
         </div>
       </div>
     </div>
@@ -504,7 +503,7 @@
         </div>
 
         <div class="tabs"><span>Endpoints</span><span>Policies</span><span>Assets</span><span class="on">Subscriptions</span><span>Documentation</span></div>
-        <p class="tab-sub">Configure subscriptions, approve, reject, renew, or revoke them. <a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">Learn more.</a></p>
+        <p class="tab-sub">Configure subscriptions and approve, reject, renew, or revoke them. <a href="https://docs.snaplogic.com/api-m/workflows/enable-subscription.html" target="_blank" rel="noopener">Learn more.</a></p>
 
         <div class="toolbar">
           <div id="prop-block-goto" style="position: relative;" class="dd-wrap">
@@ -541,7 +540,7 @@
             <div id="prop-block-owner"><div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>Subscriber</div>
             <div id="prop-block-pending"><div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>Time pending</div>
           </div>
-          <div class="st-empty" id="prop-block-empty"><div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>No pending requests. New requests appear here for you to approve or reject.</div>
+          <div class="st-empty" id="prop-block-empty"><div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>No pending requests. New requests display for approval.</div>
         </div>
       </div>
     </div>
@@ -586,14 +585,14 @@ const annotations = [
   {
     title: "Nothing says what you do on this tab",
     problem: "The tab has no description and no link to the docs, so nothing says this is where you approve and revoke subscriptions.",
-    fix: "Add a description under the tab row on the <strong>Subscriptions</strong> tab: “Configure subscriptions, approve, reject, renew, or revoke them.” Add a <strong>Learn more</strong> link after it.",
+    fix: "Add a description under the tab row on the <strong>Subscriptions</strong> tab: “Configure subscriptions and approve, reject, renew, or revoke them.” Add a <strong>Learn more</strong> link after it.",
     section: "block-tabs",
     propBlock: "prop-block-tabs"
   },
   {
     title: "The empty state doesn't say subscriptions need a published version",
-    problem: "Turning on subscriptions isn't enough. They start only when you publish the version, and the message doesn't say so.",
-    fix: "Replace the message with “Configure subscriptions and publish to enable subscriptions.”",
+    problem: "Configuring subscription settings isn't enough. They start only when you publish the version, and the message doesn't say so.",
+    fix: "Replace the message with “Add subscription settings and publish the version to enable the subscription.” Remove the <strong>Turn on subscription</strong> button. It does the same thing as <strong>Subscription settings</strong>, and two buttons for one action is confusing.",
     section: "block-off",
     propBlock: "prop-block-off"
   },
@@ -642,7 +641,7 @@ const annotations = [
   {
     title: "The empty table doesn't say what's missing",
     problem: "“No items to display.” doesn't say there are no pending requests, or that new requests appear here.",
-    fix: "Replace the message with “No pending requests. New requests appear here for you to approve or reject.”",
+    fix: "Replace the message with “No pending requests. New requests display for approval.”",
     section: "block-empty",
     propBlock: "prop-block-empty"
   }

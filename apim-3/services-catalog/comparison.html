@@ -121,8 +121,8 @@
     background: #F7F8FA; border: 1px solid #ddd; border-radius: 6px;
     padding: 24px 26px 30px; box-shadow: 0 6px 20px rgba(31,33,37,0.08); position: relative;
   }
-  .page-h1 { font-size: 22px; font-weight: 700; color: #131C35; margin-bottom: 18px; }
-  .page-sub { font-size: 13px; color: #444; line-height: 1.5; margin: -10px 0 18px; max-width: 54ch; }
+  .page-h1 { font-size: 20px; font-weight: 800; color: #131C35; margin-bottom: 18px; }
+  .page-sub { font-size: 14px; color: #444; line-height: 1.5; margin: -10px 0 18px; max-width: 54ch; }
   .page-sub a { color: var(--blue); text-decoration: none; }
   .page-sub a:hover { text-decoration: underline; }
   /* Classic-customer onboarding card (in-app UA, not page chrome) */
@@ -143,7 +143,7 @@
   .stats-block { position: relative; padding: 4px 0 20px; }
   .stat-row { display: flex; gap: 10px; }
   .stat { flex: 1; text-align: center; padding: 6px 2px; }
-  .stat-num { font-size: 26px; font-weight: 700; color: #131C35; line-height: 1.1; }
+  .stat-num { font-size: 24px; font-weight: 800; color: #131C35; line-height: 1.1; }
   .stat-cap { font-size: 10px; letter-spacing: 0.04em; color: #4a5366; margin-top: 6px; text-transform: uppercase; }
 
   .stats-panel { background: #fff; border: 1px solid var(--hairline); border-radius: 6px; }
@@ -153,10 +153,10 @@
   .stat-group.published { flex: 3; }
   .stat-group.notpub { flex: 2; }
   .group-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; }
-  .group-name { font-size: 12px; font-weight: 700; color: #131C35; }
-  .group-total { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+  .group-name { font-size: 12px; font-weight: 800; color: #131C35; }
+  .group-total { font-family: var(--mono); font-size: 12px; color: var(--dim); }
   .group-stats { display: flex; gap: 8px; }
-  .group-stats .stat-cap { text-transform: none; font-size: 11px; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center; }
+  .group-stats .stat-cap { text-transform: none; font-size: 12px; letter-spacing: 0; display: inline-flex; align-items: center; justify-content: center; }
   .stat.zero .stat-num { color: #A8AEBB; }
 
   /* JellyRoll tooltip primitive — sl-design-team.github.io/jellyroll/preview/components-tooltip.html
@@ -180,7 +180,7 @@
   .sl-tooltip {
     position: fixed; z-index: 100; left: 0; top: 0;
     background: var(--ink); color: #fff;
-    font-family: inherit; font-weight: 500; font-size: 12px; line-height: 16px;
+    font-family: inherit; font-weight: 400; font-size: 12px; line-height: 16px;
     padding: 5px 10px; border-radius: 4px;
     width: max-content; max-width: 240px; white-space: normal; text-align: left; letter-spacing: 0;
     pointer-events: none; box-shadow: 0 2px 8px rgba(3,26,72,0.18);
@@ -198,7 +198,7 @@
     border-bottom-color: var(--ink); border-top: none;
   }
   .stat-foot {
-    font-size: 11px; color: var(--dim); margin: 0;
+    font-size: 12px; color: var(--dim); margin: 0;
     padding: 9px 14px; border-top: 1px solid var(--hairline);
     background: #F7F9FC; border-radius: 0 0 6px 6px;
   }
@@ -226,7 +226,7 @@
   border-radius: 4px; background: #fff; }
 .shot-page img { position: absolute; display: block; width: 123.4%; left: -20.98%; top: -8.30%; }
 .hot { position: absolute; }
-.shot-note { margin-top: 14px; font-size: 11.5px; line-height: 1.55; color: #6b7280;
+.shot-note { margin-top: 14px; font-size: 12px; line-height: 1.55; color: #6b7280;
   text-align: center; max-width: 56ch; margin-left: auto; margin-right: auto; }
 
 /* Pins are numbered top to bottom. Where two share a block, the second takes
@@ -251,7 +251,7 @@
 #pin-11, #green-pin-11 { top: 50%; left: -13px; right: auto; transform: translateY(-50%); }
 #pin-11.active, #green-pin-11.active { transform: translateY(-50%) scale(1.15); }
 #pin-11:hover, #green-pin-11:hover { transform: translateY(-50%) scale(1.15); }
-  .add-btn { flex: 0 0 auto; white-space: nowrap; background: #0B43B8; color: #fff; font-size: 12px; font-weight: 700; padding: 9px 14px; border-radius: 4px; display: flex; align-items: center; gap: 10px; font-family: inherit; border: 0; cursor: pointer; }
+  .add-btn { flex: 0 0 auto; white-space: nowrap; background: #0B43B8; color: #fff; font-size: 12px; font-weight: 800; padding: 9px 14px; border-radius: 4px; display: flex; align-items: center; gap: 10px; font-family: inherit; border: 0; cursor: pointer; }
   .add-btn:hover { background: #09379A; }
   .add-btn:focus-visible { outline: 2px solid #0B43B8; outline-offset: 2px; }
   .add-caret { transition: transform 0.15s; }
@@ -272,26 +272,26 @@
   }
   .add-menu-item:hover { background: var(--canvas); }
   .add-menu-item:focus-visible { outline: 2px solid var(--blue); outline-offset: -2px; }
-  .folder-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 13px; }
+  .folder-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 14px; }
   .folder-row:last-child { border-bottom: none; }
-  .chev { color: #5a6475; font-size: 11px; }
+  .chev { color: #5a6475; font-size: 12px; }
   .folder-ico { color: #5a6475; }
   .folder-ico svg { width: 15px; height: 15px; display: block; }
-  .row-meta { margin-left: auto; font-size: 11px; color: var(--dim); display: flex; gap: 10px; }
+  .row-meta { margin-left: auto; font-size: 12px; color: var(--dim); display: flex; gap: 10px; }
   .pill { background: #EFF2F7; border-radius: 999px; padding: 2px 8px; }
 
   /* Flat service list — proposed fix for pin 8: service name first, project as a
      clickable label rather than a folder to open. */
-  .service-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 13px; }
+  .service-row { display: flex; align-items: center; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #EDF0F4; font-size: 14px; }
   .service-row:last-child { border-bottom: none; }
-  .service-name { font-weight: 600; color: var(--ink); }
+  .service-name { font-weight: 800; color: var(--ink); }
   .project-tag {
     margin-left: auto; font-family: inherit; font-size: 12px; color: var(--blue);
     background: #EFF2F7; border: none; border-radius: 999px; padding: 3px 10px;
     cursor: pointer;
   }
   .project-tag:hover { background: #E3EAF7; text-decoration: underline; }
-  .version-count { font-size: 11px; color: var(--dim); width: 64px; text-align: right; flex-shrink: 0; }
+  .version-count { font-size: 12px; color: var(--dim); width: 64px; text-align: right; flex-shrink: 0; }
 
   /* ── Pins + popovers ── */
   .pin {
@@ -406,19 +406,19 @@
   /* ── In-app UA ── */
   .inapp-ua-badge {
     display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
-    background: var(--purple-tint); color: var(--purple); font-size: 11px; font-weight: 700;
+    background: var(--purple-tint); color: var(--purple); font-size: 12px; font-weight: 800;
     letter-spacing: 0.02em; cursor: pointer; border: 1px solid rgba(107,63,160,0.3);
     transition: background 0.15s, transform 0.15s; user-select: none;
   }
   .inapp-ua-badge:hover { background: #E6D9F5; transform: translateY(-1px); }
   .popover-fix-label.inapp-ua-label {
-    font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em;
+    font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em;
     color: var(--purple); margin: 14px 0 6px;
   }
-  .inapp-ua-steps { margin: 0; padding-left: 20px; font-size: 13px; color: #1a1a1a; line-height: 1.6; }
+  .inapp-ua-steps { margin: 0; padding-left: 20px; font-size: 14px; color: #1a1a1a; line-height: 1.6; }
   .inapp-ua-steps li { margin-bottom: 8px; }
   .inapp-ua-steps li:last-child { margin-bottom: 0; }
-  .ua-note { font-size: 11px; color: var(--purple); background: var(--purple-tint); border-radius: 5px; padding: 8px 10px; margin-top: 12px; line-height: 1.5; }
+  .ua-note { font-size: 12px; color: var(--purple); background: var(--purple-tint); border-radius: 5px; padding: 8px 10px; margin-top: 12px; line-height: 1.5; }
 
   .verify-note {
     max-width: 1500px; margin: 0 auto; padding: 0 32px 28px;

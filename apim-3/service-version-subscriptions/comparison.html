@@ -284,7 +284,7 @@
   .st-empty { padding: 18px 12px 14px; font-style: italic; color: #5E6470; position: relative; }
 
   /* Pins run top to bottom. */
-  #green-pin-1 { top: -2px; left: -32px; right: auto; }
+  #green-pin-1 { top: 34px; left: -32px; right: auto; }
   #green-pin-6 { top: 22px; left: -32px; right: auto; }
 </style>
 </head>
@@ -626,7 +626,7 @@ const annotations = [
   },
   {
     title: "Owner means two people on one page",
-    problem: "The header's Owner is the service owner. The table's Owner is the subscriber.",
+    problem: "<strong>Owner</strong> in the page header is the person who owns the service. <strong>Owner</strong> in the table is the person who requested the subscription.",
     fix: "Rename the column <strong>Subscriber</strong>.",
     section: "block-owner",
     propBlock: "prop-block-owner"

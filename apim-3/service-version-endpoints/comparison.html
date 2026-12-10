@@ -174,6 +174,12 @@
     border-bottom-color: var(--ink); border-top: none;
   }
 
+  /* ── Screenshots with hotspots ── */
+  .shot-wrap { position: relative; }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 4px; background: #fff; }
+  .hot { position: absolute; border-radius: 4px; }
+  .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
+
   /* ── Pins + popovers ── */
   .pin {
     position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
@@ -318,14 +324,14 @@
   .sv-desc { color: #131C35; }
   .sv-dates { display: grid; gap: 8px; }
   .lbl { font-size: 10px; font-weight: 800; color: #131C35; margin-bottom: 2px; }
-  .lbl.caps { font-size: 12px; line-height: 16px; }
+  .lbl.caps { font-variant: small-caps; text-transform: lowercase; font-size: 14px; letter-spacing: 0.02em; }
   .val { color: #131C35; }
   .val.none { color: #6B768A; }
   .sv-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 4px 0 28px; font-size: 14px; }
 
-  .tabs { display: flex; gap: 20px; border-bottom: 1px solid #D7DCE3; font-size: 14px; margin-bottom: 16px; }
-  .tabs span { padding: 10px 2px 10px; color: #5E6470; }
-  .tabs .on { margin-bottom: -1px; color: #0B43B8; font-weight: 800; border-bottom: 3px solid #0B43B8; }
+  .tabs { display: flex; gap: 20px; border-bottom: 1px solid #D7DCE3; font-size: 18px; margin-bottom: 12px; }
+  .tabs span { padding: 6px 0 8px; color: #131C35; }
+  .tabs .on { color: #0B43B8; font-weight: 800; border-bottom: 3px solid #0B43B8; }
   .tab-sub { font-size: 14px; color: #444; line-height: 1.5; margin: 0 0 12px; }
   .tab-sub a { color: var(--blue); text-decoration: none; }
 
@@ -437,100 +443,36 @@
       <span class="stamp redline">REDLINE</span>
       <div class="compare-col-label current">Current UI</div>
       <div class="page-wrapper">
-
-        <div id="block-menu" style="position: relative;">
-          <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
-          <div class="sv-head">
-            <span class="sv-back">‹</span>
-            <span class="sv-status">Unpublished</span>
-            <span class="sv-name">Hello World/ <span class="ver">0.1</span><span class="chev">⌄</span></span>
-            <span class="split-btn"><span>Edit version details</span><span class="caret">⌄</span></span>
+        <div class="shot-wrap">
+          <img class="shot" src="endpoints.png" alt="The Endpoints tab of the unpublished Hello World 0.1 service version. The header holds an Unpublished status, the version name, and an Edit version details split button, then the description, Last updated, Created on, and Owner, and the Servers, URL slug, and Tags fields. Below the Endpoints, Policies, Assets, Subscriptions, and Documentation tabs, a toolbar holds an Ungrouped dropdown, alarm, warning, and error counts, and an Add endpoint button. Under Last 24 Hours, four stats read 1 path, N/A error rate, N/A P99 latency, and Valid validation status. An Ungrouped card for the Hello world of Services! Task endpoint has View pipeline, an Add path split button, its server, and the /get-message path.">
+          <div class="hot" id="block-menu" style="left:81.3%; top:2.2%; width:16.7%; height:4.2%;">
+            <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
           </div>
-          <div class="menu-inset inset">
-            <span class="menu-cap">menu, open</span>
-            <div class="menu">
-              <div class="grp">Service</div>
-              <div class="item">Edit service details</div>
-              <div class="item">New version</div>
-              <div class="item">Import new version</div>
-              <div class="grp">Service version</div>
-              <div class="item">Duplicate current version</div>
-              <div class="item">Delete current version</div>
-            </div>
+          <div class="hot" id="block-fields" style="left:1.9%; top:28.3%; width:56.5%; height:4.5%;">
+            <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
           </div>
-        </div>
-
-        <div class="sv-meta">
-          <div class="sv-desc">First version of Hello World</div>
-          <div class="sv-dates">
-            <div><div class="lbl caps">Last updated</div><div class="val">Jul 23, 2026 11:27:57 AM</div></div>
-            <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
-            <div><div class="lbl caps">Owner</div><div class="val">owner@example.com</div></div>
+          <div class="hot" id="block-tabs" style="left:0.9%; top:39.9%; width:40.6%; height:3.8%;">
+            <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
           </div>
-        </div>
-        <div class="sv-fields" id="block-fields" style="position: relative;">
-          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
-          <div><div class="lbl caps">Servers</div><div class="val">&nbsp;</div></div>
-          <div><div class="lbl caps">URL slug</div><div class="val">hello-world</div></div>
-          <div><div class="lbl caps">Tags</div><div class="val">&nbsp;</div></div>
-        </div>
-
-        <div id="block-tabs" style="position: relative;">
-          <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
-          <div class="tabs"><span class="on">Endpoints</span><span>Policies</span><span>Assets</span><span>Subscriptions</span><span>Documentation</span></div>
-        </div>
-
-        <div class="toolbar">
-          <div id="block-group" style="position: relative;">
+          <div class="hot" id="block-group" style="left:5.7%; top:46.6%; width:9.3%; height:4.2%;">
             <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
-            <span class="dd">Ungrouped ⌄</span>
           </div>
-          <div id="block-counts" style="position: relative;" class="counts">
+          <div class="hot" id="block-counts" style="left:44.6%; top:47.0%; width:10.5%; height:2.8%;">
             <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
-            <span><svg viewBox="0 0 24 24" fill="#131C35"><path d="M12 2 1 21h22L12 2zm1 15h-2v-2h2v2zm0-4h-2V9h2v4z"/></svg>0</span>
-            <span><svg viewBox="0 0 24 24" fill="none" stroke="#131C35" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10" fill="#131C35"/><path d="M9 9h6v7a3 3 0 0 1-6 0z" stroke="#fff"/><path d="M12 9v9M7 12h2M15 12h2" stroke="#fff"/></svg>0</span>
           </div>
-          <span class="out-btn">Add endpoint</span>
-        </div>
-
-        <div id="block-stats" style="position: relative;">
-          <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
-          <div class="h-sec">Last 24 Hours</div>
-          <div class="stats" id="block-na" style="position: relative;">
+          <div class="hot" id="block-stats" style="left:0.9%; top:53.8%; width:10.3%; height:2.9%;">
+            <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
+          </div>
+          <div class="hot" id="block-na" style="left:2.8%; top:60.1%; width:94.3%; height:6.3%;">
             <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
-            <div class="stat"><div class="n">1</div><div class="k">PATHS</div></div>
-            <div class="stat"><div class="n">N/A</div><div class="k">ERROR RATE</div></div>
-            <div class="stat"><div class="n">N/A</div><div class="k">P99 LATENCY</div></div>
-            <div class="stat"><div class="n">Valid</div><div class="k">VALIDATION STATUS</div></div>
+          </div>
+          <div class="hot" id="block-card" style="left:85.3%; top:78.5%; width:11.1%; height:4.2%;">
+            <div class="pin" id="pin-8" onclick="openPopover(8, event)">8</div>
+          </div>
+          <div class="hot" id="block-override" style="left:3.3%; top:85.3%; width:15.4%; height:5.0%;">
+            <div class="pin" id="pin-9" onclick="openPopover(9, event)">9</div>
           </div>
         </div>
-
-        <div class="h-sec">Ungrouped</div>
-        <div id="block-card" style="position: relative;">
-          <div class="pin" id="pin-8" onclick="openPopover(8, event)">8</div>
-          <div class="ep-card">
-            <div class="ep-top">
-              <span class="ep-name">Hello world of Services! Task</span>
-              <span class="vp">View pipeline ↗</span>
-              <span class="split-btn"><span>Add path</span><span class="caret">⌄</span></span>
-            </div>
-            <div class="menu-inset inset">
-              <span class="menu-cap">menu, open</span>
-              <div class="menu flat">
-                <div class="item">Edit endpoint</div>
-                <div class="item">Open Hello world of Services! Task in Manager</div>
-                <div class="item">Duplicate endpoint</div>
-                <div class="item">Delete endpoint</div>
-              </div>
-            </div>
-            <div class="ep-sec" id="block-override" style="position: relative;"><div class="pin" id="pin-9" onclick="openPopover(9, event)">9</div><div class="t">Servers</div>shared/Cloudplex</div>
-            <div class="ep-sec"><div class="t">Paths</div>
-              <div class="path-row">› /get-message<span class="icons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="M15 15h6M18 12v6"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M4 16V4h12"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></span></div>
-            </div>
-          </div>
-        </div>
-
-        <p class="shot-note">A recreation of the page, with the owner and Snaplex names replaced.</p>
       </div>
     </div>
   </div>

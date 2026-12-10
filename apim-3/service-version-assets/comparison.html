@@ -174,6 +174,12 @@
     border-bottom-color: var(--ink); border-top: none;
   }
 
+  /* ── Screenshots with hotspots ── */
+  .shot-wrap { position: relative; }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 4px; background: #fff; }
+  .hot { position: absolute; border-radius: 4px; }
+  .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
+
   /* ── Pins + popovers ── */
   .pin {
     position: absolute; top: -12px; right: -12px; width: 26px; height: 26px;
@@ -379,6 +385,8 @@
   #pin-2, #green-pin-2 { top: -4px; left: -32px; right: auto; }
   #pin-3, #green-pin-3 { top: -12px; right: -12px; }
   #pin-4, #green-pin-4 { top: -12px; right: -12px; }
+  /* On the screenshot, pins sit at the hotspot's top-right so none hang off the image's left edge. */
+  .shot-wrap #pin-1, .shot-wrap #pin-2 { top: -12px; right: -12px; left: auto; }
 </style>
 </head>
 <body>
@@ -435,38 +443,21 @@
       <span class="stamp redline">REDLINE</span>
       <div class="compare-col-label current">Current UI</div>
       <div class="page-wrapper">
-        <div class="sv-head">
-            <span class="sv-back">‹</span>
-            <span class="sv-status">Unpublished</span>
-            <span class="sv-name">Hello World/ <span class="ver">0.1</span><span class="chev">⌄</span></span>
-            <span class="split-btn"><span>Edit version details</span><span class="caret">⌄</span></span>
-        </div>
-        <div class="sv-meta">
-          <div class="sv-desc">First version of Hello World</div>
-          <div class="sv-dates">
-            <div><div class="lbl caps">Last updated</div><div class="val">Dec 02, 2026 12:13:56 PM</div></div>
-            <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
-            <div><div class="lbl caps">Owner</div><div class="val">owner@example.com</div></div>
+        <div class="shot-wrap">
+          <img class="shot" src="assets-tab.png" alt="The Assets tab of the unpublished Hello World 0.1 service version. Under the header and the Endpoints, Policies, Assets, Subscriptions, and Documentation tabs, an Asset Summary heading sits over ten counts: Accounts, Files, Tasks, Pipelines, Snap Packs, Snaplexes, Endpoints, APIServiceVersion, APIService, and MCP Servers. All read 0 except Endpoints, which reads 1. Service assets and Endpoint assets panels each read: No assets yet. Once your asset is created, your assets will be displayed here.">
+          <div class="hot" id="block-tabs" style="left:0.9%; top:40.6%; width:40.2%; height:3.9%;">
+            <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+          </div>
+          <div class="hot" id="block-summary" style="left:0.9%; top:46.3%; width:11.2%; height:3.2%;">
+            <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+          </div>
+          <div class="hot" id="block-names" style="left:1.8%; top:53.0%; width:96.6%; height:5.8%;">
+            <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
+          </div>
+          <div class="hot" id="block-empty" style="left:1.1%; top:65.7%; width:98.1%; height:14.5%;">
+            <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
           </div>
         </div>
-        <div class="sv-fields">
-          <div><div class="lbl caps">Servers</div><div class="val">&nbsp;</div></div>
-          <div><div class="lbl caps">URL slug</div><div class="val">hello-world</div></div>
-          <div><div class="lbl caps">Tags</div><div class="val">&nbsp;</div></div>
-        </div>
-
-        <div id="block-tabs" style="position: relative;">
-          <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
-          <div class="tabs"><span>Endpoints</span><span>Policies</span><span class="on">Assets</span><span>Subscriptions</span><span>Documentation</span></div>
-        </div>
-
-        <div class="as-h" id="block-summary" style="position: relative;"><div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>Asset Summary</div>
-        <div class="as-stats" id="block-names" style="position: relative;"><div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div><div><div class="n">0</div><div class="k">ACCOUNTS</div></div><div><div class="n">0</div><div class="k">FILES</div></div><div><div class="n">0</div><div class="k">TASKS</div></div><div><div class="n">0</div><div class="k">PIPELINES</div></div><div><div class="n">0</div><div class="k">SNAP PACKS</div></div><div><div class="n">0</div><div class="k">SNAPLEXES</div></div><div><div class="n">1</div><div class="k">ENDPOINTS</div></div><div><div class="n">0</div><div class="k">APISERVICEVERSION</div></div><div><div class="n">0</div><div class="k">APISERVICE</div></div><div><div class="n">0</div><div class="k">MCP SERVERS</div></div></div>
-
-        <div class="as-box" id="block-empty" style="position: relative;"><div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div><div class="t">Service assets</div><div class="empty"><div class="empty-t">No assets yet</div><div>Once your asset is created, your assets will be displayed here</div></div></div>
-        <div class="as-box"><div class="t">Endpoint assets</div><div class="empty"><div class="empty-t">No assets yet</div><div>Once your asset is created, your assets will be displayed here</div></div></div>
-
-        <p class="shot-note">A recreation of the page, with the owner name replaced and the ten stats wrapped onto two rows to fit.</p>
       </div>
     </div>
   </div>

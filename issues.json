@@ -967,7 +967,7 @@
     {
       "id": "issue-28",
       "area": "Admin Manager",
-      "title": "Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk",
+      "title": "Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk on the Groundplex tab",
       "screen": "Admin Manager > Security > Allowlists",
       "jira": "",
       "unreportedLabel": "Unreported issue 27",

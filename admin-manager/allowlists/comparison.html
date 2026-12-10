@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk</title>
+<title>Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk on the Groundplex tab</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -247,7 +247,7 @@
   </div>
   <div class="issue-heading">
     <span class="ticket-chip">Unreported issue 27</span>
-    <h1>Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk</h1>
+    <h1>Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk on the Groundplex tab</h1>
   </div>
   <div class="header-row">
     <span class="instruction">One section per tab. In the Groundplex section, try "Preview conflict warning."</span>
@@ -622,7 +622,7 @@ const annotations = [
   },
   {
     title: "Helper text claims a node check that the Tasks tab never runs",
-    problem: "The helper text says IP ranges are validated against existing nodes and permanently stored. On this tab, the only check is the IP address format, as the admin types. Nothing checks ranges against nodes, so admins may count on a safety check that doesn't happen. “Permanently” overstates a list they can edit.",
+    problem: "The helper text says IP ranges are validated against existing nodes and permanently stored. On this tab, the only check is the IP address format, as the admin types. Nothing checks ranges against nodes, so admins may count on a safety check that doesn't happen.",
     fix: "Remove the helper text from this tab. The Tasks and Groundplex tabs share the table that shows it, so this needs a developer change: show the text only when the table shows the Validation status column. On the Groundplex tab, replace it with “Check the Validation status column before you save. Node conflict means a running Groundplex node isn't in the allowlist.”",
     block: "block-permanent",
     propBlock: "prop-block-permanent",

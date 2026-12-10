@@ -974,7 +974,7 @@
       "severity": "High",
       "category": "Content clarity / labeling",
       "page": "Allowlists",
-      "summary": "The Cloud-triggered allowlist's intro and Groundplex checkbox understate what the tab controls, the shared \"permanently stored\" helper text is inaccurate, the CORS allowlist's intro tells admins to contact Support for a feature that's fully self-service, and removing a Groundplex IP range can shut down a live node with no warning beyond a generic access-refused message.",
+      "summary": "The Cloud-triggered allowlist's intro and Groundplex checkbox understate what the tab controls, the shared \"permanently stored\" helper text is inaccurate, the CORS allowlist's intro tells admins to contact Support for a feature that's fully self-service, and removing a Groundplex IP range can shut down a live node and the confirmation dialog never says the nodes shut down or how to recover them.",
       "mockups": {
         "comparison": "admin-manager/allowlists/comparison.html"
       },
@@ -997,7 +997,7 @@
         },
         {
           "target": "IP allowlist helper text",
-          "callout": "The helper text says ranges are validated against existing nodes, but on the Tasks tab the only check is the IP address format. Remove it there, and on the Groundplex tab point admins to the Validation status column and what Node conflict means."
+          "callout": "The helper text says ranges are validated against existing nodes, but on the Tasks tab the only check is the IP address format. Remove it from this tab."
         },
         {
           "target": "CORS allowlist intro",
@@ -1005,11 +1005,15 @@
         },
         {
           "target": "CORS domain field",
-          "callout": "The field says Domain, but each entry must match the whole address the browser sends, including https://. Change the placeholder to Website and the button to Add website, and add a hint with an example."
+          "callout": "The field says Domain, but each entry must include the protocol, such as https://, and match the protocol, domain, and port the browser sends. Show https://example.com as the placeholder, rename the button Add website, and add a hint that leaves out paths."
+        },
+        {
+          "target": "Groundplex intro, radio group label, and helper text",
+          "callout": "The intro speaks of nodes in any Snaplex before limiting itself to Groundplex nodes, the radio group label is a full sentence, and the helper text promises a node check on Save. Scope the intro to Groundplex nodes, shorten the label to match Tasks, and point admins to the Validation status column."
         },
         {
           "target": "Groundplex Disconnect dialog",
-          "callout": "The dialog never says disconnected nodes shut down after one day, or that keeping one running takes adding its IP address back and restarting it. Retitle it “Disconnect Groundplex nodes?”, rewrite the body, and add the shutdown note."
+          "callout": "The dialog doesn't say that Disconnect is what saves the allowlist, that disconnected nodes shut down after one day, or how to keep one running. Retitle it “Save and disconnect Groundplex nodes?”, rename the button to match, rewrite the body, and add the shutdown note."
         },
         {
           "target": "Domain allowlist tab",

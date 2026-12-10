@@ -231,12 +231,11 @@
   .tab-section { max-width: 1700px; margin: 0 auto; padding: 24px 32px 0; }
   .tab-section h2 { font-size: 18px; font-weight: 800; padding-bottom: 8px; border-bottom: 2px solid var(--hairline); }
   .am-tab { cursor: default; }
-  #green-pin-9 { top: -30px; }
+  #green-pin-10 { top: -30px; }
 </style>
 </head>
 <body>
 
-<body>
 
 <div class="topbar"></div>
 
@@ -412,10 +411,10 @@
         <div id="prop-block-cors-domain" class="pin-block green">
           <div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>
           <div class="ip-row">
-            <input class="ip-input" placeholder="Website">
+            <input class="ip-input" placeholder="https://example.com">
             <button class="btn-add">Add website</button>
           </div>
-          <p class="ip-hint">Enter the full address, starting with https://. For example: https://example.com</p>
+          <p class="ip-hint">Enter the protocol and domain, plus the port if the site uses one. For example: https://example.com or https://example.com:8443</p>
         </div>
 
         <button class="btn-save" disabled>Save</button>
@@ -438,8 +437,11 @@
     <div class="page-wrapper">
         <div class="shot-wrap">
           <img class="shot" src="groundplex.png" alt="The Groundplex allowlist tab. The intro reads: For additional security, you can configure an IP address allowlist to control which nodes in a Snaplex can connect to the SnapLogic control plane. The allowlist applies to nodes in a Groundplex. Learn more. Under The control plane can accept Groundplex node connections from, Any IP address is selected and IP allowlist below is not. Under IP allowlist, Starting IP and Ending IP fields sit next to a disabled Add button, above the helper text: IP ranges are validated against existing nodes and permanently stored when Save is clicked.">
-          <div class="hot" id="block-ground-radio" style="left:1.6%; top:46%; width:36%; height:18%;">
+          <div class="hot" id="block-ground-text" style="left:1.2%; top:31%; width:97.5%; height:20%;">
             <div class="pin" id="pin-8" onclick="openPopover(8, event)">8</div>
+          </div>
+          <div class="hot" id="block-ground-radio" style="left:1.6%; top:52%; width:45%; height:12%;">
+            <div class="pin" id="pin-9" onclick="openPopover(9, event)">9</div>
           </div>
         </div>
         <p class="shot-note"><a href="#" class="preview-link" id="preview-link-current" onclick="openWarnPreview(event, false)">Preview the current conflict warning →</a></p>
@@ -460,11 +462,14 @@
         <div class="am-tab">Email domains</div>
       </div>
       <div class="am-tab-panel active" id="tab-proposed-ground">
-        <p class="intro-text">Configure an IP address allowlist for additional security, to control which nodes in a Snaplex can connect to the SnapLogic control plane. The allowlist applies to nodes in a Groundplex. <a href="#">Learn more.</a></p>
+        <div id="prop-block-ground-text" class="pin-block green">
+          <div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>
+        <p class="intro-text">Choose the IP addresses from which Groundplex nodes can connect to the SnapLogic control plane. <a href="#">Learn more.</a></p>
+        <div class="section-label">Accept Groundplex node connections from</div>
+        </div>
 
         <div id="prop-block-ground-radio" class="pin-block green">
-          <div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>
-        <div class="section-label">The control plane can accept Groundplex node connections from:</div>
+          <div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>
         <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
         <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below <a href="#" class="preview-link" id="preview-link-proposed" onclick="openWarnPreview(event, true)">Preview conflict warning →</a></div></div>
         </div>
@@ -475,7 +480,7 @@
           <input class="ip-input" placeholder="Ending IP" disabled>
           <button class="btn-add">Add</button>
         </div>
-        <p class="ip-hint">Check the <strong>Validation status</strong> column before you save. <strong>Node conflict</strong> means a running Groundplex node isn't in the allowlist.</p>
+        <p class="ip-hint">Check the <strong>Validation status</strong> column before you save. <strong>Node conflict</strong> means a running Groundplex node has an IP address outside the allowlist.</p>
 
         <button class="btn-save" disabled>Save</button>
       </div>
@@ -486,7 +491,7 @@
 </div>
 
 <section class="tab-section" id="domain">
-  <h2>Domain tab</h2>
+  <h2>Email domains tab</h2>
 </section>
 <div class="compare-grid">
 
@@ -498,7 +503,7 @@
         <div class="shot-wrap">
           <img class="shot" src="domain.png" alt="The Domain allowlist tab. The intro reads: Allow the addition of new SnapLogic users only from the following domains. Adding a domain doesn't impact existing users. Learn more. Below it, under Domain Allowlist, a Domain field sits next to an Add domain button.">
           <div class="hot" id="block-domain" style="left:1.5%; top:41%; width:97%; height:46%;">
-            <div class="pin" id="pin-9" onclick="openPopover(9, event)">9</div>
+            <div class="pin" id="pin-10" onclick="openPopover(10, event)">10</div>
           </div>
         </div>
     </div>
@@ -519,7 +524,7 @@
       </div>
       <div class="am-tab-panel active" id="tab-proposed-domain">
         <div id="prop-block-domain" class="pin-block green">
-          <div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>
+          <div class="pin green" id="green-pin-10" onclick="openGreenPopover(10, event)">10</div>
         <p class="intro-text">New users must have an email address in one of these domains. This list doesn't affect existing users. <a href="#">Learn more.</a></p>
 
         <div class="section-label">Email domains</div>
@@ -572,8 +577,8 @@
     <p>To continue and disconnect your nodes, choose '<b>Disconnect</b>.' To revise your configuration, select '<b>Cancel</b>.'</p>
   </div>
   <div id="warn-proposed">
-    <h3>Disconnect Groundplex nodes?</h3>
-    <p>These Groundplex nodes aren't in the allowlist. If you disconnect, they lose access and their running pipelines stop.</p>
+    <h3>Save and disconnect Groundplex nodes?</h3>
+    <p>The IP addresses of these Groundplex nodes are outside the allowlist. If you save, the nodes lose their connection to the control plane, and their running pipelines stop.</p>
     <table class="warn-table">
       <thead><tr><th>Groundplex node</th><th>IP address</th></tr></thead>
       <tbody><tr><td>prod-groundplex-01</td><td>203.0.113.5</td></tr><tr><td>prod-groundplex-02</td><td>203.0.113.9</td></tr></tbody>
@@ -582,7 +587,7 @@
   </div>
   <div class="warn-actions">
     <button class="btn-cancel-confirm" onclick="closeWarnPreview()">Cancel</button>
-    <button class="btn-ack" onclick="closeWarnPreview()">Disconnect</button>
+    <button class="btn-ack" id="warn-confirm" onclick="closeWarnPreview()">Disconnect</button>
   </div>
 </div>
 
@@ -594,7 +599,8 @@ const annotations = [
     fix: "Rename the tabs to Tasks, CORS, Groundplex, and Email domains.",
     block: "block-tabs",
     propBlock: "prop-block-tabs",
-    tab: "cloud"
+    tab: "cloud",
+    section: "Tasks"
   },
   {
     title: "Intro describes only Cloud URLs, not everything the tab controls",
@@ -602,15 +608,17 @@ const annotations = [
     fix: "Rewrite the intro to lead with the action, name the URLs as Task Details labels them, and point to the checkbox: “Choose the IP addresses that can call Triggered Task Cloud URLs. To apply the same restriction to Ultra Tasks, Snaplex URLs, and Alternate URLs, select the checkbox below.”",
     block: "block-cloud-intro",
     propBlock: "prop-block-cloud-intro",
-    tab: "cloud"
+    tab: "cloud",
+    section: "Tasks"
   },
   {
     title: "Radio group label is passive, and its options use a hyphen as a dash",
     problem: "“Tasks can be invoked from” is passive and uses “invoked,” while the intro says “call.” In “Nowhere - deny all IP addresses,” a hyphen stands in for a dash, so the explanation reads as part of the option name.",
-    fix: "Rename the label to “Accept task calls from,” which matches the intro's verb and the Groundplex tab's “accept … connections from” wording. Put the explanation in parentheses: “Nowhere (deny all IP addresses).”",
+    fix: "Rename the label to “Accept task calls from,” which matches the intro's verb and the “accept … connections from” wording on the <strong>Groundplex</strong> tab. Put the explanation in parentheses: “Nowhere (deny all IP addresses).”",
     block: "block-radio",
     propBlock: "prop-block-radio",
-    tab: "cloud"
+    tab: "cloud",
+    section: "Tasks"
   },
   {
     title: "Checkbox label names Groundplex, but the setting covers every Snaplex",
@@ -618,15 +626,17 @@ const annotations = [
     fix: "Rename the checkbox to use the same terms as the intro text and the URL labels in Task Details: “Apply to Ultra Tasks, Snaplex URLs, and Alternate URLs.” SME to confirm: when a call comes through the Snaplex URL's load balancer, does the node check the caller's IP or the load balancer's?",
     block: "block-checkbox",
     propBlock: "prop-block-checkbox",
-    tab: "cloud"
+    tab: "cloud",
+    section: "Tasks"
   },
   {
     title: "Helper text claims a node check that the Tasks tab never runs",
     problem: "The helper text says IP ranges are validated against existing nodes and permanently stored. On this tab, the only check is the IP address format, as the admin types. Nothing checks ranges against nodes, so admins may count on a safety check that doesn't happen.",
-    fix: "Remove the helper text from this tab. The Tasks and Groundplex tabs share the table that shows it, so this needs a developer change: show the text only when the table shows the Validation status column. On the Groundplex tab, replace it with “Check the Validation status column before you save. Node conflict means a running Groundplex node isn't in the allowlist.”",
+    fix: "Remove the helper text from this tab. The Tasks and Groundplex tabs share the table that shows it, so this needs a developer change: show the text only when the table shows the <strong>Validation status</strong> column. The Groundplex tab gets its own replacement text.",
     block: "block-permanent",
     propBlock: "prop-block-permanent",
-    tab: "cloud"
+    tab: "cloud",
+    section: "Tasks"
   },
   {
     title: "CORS allowlist intro says \"contact Support,\" but the page is fully self-service",
@@ -634,23 +644,35 @@ const annotations = [
     fix: "Rewrite the intro to say what the list does, in terms admins recognize, and drop the Support claim: “Add the websites that can show the results returned from calling a Triggered Task Cloud URL.” Update the docs too, which repeat the Support claim.",
     block: "block-cors-intro",
     propBlock: "prop-block-cors-intro",
-    tab: "cors"
+    tab: "cors",
+    section: "CORS"
   },
   {
-    title: "CORS field asks for a domain but needs a full web address",
+    title: "CORS field asks for a domain but needs the protocol too",
     problem: "The field says Domain, but SnapLogic matches each entry against the whole address the browser sends, including https://. An admin who enters example.com saves without an error, and the entry never matches. The Email domains tab uses the same Domain and Add domain labels for something different.",
-    fix: "Change the placeholder to “Website” and the button to “Add website,” to match the intro. Add a hint below the field: “Enter the full address, starting with https://. For example: https://example.com”",
+    fix: "Change the placeholder to “https://example.com” and the button to “Add website,” to match the intro. Add a hint below the field: “Enter the protocol and domain, plus the port if the site uses one. For example: https://example.com or https://example.com:8443” Browsers send only the protocol, domain, and port, so an entry with a path never matches.",
     block: "block-cors-domain",
     propBlock: "prop-block-cors-domain",
-    tab: "cors"
+    tab: "cors",
+    section: "CORS"
   },
   {
-    title: "The Disconnect dialog never says that nodes shut down, or how to recover them",
-    problem: "Saving an allowlist that leaves out a running Groundplex node opens a dialog that says the nodes “will be refused access” and pipelines “disconnected.” It never says that disconnected nodes shut down after one day, or that keeping one running takes adding its IP address back and restarting it. The dialog also mentions “your saved allowlist” before anything is saved, opens with “Warning:”, uses passive voice, says “Snaplex nodes” above a “Groundplex node” column, and has a title that doesn't name the action.",
-    fix: "Retitle the dialog “Disconnect Groundplex nodes?” Replace the body with “These Groundplex nodes aren't in the allowlist. If you disconnect, they lose access and their running pipelines stop.” Add a note below the table: “Disconnected nodes shut down after one day. To keep a node running, add its IP address to the allowlist and restart it.” Remove the closing line that explains the buttons. The one-day shutdown and the restart step come from the Groundplex allowlist doc; SME to confirm.",
+    title: "Groundplex intro speaks of every Snaplex, and its label is a sentence",
+    problem: "The intro starts with “nodes in a Snaplex,” then says the allowlist applies only to Groundplex nodes, so a Cloudplex admin reads a first sentence that isn't true for them. The radio group label is a full sentence ending in a colon, unlike the Tasks label. The helper text promises a node check when Save is clicked, but the check that admins can act on is the Validation status column, which updates as they add ranges.",
+    fix: "Rewrite the intro: “Choose the IP addresses from which Groundplex nodes can connect to the SnapLogic control plane.” Rename the label to “Accept Groundplex node connections from,” to match the label on the <strong>Tasks</strong> tab. Replace the helper text with “Check the <strong>Validation status</strong> column before you save. <strong>Node conflict</strong> means a running Groundplex node has an IP address outside the allowlist.”",
+    block: "block-ground-text",
+    propBlock: "prop-block-ground-text",
+    tab: "ground",
+    section: "Groundplex"
+  },
+  {
+    title: "The Disconnect dialog hides that it saves the allowlist, that nodes shut down, and how to recover them",
+    problem: "Saving an allowlist that leaves out a running Groundplex node opens a dialog that says the nodes “will be refused access” and pipelines “disconnected.” It never says that disconnected nodes shut down after one day, or that keeping one running takes adding its IP address back and restarting it. The dialog also mentions “your saved allowlist” before anything is saved, opens with “Warning:”, uses passive voice, says “Snaplex nodes” above a “Groundplex node” column, and has a title that doesn't name the action. Nothing says that Disconnect also saves the allowlist, so an admin who clicks Cancel may think the ranges saved.",
+    fix: "Retitle the dialog “Save and disconnect Groundplex nodes?” and rename the <strong>Disconnect</strong> button “Save and disconnect,” because that button is what saves the allowlist; <strong>Cancel</strong> saves nothing. Replace the body with “The IP addresses of these Groundplex nodes are outside the allowlist. If you save, the nodes lose their connection to the control plane, and their running pipelines stop.” Add a note below the table: “Disconnected nodes shut down after one day. To keep a node running, add its IP address to the allowlist and restart it.” Remove the closing line that explains the buttons. The one-day shutdown and the restart step come from the Groundplex allowlist doc; SME to confirm.",
     block: "block-ground-radio",
     propBlock: "prop-block-ground-radio",
-    tab: "ground"
+    tab: "ground",
+    section: "Groundplex"
   },
   {
     title: "Email domains tab never says “email,” and shares its labels with CORS",
@@ -658,7 +680,8 @@ const annotations = [
     fix: "Rewrite the intro: “New users must have an email address in one of these domains. This list doesn't affect existing users.” Rename the section label to “Email domains” and the placeholder to “Email domain.” Change the error message to “Enter a domain, such as example.com.” JellyRoll says to avoid “invalid” and to tell users how to fix an error.",
     block: "block-domain",
     propBlock: "prop-block-domain",
-    tab: "domain"
+    tab: "domain",
+    section: "Email domains"
   }
 ];
 
@@ -754,7 +777,7 @@ function render() {
     document.getElementById('pop-counter').textContent = 'Issue ' + current + ' of ' + annotations.length;
   } else {
     header.classList.add('green');
-    document.getElementById('pop-problem').textContent = a.fix;
+    document.getElementById('pop-problem').innerHTML = a.fix;
     jumpBtn.textContent = '← Back to problem';
     jumpBtn.className = 'popover-jump-btn to-problem';
     jumpBtn.onclick = function() { jumpTo('red', current); };
@@ -810,6 +833,7 @@ function openWarnPreview(e, improved) {
     : 'Preview: current dialog, opens on Save when a running node falls outside the allowlist';
   document.getElementById('warn-current').style.display = improved ? 'none' : 'block';
   document.getElementById('warn-proposed').style.display = improved ? 'block' : 'none';
+  document.getElementById('warn-confirm').textContent = improved ? 'Save and disconnect' : 'Disconnect';
   document.getElementById('warn-overlay').style.display = 'block';
   document.getElementById('warn-modal').style.display = 'block';
 }

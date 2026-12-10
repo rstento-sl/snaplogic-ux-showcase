@@ -974,18 +974,30 @@
       "severity": "High",
       "category": "Content clarity / labeling",
       "page": "Allowlists",
-      "summary": "The Cloud-triggered allowlist's Groundplex checkbox and the shared \"permanently stored\" helper text are both unexplained or inaccurate, the CORS allowlist's intro tells admins to contact Support for a feature that's fully self-service, and removing a Groundplex IP range can shut down a live node with no warning beyond a generic access-refused message.",
+      "summary": "The Cloud-triggered allowlist's intro and Groundplex checkbox understate what the tab controls, the shared \"permanently stored\" helper text is inaccurate, the CORS allowlist's intro tells admins to contact Support for a feature that's fully self-service, and removing a Groundplex IP range can shut down a live node with no warning beyond a generic access-refused message.",
       "mockups": {
         "comparison": "admin-manager/allowlists/comparison.html"
       },
       "annotations": [
         {
+          "target": "Allowlists tab names",
+          "callout": "Every tab repeats “allowlist” under a page already titled Allowlists, and “Cloud-triggered” matches nothing in task dialogs or Task Details. The first tab also covers more than Cloud URLs."
+        },
+        {
+          "target": "Cloud-triggered allowlist intro text",
+          "callout": "The intro says the allowlist restricts the Cloud URL, but the checkbox below extends it to Ultra Tasks and to a Triggered Task's Snaplex URL and Alternate URL. It also describes a state instead of telling admins what to do on the tab."
+        },
+        {
+          "target": "Tasks can be invoked from radio group",
+          "callout": "The label is passive and says “invoked” where the intro says “call,” and “Nowhere - deny all IP addresses” uses a hyphen as a dash."
+        },
+        {
           "target": "Apply IP Allowlist to Groundplex Trigger and Ultra Tasks checkbox",
-          "callout": "This checkbox has a real effect — checking it applies this same IP range to Groundplex Trigger and Ultra Tasks too, a different task type — but nothing on the page explains that, and the Learn more text only describes Cloud URL invocation, never mentioning the checkbox at all."
+          "callout": "The label says Groundplex, but checking the box restricts Ultra Tasks and calls to a Triggered Task's Snaplex URL or Alternate URL on every Snaplex type, Cloudplexes included. Nothing on the page explains which URLs are covered."
         },
         {
           "target": "IP allowlist helper text",
-          "callout": "The helper text says IP ranges are \"permanently stored,\" but the page has its own Remove control for these ranges — they aren't permanent at all. This could make admins hesitate to add a range they're actually free to undo later."
+          "callout": "The helper text says IP ranges are validated against existing nodes, but only the Groundplex tab runs that check. On this tab, Save checks only that each IP address is well formed, and “permanently stored” overstates a list admins can edit."
         },
         {
           "target": "CORS allowlist intro",

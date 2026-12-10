@@ -250,24 +250,33 @@
 
       <h1 class="page-title">Allowlists</h1>
 
+      <div id="block-tabs" class="pin-block">
+        <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
       <div class="am-tabs" data-side="current">
         <div class="am-tab active" data-tab="cloud" onclick="showTab('current','cloud', this)">Cloud-triggered allowlist</div>
         <div class="am-tab" data-tab="cors" onclick="showTab('current','cors', this)">CORS allowlist</div>
         <div class="am-tab" data-tab="ground" onclick="showTab('current','ground', this)">Groundplex allowlist</div>
         <div class="am-tab" data-tab="domain" onclick="showTab('current','domain', this)">Domain allowlist</div>
       </div>
+      </div>
 
       <!-- Cloud-triggered allowlist -->
       <div class="am-tab-panel active" id="tab-current-cloud">
-        <p class="intro-text">When an IP address allowlist is enabled for the environment, the Cloud URL can be invoked solely from machines with IP addresses within the specified IP Allowlist range. <a href="#">Learn more.</a></p>
+        <div id="block-cloud-intro" class="pin-block">
+          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+          <p class="intro-text">When an IP address allowlist is enabled for the environment, the Cloud URL can be invoked solely from machines with IP addresses within the specified IP Allowlist range. <a href="#">Learn more.</a></p>
+        </div>
 
-        <div class="section-label">Tasks can be invoked from</div>
-        <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
-        <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">Nowhere - deny all IP addresses</div></div>
-        <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below</div></div>
+        <div id="block-radio" class="pin-block">
+          <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
+          <div class="section-label">Tasks can be invoked from</div>
+          <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
+          <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">Nowhere - deny all IP addresses</div></div>
+          <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below</div></div>
+        </div>
 
         <div id="block-checkbox" class="pin-block checkbox-row nested disabled">
-          <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+          <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
           <div class="checkbox-box"></div>
           <div class="checkbox-label">Apply IP Allowlist to Groundplex Trigger and Ultra Tasks</div>
         </div>
@@ -279,7 +288,7 @@
           <button class="btn-add">Add</button>
         </div>
         <div id="block-permanent" class="pin-block">
-          <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+          <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
           <p class="ip-hint">IP ranges are validated against existing nodes and permanently stored when <strong>Save</strong> is clicked.</p>
         </div>
 
@@ -289,13 +298,13 @@
       <!-- CORS allowlist -->
       <div class="am-tab-panel" id="tab-current-cors">
         <div id="block-cors-intro" class="pin-block">
-          <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
+          <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
           <p class="intro-text">When triggering from an external web page not on the SnapLogic domain, Cross-Origin Request Sharing (CORS) controls data access. To enable successful cross-origin requests, add domains to the list of allowed origins through SnapLogic Support. Groundplex requests' CORS header is not adjustable. If using IPs, include them in the allowlist or consider server-side triggering to bypass CORS. <a href="#">Learn more.</a></p>
         </div>
 
         <div class="section-label">CORS Allowlist</div>
         <div id="block-cors-domain" class="pin-block">
-          <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
+          <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
           <div class="ip-row">
             <input class="ip-input" placeholder="Domain">
             <button class="btn-add">Add domain</button>
@@ -350,28 +359,36 @@
 
       <h1 class="page-title">Allowlists</h1>
 
+      <div id="prop-block-tabs" class="pin-block green">
+        <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
       <div class="am-tabs" data-side="proposed">
-        <div class="am-tab active" data-tab="cloud" onclick="showTab('proposed','cloud', this)">Cloud-triggered allowlist</div>
-        <div class="am-tab" data-tab="cors" onclick="showTab('proposed','cors', this)">CORS allowlist</div>
-        <div class="am-tab" data-tab="ground" onclick="showTab('proposed','ground', this)">Groundplex allowlist</div>
-        <div class="am-tab" data-tab="domain" onclick="showTab('proposed','domain', this)">Domain allowlist</div>
+        <div class="am-tab active" data-tab="cloud" onclick="showTab('proposed','cloud', this)">Tasks</div>
+        <div class="am-tab" data-tab="cors" onclick="showTab('proposed','cors', this)">CORS</div>
+        <div class="am-tab" data-tab="ground" onclick="showTab('proposed','ground', this)">Groundplex</div>
+        <div class="am-tab" data-tab="domain" onclick="showTab('proposed','domain', this)">Domain</div>
+      </div>
       </div>
 
       <!-- Cloud-triggered allowlist -->
       <div class="am-tab-panel active" id="tab-proposed-cloud">
-        <p class="intro-text">Enable an IP address allowlist to restrict Cloud URL invocation to machines in the specified IP range. <a href="#">Learn more.</a></p>
+        <div id="prop-block-cloud-intro" class="pin-block green">
+          <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
+          <p class="intro-text">Choose the IP addresses that can call Triggered Task <b>Cloud URL</b>s. To apply the same restriction to Ultra Tasks, <b>Snaplex URL</b>s, and <b>Alternate URL</b>s, select the checkbox below. <a href="#">Learn more.</a></p>
+        </div>
 
-        <div class="section-label">Allow tasks to run from</div>
-        <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
-        <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">Nowhere (deny all IP addresses)</div></div>
-        <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below</div></div>
+        <div id="prop-block-radio" class="pin-block green">
+          <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
+          <div class="section-label">Accept task calls from</div>
+          <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
+          <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">Nowhere (deny all IP addresses)</div></div>
+          <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below</div></div>
+        </div>
 
         <div id="prop-block-checkbox" class="pin-block green checkbox-row nested disabled">
-          <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
+          <div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div>
           <div class="checkbox-box"></div>
           <div>
-            <div class="checkbox-label">Apply IP allowlist to Groundplex Triggered Tasks and Ultra Tasks</div>
-            <div class="checkbox-hint">Also restrict Groundplex Triggered Tasks and Ultra Tasks to this same IP range.</div>
+            <div class="checkbox-label">Apply to Ultra Tasks, Snaplex URLs, and Alternate URLs</div>
           </div>
         </div>
 
@@ -382,8 +399,8 @@
           <button class="btn-add">Add</button>
         </div>
         <div id="prop-block-permanent" class="pin-block green">
-          <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
-          <p class="ip-hint">Validates IP ranges against existing nodes.</p>
+          <div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div>
+          <p class="ip-hint"><em>(No helper text on this tab)</em></p>
         </div>
 
         <button class="btn-save" disabled>Save</button>
@@ -392,13 +409,13 @@
       <!-- CORS allowlist -->
       <div class="am-tab-panel" id="tab-proposed-cors">
         <div id="prop-block-cors-intro" class="pin-block green">
-          <div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div>
+          <div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div>
           <p class="intro-text">Allow data access from external web pages not on the SnapLogic domain using Cross-Origin Resource Sharing (CORS). To enable successful cross-origin requests, add domains to the list of allowed origins. Groundplex requests' CORS header is not adjustable. If using IPs, include them in the allowlist or consider server-side triggering to bypass CORS. <a href="#">Learn more.</a></p>
         </div>
 
         <div class="section-label">CORS allowlist</div>
         <div id="prop-block-cors-domain" class="pin-block green">
-          <div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div>
+          <div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>
           <div class="ip-row">
             <input class="ip-input" placeholder="Domain">
             <button class="btn-add">Add domain</button>
@@ -486,17 +503,41 @@
 <script>
 const annotations = [
   {
-    title: "\"Apply IP Allowlist to Groundplex Trigger and Ultra Tasks\" checkbox has no explanation",
-    problem: "This checkbox has a real effect — checking it applies this same IP range to Groundplex Trigger and Ultra Tasks too, a different task type — but nothing on the page explains that, and the Learn more text only describes Cloud URL invocation, never mentioning the checkbox at all.",
-    fix: "Add a short explanation next to the checkbox: “Also restrict Groundplex Triggered Tasks and Ultra Tasks to this same IP range.”",
+    title: "Every tab name repeats “allowlist,” and “Cloud-triggered” matches nothing admins see elsewhere",
+    problem: "The page is already titled Allowlists, so “allowlist” on all four tabs adds length without telling the tabs apart. “Cloud-triggered” doesn't appear in any task dialog or in Task Details, and the first tab covers more than Cloud URLs: with its checkbox selected, it also restricts Ultra Tasks and a Triggered Task's Snaplex URL and Alternate URL.",
+    fix: "Rename the tabs to Tasks, CORS, Groundplex, and Domain.",
+    block: "block-tabs",
+    propBlock: "prop-block-tabs",
+    tab: "cloud"
+  },
+  {
+    title: "Intro describes only Cloud URLs, not everything the tab controls",
+    problem: "The intro says the allowlist restricts the Cloud URL, but the checkbox below extends it to Ultra Tasks and to a Triggered Task's Snaplex URL and Alternate URL. Admins reading only the intro won't know those calls can be restricted too. It also describes a state (“when an IP address allowlist is enabled”) instead of telling admins what to do on the tab. Task Details shows the Snaplex URL and Alternate URL only when the Snaplex has a load balancer URL or Groundplex nodes.",
+    fix: "Rewrite the intro to lead with the action, name the URLs as Task Details labels them, and point to the checkbox: “Choose the IP addresses that can call Triggered Task Cloud URLs. To apply the same restriction to Ultra Tasks, Snaplex URLs, and Alternate URLs, select the checkbox below.”",
+    block: "block-cloud-intro",
+    propBlock: "prop-block-cloud-intro",
+    tab: "cloud"
+  },
+  {
+    title: "Radio group label is passive, and its options use a hyphen as a dash",
+    problem: "“Tasks can be invoked from” is passive and uses “invoked,” while the intro says “call.” In “Nowhere - deny all IP addresses,” a hyphen stands in for a dash, so the explanation reads as part of the option name.",
+    fix: "Rename the label to “Accept task calls from,” which matches the intro's verb and the Groundplex tab's “accept … connections from” wording. Put the explanation in parentheses: “Nowhere (deny all IP addresses).”",
+    block: "block-radio",
+    propBlock: "prop-block-radio",
+    tab: "cloud"
+  },
+  {
+    title: "Checkbox label names Groundplex, but the setting covers every Snaplex",
+    problem: "The allowlist always restricts calls to a Triggered Task's Cloud URL. Checking this box also restricts Ultra Tasks and calls to a Triggered Task's Snaplex URL or Alternate URL, which are checked on the Snaplex node itself. That applies to Cloudplexes as well as Groundplexes, so \"Groundplex\" is misleading, and nothing on the page explains which URLs are covered.",
+    fix: "Rename the checkbox to use the same terms as the intro text and the URL labels in Task Details: “Apply to Ultra Tasks, Snaplex URLs, and Alternate URLs.” SME to confirm: when a call comes through the Snaplex URL's load balancer, does the node check the caller's IP or the load balancer's?",
     block: "block-checkbox",
     propBlock: "prop-block-checkbox",
     tab: "cloud"
   },
   {
-    title: "\"Permanently stored\" overstates what Save actually does",
-    problem: "The helper text says IP ranges are “permanently stored,” but the page has its own Remove control for these ranges — they aren't permanent at all. This could make admins hesitate to add a range they're actually free to undo later.",
-    fix: "Reword in active voice, dropping the redundant “and stored” clause: “Validates IP ranges against existing nodes.”",
+    title: "Helper text claims a node check that the Tasks tab never runs",
+    problem: "The helper text says IP ranges are validated against existing nodes and permanently stored. Only the Groundplex tab checks ranges against Snaplex nodes. On this tab, Save checks only that each IP address is well formed. Admins may rely on a safety check that doesn't happen, and “permanently” overstates a list they can edit.",
+    fix: "Remove the helper text from this tab. Keep a corrected version on the Groundplex tab only. All four tabs share the component that shows it, so this needs a developer change.",
     block: "block-permanent",
     propBlock: "prop-block-permanent",
     tab: "cloud"

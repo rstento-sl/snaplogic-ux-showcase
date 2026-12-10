@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Service version: Policies tab</title>
 <style>
-  @font-face {
+  font-face {
     font-family: "Acherus Grotesque";
     font-style: normal; font-weight: 400; font-display: swap;
     src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-regular.woff2") format("woff2");
   }
-  @font-face {
+  font-face {
     font-family: "Acherus Grotesque";
     font-style: normal; font-weight: 800; font-display: swap;
     src: url("https://sl-design-team.github.io/jellyroll/fonts/acherus-grotesque-extrabold.woff2") format("woff2");
@@ -70,7 +70,7 @@
     max-width: 1500px; margin: 0 auto; padding: 8px 32px 40px;
     display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: start;
   }
-  @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; gap: 40px; } }
+  media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; gap: 40px; } }
 
   .compare-col-label {
     font-size: 20px; font-weight: 800; letter-spacing: -0.01em;
@@ -81,7 +81,7 @@
 
   .sheet { position: relative; }
   .sheet.current { transform: rotate(-0.4deg); }
-  @media (max-width: 900px) { .sheet.current { transform: none; } }
+  media (max-width: 900px) { .sheet.current { transform: none; } }
   .stamp {
     position: absolute; top: -11px; right: 20px;
     font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
@@ -211,7 +211,7 @@
   .summary-table td.el { width: 15%; font-weight: 600; }
   .summary-table td.cur { width: 20%; color: var(--dim); }
   .summary-table td.why { width: 26%; color: #444; }
-  @media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
+  media (max-width: 700px) { .summary-table td.el, .summary-table td.cur, .summary-table td.why { width: auto; } }
 
   /* The proposed page on its own, below the comparison. */
   .clean-view { max-width: 1500px; margin: 40px auto 0; padding: 0 32px; }
@@ -397,13 +397,13 @@
   .ep-box .cards { margin: 0 0 0 18px; }
 
   /* Pins run top to bottom; where two share a block, the lower number takes the left. */
-  #pin-1, #green-pin-1 { top: -2px; left: -32px; right: auto; }
-  #pin-2, #green-pin-2 { top: -4px; left: -32px; right: auto; }
-  #pin-3, #green-pin-3 { top: -6px; right: 22px; }
-  #green-pin-3 { top: -14px; right: -14px; }
-  #pin-4, #green-pin-4 { top: 50%; left: -14px; right: auto; }
-  #pin-5, #green-pin-5 { top: -30px; right: -6px; }
-  #pin-6, #green-pin-6 { top: -14px; right: -14px; }
+  #pin-6, #green-pin-6 { top: -2px; left: -32px; right: auto; }
+  #pin-1, #green-pin-1 { top: -4px; left: -32px; right: auto; }
+  #pin-2, #green-pin-2 { top: -6px; right: 22px; }
+  #green-pin-2 { top: -14px; right: -14px; }
+  #pin-3, #green-pin-3 { top: 50%; left: -14px; right: auto; }
+  #pin-4, #green-pin-4 { top: -30px; right: -6px; }
+  #pin-5, #green-pin-5 { top: -14px; right: -14px; }
   #pin-7, #green-pin-7 { top: -10px; left: -30px; right: auto; }
   /* On the screenshots, every pin sits at its hotspot's top-right. */
   .shot-wrap .pin { top: -12px !important; right: -12px !important; left: auto !important; }
@@ -471,26 +471,26 @@
         <div class="shot-wrap">
           <img class="shot" src="policies-tab.png" alt="The Policies tab of the unpublished Hello World 0.1 service version. A Catalog rules in effect panel has a pencil icon and reads: No rules yet. Once your rule is created, your rules will be displayed here. Under Service policies, an ApiKeyPolicy card with pencil and trash icons lists API Key Authenticator under Authenticate and Authorize By Role under Authorize, next to a tile with a plus icon. An Endpoint policies panel starts below.">
           <div class="hot" id="block-cathead" style="left:0.9%; top:45.7%; width:12.6%; height:2.7%;">
-            <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
+            <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
           </div>
           <div class="hot" id="block-pencil" style="left:94.6%; top:50.5%; width:2.3%; height:3.2%;">
-            <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
+            <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
           </div>
           <div class="hot" id="block-empty" style="left:33.5%; top:55.8%; width:32.1%; height:5.3%;">
-            <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
+            <div class="pin" id="pin-3" onclick="openPopover(3, event)">3</div>
           </div>
           <div class="hot" id="block-trash" style="left:26.7%; top:73.5%; width:1.7%; height:2.8%;">
-            <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
+            <div class="pin" id="pin-4" onclick="openPopover(4, event)">4</div>
           </div>
           <div class="hot" id="block-tile" style="left:31.7%; top:71.9%; width:6.9%; height:10.5%;">
-            <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
+            <div class="pin" id="pin-5" onclick="openPopover(5, event)">5</div>
           </div>
         </div>
         <p class="shot-note">The tab with one service policy and no overrides.</p>
         <div class="shot-wrap" style="width:45%; margin-top:20px;">
           <img class="shot" src="basic-auth-overridden.jpg" alt="The same tab in the state the APIM tutorial reaches. The Try-it-out service policy lists CORS Restriction in blue under Validate and Basic Authentication in red and crossed out under Authenticate. Under Endpoint policies, the Message endpoint's Tutorial Basic Auth policy lists Basic Authentication in blue.">
           <div class="hot" id="block-tabs" style="left:3.1%; top:10.5%; width:65.7%; height:35.0%;">
-            <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
+            <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
           </div>
           <div class="hot" id="block-lost" style="left:5.6%; top:35.5%; width:26.9%; height:5.5%;">
             <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
@@ -530,7 +530,7 @@
           <div class="sv-dates">
             <div><div class="lbl caps">Last updated</div><div class="val">Jul 23, 2026 11:27:57 AM</div></div>
             <div><div class="lbl caps">Created on</div><div class="val">Jul 23, 2026 11:17:42 AM</div></div>
-            <div><div class="lbl caps">Owner</div><div class="val">owner@example.com</div></div>
+            <div><div class="lbl caps">Owner</div><div class="val">ownerexample.com</div></div>
           </div>
         </div>
         <div class="sv-fields">
@@ -540,19 +540,19 @@
         </div>
 
         <div id="prop-block-tabs" style="position: relative;">
-          <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
+          <div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div>
           <div class="tabs"><span>Endpoints</span><span class="on">Policies</span><span>Assets</span><span>Subscriptions</span><span>Documentation</span></div>
           <p class="tab-sub">Blue highlights the rules that apply. Red indicates overridden rules. When rules conflict, the lowest number wins: (1) catalog rules set to override, (2) endpoint rules, (3) service rules, (4) catalog rules not set to override. <a href="https://docs.snaplogic.com/api-m/workflows/policies-rules.html" target="_blank" rel="noopener">Learn more.</a></p>
         </div>
 
-        <div class="pol-h" id="prop-block-cathead" style="position: relative;"><div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>Catalog rules</div>
+        <div class="pol-h" id="prop-block-cathead" style="position: relative;"><div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>Catalog rules</div>
         <div class="cat-box">
-          <span class="edit" id="prop-block-pencil" style="position: absolute;"><div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div><button class="out-btn" type="button">Edit catalog policy</button></span>
-          <div id="prop-block-empty" style="position: relative;"><div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div><div class="empty-t">The catalog policy has no rules.</div></div>
+          <span class="edit" id="prop-block-pencil" style="position: absolute;"><div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div><button class="out-btn" type="button">Edit catalog policy</button></span>
+          <div id="prop-block-empty" style="position: relative;"><div class="pin green" id="green-pin-3" onclick="openGreenPopover(3, event)">3</div><div class="empty-t">The catalog policy has no rules.</div></div>
         </div>
 
         <div class="pol-h">Service policies</div>
-        <div class="cards"><div class="pcard"><div class="pcard-top"><span class="nm">Try-it-out</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></span><span id="prop-block-trash" style="position: relative; display: inline-flex;"><div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div><span class="sl-tooltip-wrap tip-ico" tabindex="0"><span class="ico del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="sl-tooltip">Remove from service</span></span></span></div><div class="rule-cat">Validate</div><span class="chip">CORS Restriction</span><div class="rule-cat">Authenticate</div><span id="prop-block-lost" style="position: relative; display: inline-block;"><div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div><span class="sl-tooltip-wrap tip-ico" tabindex="0"><span class=""><span class="chip lost">Basic Authentication</span></span><span class="sl-tooltip">Overridden by the Message endpoint&#8217;s policy</span></span></span></div><div id="prop-block-tile" style="position: relative;"><div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div><div class="add-tile labeled">+<span>Apply another policy</span></div></div></div>
+        <div class="cards"><div class="pcard"><div class="pcard-top"><span class="nm">Try-it-out</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></span><span id="prop-block-trash" style="position: relative; display: inline-flex;"><div class="pin green" id="green-pin-4" onclick="openGreenPopover(4, event)">4</div><span class="sl-tooltip-wrap tip-ico" tabindex="0"><span class="ico del"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="sl-tooltip">Remove from service</span></span></span></div><div class="rule-cat">Validate</div><span class="chip">CORS Restriction</span><div class="rule-cat">Authenticate</div><span id="prop-block-lost" style="position: relative; display: inline-block;"><div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div><span class="sl-tooltip-wrap tip-ico" tabindex="0"><span class=""><span class="chip lost">Basic Authentication</span></span><span class="sl-tooltip">Overridden by the Message endpoint&#8217;s policy</span></span></span></div><div id="prop-block-tile" style="position: relative;"><div class="pin green" id="green-pin-5" onclick="openGreenPopover(5, event)">5</div><div class="add-tile labeled">+<span>Apply another policy</span></div></div></div>
 
         <div class="ep-box">
           <div class="pol-h">Endpoint policies</div>
@@ -596,13 +596,6 @@
 <script>
 const annotations = [
   {
-    title: "Nothing says what the blue and red mean, or which rule wins",
-    problem: "Rules appear in blue, or in red and crossed out, but nothing on the tab explains either, and there's no link to the docs.",
-    fix: "Add a one-line description under the tabs that explains the blue and red rules and which rule wins, with a <strong>Learn more</strong> link to the policy docs.",
-    section: "block-tabs",
-    propBlock: "prop-block-tabs"
-  },
-  {
     title: "Catalog rules in effect might not be in effect",
     problem: "A service or endpoint rule can override a catalog rule.",
     fix: "Rename the heading from Catalog rules in effect to <strong>Catalog rules</strong>.",
@@ -636,6 +629,13 @@ const annotations = [
     fix: "Add the label <strong>Apply policy</strong> next to the plus icon. After the first policy, change it to <strong>Apply another policy</strong>. The label matches the docs topic Apply a Policy to a Service.",
     section: "block-tile",
     propBlock: "prop-block-tile"
+  },
+  {
+    title: "Nothing says what the blue and red mean, or which rule wins",
+    problem: "Rules appear in blue, or in red and crossed out, but nothing on the tab explains either, and there's no link to the docs.",
+    fix: "Add a one-line description under the tabs that explains the blue and red rules and which rule wins, with a <strong>Learn more</strong> link to the policy docs.",
+    section: "block-tabs",
+    propBlock: "prop-block-tabs"
   },
   {
     title: "A crossed-out rule doesn't say what overrode it",

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Allowlists: stale "contact Support" copy, an unexplained checkbox, overstated permanence, and an undisclosed node shutdown risk</title>
+<title>Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -211,6 +211,10 @@
   .warn-modal h3 { font-size: 16px; font-weight: 800; margin-bottom: 10px; color: var(--orange); }
   .warn-modal > p { font-size: 13px; color: #444; line-height: 1.5; margin-bottom: 18px; }
   .warn-modal .grace-note { background: var(--orange-tint); color: var(--orange); font-size: 12px; font-weight: 600; border-radius: 6px; padding: 10px 12px; margin-bottom: 18px; }
+  .warn-table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 12px; }
+  .warn-table th { text-align: left; font-weight: 700; padding: 6px 10px; border-bottom: 1px solid var(--hairline); }
+  .warn-table td { padding: 6px 10px; border-bottom: 1px solid var(--canvas); font-family: var(--mono); }
+  .warn-modal h3 { color: var(--ink); }
   .warn-node-list { list-style: none; margin-bottom: 18px; }
   .warn-node-list li {
     font-family: var(--mono); font-size: 12px; color: var(--ink); background: var(--canvas);
@@ -219,8 +223,19 @@
   .warn-actions { display: flex; justify-content: flex-end; gap: 10px; }
   .btn-cancel-confirm { padding: 9px 16px; border: 1px solid #ccc; background: #fff; color: var(--ink); border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; }
   .btn-ack { padding: 9px 16px; border: none; background: var(--blue); color: #fff; border-radius: 4px; font-size: 13px; font-weight: 700; cursor: pointer; }
+  .hot { position: absolute; border-radius: 4px; }
+  .hot.highlighted { box-shadow: 0 0 0 2px var(--red); }
+  .shot { display: block; width: 100%; height: auto; border: 1px solid var(--hairline); border-radius: 4px; background: #fff; }
+  .shot-wrap { position: relative; }
+  .shot-note { margin-top: 12px; font-size: 11.5px; line-height: 1.55; color: #6b7280; text-align: center; }
+  .tab-section { max-width: 1700px; margin: 0 auto; padding: 24px 32px 0; }
+  .tab-section h2 { font-size: 18px; font-weight: 800; padding-bottom: 8px; border-bottom: 2px solid var(--hairline); }
+  .am-tab { cursor: default; }
+  #green-pin-9 { top: -30px; }
 </style>
 </head>
+<body>
+
 <body>
 
 <div class="topbar"></div>
@@ -232,35 +247,33 @@
   </div>
   <div class="issue-heading">
     <span class="ticket-chip">Unreported issue 27</span>
-    <h1>Allowlists: stale "contact Support" copy, an unexplained checkbox, overstated permanence, and an undisclosed node shutdown risk</h1>
+    <h1>Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk</h1>
   </div>
   <div class="header-row">
-    <span class="instruction">On the Groundplex allowlist tab, try "Preview conflict warning."</span>
+    <span class="instruction">One section per tab. In the Groundplex section, try "Preview conflict warning."</span>
   </div>
 </div>
 
+<section class="tab-section" id="tasks">
+  <h2>Tasks tab</h2>
+</section>
 <div class="compare-grid">
 
-  <!-- ── Current UI ── -->
   <div>
-        <div class="sheet current">
+    <div class="sheet current">
     <span class="stamp redline">REDLINE</span>
     <div class="compare-col-label current">Current UI</div>
     <div class="page-wrapper">
-
       <h1 class="page-title">Allowlists</h1>
-
       <div id="block-tabs" class="pin-block">
         <div class="pin" id="pin-1" onclick="openPopover(1, event)">1</div>
-      <div class="am-tabs" data-side="current">
-        <div class="am-tab active" data-tab="cloud" onclick="showTab('current','cloud', this)">Cloud-triggered allowlist</div>
-        <div class="am-tab" data-tab="cors" onclick="showTab('current','cors', this)">CORS allowlist</div>
-        <div class="am-tab" data-tab="ground" onclick="showTab('current','ground', this)">Groundplex allowlist</div>
-        <div class="am-tab" data-tab="domain" onclick="showTab('current','domain', this)">Domain allowlist</div>
+      <div class="am-tabs">
+        <div class="am-tab active" data-tab="cloud">Cloud-triggered allowlist</div>
+        <div class="am-tab" data-tab="cors">CORS allowlist</div>
+        <div class="am-tab" data-tab="ground">Groundplex allowlist</div>
+        <div class="am-tab" data-tab="domain">Domain allowlist</div>
       </div>
       </div>
-
-      <!-- Cloud-triggered allowlist -->
       <div class="am-tab-panel active" id="tab-current-cloud">
         <div id="block-cloud-intro" class="pin-block">
           <div class="pin" id="pin-2" onclick="openPopover(2, event)">2</div>
@@ -294,82 +307,25 @@
 
         <button class="btn-save" disabled>Save</button>
       </div>
-
-      <!-- CORS allowlist -->
-      <div class="am-tab-panel" id="tab-current-cors">
-        <div id="block-cors-intro" class="pin-block">
-          <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
-          <p class="intro-text">When triggering from an external web page not on the SnapLogic domain, Cross-Origin Request Sharing (CORS) controls data access. To enable successful cross-origin requests, add domains to the list of allowed origins through SnapLogic Support. Groundplex requests' CORS header is not adjustable. If using IPs, include them in the allowlist or consider server-side triggering to bypass CORS. <a href="#">Learn more.</a></p>
-        </div>
-
-        <div class="section-label">CORS Allowlist</div>
-        <div id="block-cors-domain" class="pin-block">
-          <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
-          <div class="ip-row">
-            <input class="ip-input" placeholder="Domain">
-            <button class="btn-add">Add domain</button>
-          </div>
-        </div>
-
-        <button class="btn-save" disabled>Save</button>
-      </div>
-
-      <!-- Groundplex allowlist -->
-      <div class="am-tab-panel" id="tab-current-ground">
-        <p class="intro-text">For additional security, you can configure an IP address allowlist to control which nodes in a Snaplex can connect to the SnapLogic control plane. The allowlist applies to nodes in a Groundplex. <a href="#">Learn more.</a></p>
-
-        <div class="section-label">The control plane can accept Groundplex node connections from:</div>
-        <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
-        <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below <a href="#" class="preview-link" id="preview-link-current" onclick="openWarnPreview(event, false)">Preview conflict warning →</a></div></div>
-
-        <div class="section-label">IP allowlist</div>
-        <div class="ip-row">
-          <input class="ip-input" placeholder="Starting IP" disabled>
-          <input class="ip-input" placeholder="Ending IP" disabled>
-          <button class="btn-add">Add</button>
-        </div>
-        <p class="ip-hint">IP ranges are validated against existing nodes and permanently stored when <strong>Save</strong> is clicked.</p>
-
-        <button class="btn-save" disabled>Save</button>
-      </div>
-
-      <!-- Domain allowlist -->
-      <div class="am-tab-panel" id="tab-current-domain">
-        <p class="intro-text">Allow the addition of new SnapLogic users only from the following domains. Adding a domain doesn't impact existing users. <a href="#">Learn more.</a></p>
-
-        <div class="section-label">Domain Allowlist</div>
-        <div class="ip-row">
-          <input class="ip-input" placeholder="Domain">
-          <button class="btn-add">Add domain</button>
-        </div>
-
-        <button class="btn-save" disabled>Save</button>
-      </div>
-
     </div>
     </div>
   </div>
 
-  <!-- ── Proposed Redesign ── -->
   <div>
-        <div class="sheet proposed">
+    <div class="sheet proposed">
     <span class="stamp proposed-stamp">PROPOSED</span>
     <div class="compare-col-label proposed">Proposed microcopy</div>
     <div class="page-wrapper">
-
       <h1 class="page-title">Allowlists</h1>
-
       <div id="prop-block-tabs" class="pin-block green">
         <div class="pin green" id="green-pin-1" onclick="openGreenPopover(1, event)">1</div>
-      <div class="am-tabs" data-side="proposed">
-        <div class="am-tab active" data-tab="cloud" onclick="showTab('proposed','cloud', this)">Tasks</div>
-        <div class="am-tab" data-tab="cors" onclick="showTab('proposed','cors', this)">CORS</div>
-        <div class="am-tab" data-tab="ground" onclick="showTab('proposed','ground', this)">Groundplex</div>
-        <div class="am-tab" data-tab="domain" onclick="showTab('proposed','domain', this)">Domain</div>
+      <div class="am-tabs">
+        <div class="am-tab active" data-tab="cloud">Tasks</div>
+        <div class="am-tab" data-tab="cors">CORS</div>
+        <div class="am-tab" data-tab="ground">Groundplex</div>
+        <div class="am-tab" data-tab="domain">Email domains</div>
       </div>
       </div>
-
-      <!-- Cloud-triggered allowlist -->
       <div class="am-tab-panel active" id="tab-proposed-cloud">
         <div id="prop-block-cloud-intro" class="pin-block green">
           <div class="pin green" id="green-pin-2" onclick="openGreenPopover(2, event)">2</div>
@@ -405,33 +361,113 @@
 
         <button class="btn-save" disabled>Save</button>
       </div>
+    </div>
+    </div>
+  </div>
 
-      <!-- CORS allowlist -->
-      <div class="am-tab-panel" id="tab-proposed-cors">
+</div>
+
+<section class="tab-section" id="cors">
+  <h2>CORS tab</h2>
+</section>
+<div class="compare-grid">
+
+  <div>
+    <div class="sheet current">
+    <span class="stamp redline">REDLINE</span>
+    <div class="compare-col-label current">Current UI</div>
+    <div class="page-wrapper">
+        <div class="shot-wrap">
+          <img class="shot" src="cors.png" alt="The CORS allowlist tab of the Allowlists page. The intro reads: When triggering from an external web page not on the SnapLogic domain, Cross-Origin Request Sharing (CORS) controls data access. To enable successful cross-origin requests, add domains to the list of allowed origins through SnapLogic Support. Groundplex requests' CORS header is not adjustable. If using IPs, include them in the allowlist or consider server-side triggering to bypass CORS. Learn more. Below it, under CORS Allowlist, a Domain field sits next to an Add domain button.">
+          <div class="hot" id="block-cors-intro" style="left:2%; top:38.5%; width:96%; height:16%;">
+            <div class="pin" id="pin-6" onclick="openPopover(6, event)">6</div>
+          </div>
+          <div class="hot" id="block-cors-domain" style="left:2.2%; top:76%; width:42%; height:14%;">
+            <div class="pin" id="pin-7" onclick="openPopover(7, event)">7</div>
+          </div>
+        </div>
+    </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sheet proposed">
+    <span class="stamp proposed-stamp">PROPOSED</span>
+    <div class="compare-col-label proposed">Proposed microcopy</div>
+    <div class="page-wrapper">
+      <h1 class="page-title">Allowlists</h1>
+      <div class="am-tabs">
+        <div class="am-tab">Tasks</div>
+        <div class="am-tab active">CORS</div>
+        <div class="am-tab">Groundplex</div>
+        <div class="am-tab">Email domains</div>
+      </div>
+      <div class="am-tab-panel active" id="tab-proposed-cors">
         <div id="prop-block-cors-intro" class="pin-block green">
           <div class="pin green" id="green-pin-6" onclick="openGreenPopover(6, event)">6</div>
-          <p class="intro-text">Allow data access from external web pages not on the SnapLogic domain using Cross-Origin Resource Sharing (CORS). To enable successful cross-origin requests, add domains to the list of allowed origins. Groundplex requests' CORS header is not adjustable. If using IPs, include them in the allowlist or consider server-side triggering to bypass CORS. <a href="#">Learn more.</a></p>
+          <p class="intro-text">Add the websites that can show the results returned from calling a Triggered Task <b>Cloud URL</b>. <a href="#">Learn more.</a></p>
         </div>
 
         <div class="section-label">CORS allowlist</div>
         <div id="prop-block-cors-domain" class="pin-block green">
           <div class="pin green" id="green-pin-7" onclick="openGreenPopover(7, event)">7</div>
           <div class="ip-row">
-            <input class="ip-input" placeholder="Domain">
-            <button class="btn-add">Add domain</button>
+            <input class="ip-input" placeholder="Website">
+            <button class="btn-add">Add website</button>
           </div>
+          <p class="ip-hint">Enter the full address, starting with https://. For example: https://example.com</p>
         </div>
 
         <button class="btn-save" disabled>Save</button>
       </div>
+    </div>
+    </div>
+  </div>
 
-      <!-- Groundplex allowlist -->
-      <div class="am-tab-panel" id="tab-proposed-ground">
+</div>
+
+<section class="tab-section" id="groundplex">
+  <h2>Groundplex tab</h2>
+</section>
+<div class="compare-grid">
+
+  <div>
+    <div class="sheet current">
+    <span class="stamp redline">REDLINE</span>
+    <div class="compare-col-label current">Current UI</div>
+    <div class="page-wrapper">
+        <div class="shot-wrap">
+          <img class="shot" src="groundplex.png" alt="The Groundplex allowlist tab. The intro reads: For additional security, you can configure an IP address allowlist to control which nodes in a Snaplex can connect to the SnapLogic control plane. The allowlist applies to nodes in a Groundplex. Learn more. Under The control plane can accept Groundplex node connections from, Any IP address is selected and IP allowlist below is not. Under IP allowlist, Starting IP and Ending IP fields sit next to a disabled Add button, above the helper text: IP ranges are validated against existing nodes and permanently stored when Save is clicked.">
+          <div class="hot" id="block-ground-radio" style="left:1.6%; top:46%; width:36%; height:18%;">
+            <div class="pin" id="pin-8" onclick="openPopover(8, event)">8</div>
+          </div>
+        </div>
+        <p class="shot-note"><a href="#" class="preview-link" id="preview-link-current" onclick="openWarnPreview(event, false)">Preview the current conflict warning →</a></p>
+    </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sheet proposed">
+    <span class="stamp proposed-stamp">PROPOSED</span>
+    <div class="compare-col-label proposed">Proposed microcopy</div>
+    <div class="page-wrapper">
+      <h1 class="page-title">Allowlists</h1>
+      <div class="am-tabs">
+        <div class="am-tab">Tasks</div>
+        <div class="am-tab">CORS</div>
+        <div class="am-tab active">Groundplex</div>
+        <div class="am-tab">Email domains</div>
+      </div>
+      <div class="am-tab-panel active" id="tab-proposed-ground">
         <p class="intro-text">Configure an IP address allowlist for additional security, to control which nodes in a Snaplex can connect to the SnapLogic control plane. The allowlist applies to nodes in a Groundplex. <a href="#">Learn more.</a></p>
 
+        <div id="prop-block-ground-radio" class="pin-block green">
+          <div class="pin green" id="green-pin-8" onclick="openGreenPopover(8, event)">8</div>
         <div class="section-label">The control plane can accept Groundplex node connections from:</div>
         <div class="radio-row"><div class="radio-dot checked"></div><div class="radio-label">Any IP address</div></div>
         <div class="radio-row"><div class="radio-dot"></div><div class="radio-label">IP allowlist below <a href="#" class="preview-link" id="preview-link-proposed" onclick="openWarnPreview(event, true)">Preview conflict warning →</a></div></div>
+        </div>
 
         <div class="section-label">IP allowlist</div>
         <div class="ip-row">
@@ -439,29 +475,68 @@
           <input class="ip-input" placeholder="Ending IP" disabled>
           <button class="btn-add">Add</button>
         </div>
-        <p class="ip-hint">Validates IP ranges against existing nodes.</p>
+        <p class="ip-hint">Check the <strong>Validation status</strong> column before you save. <strong>Node conflict</strong> means a running Groundplex node isn't in the allowlist.</p>
 
         <button class="btn-save" disabled>Save</button>
       </div>
-
-      <!-- Domain allowlist -->
-      <div class="am-tab-panel" id="tab-proposed-domain">
-        <p class="intro-text">Allow the addition of new SnapLogic users only from the following domains. Adding a domain doesn't affect existing users. <a href="#">Learn more.</a></p>
-
-        <div class="section-label">Domain Allowlist</div>
-        <div class="ip-row">
-          <input class="ip-input" placeholder="Domain">
-          <button class="btn-add">Add domain</button>
-        </div>
-
-        <button class="btn-save" disabled>Save</button>
-      </div>
-
     </div>
     </div>
   </div>
 
 </div>
+
+<section class="tab-section" id="domain">
+  <h2>Domain tab</h2>
+</section>
+<div class="compare-grid">
+
+  <div>
+    <div class="sheet current">
+    <span class="stamp redline">REDLINE</span>
+    <div class="compare-col-label current">Current UI</div>
+    <div class="page-wrapper">
+        <div class="shot-wrap">
+          <img class="shot" src="domain.png" alt="The Domain allowlist tab. The intro reads: Allow the addition of new SnapLogic users only from the following domains. Adding a domain doesn't impact existing users. Learn more. Below it, under Domain Allowlist, a Domain field sits next to an Add domain button.">
+          <div class="hot" id="block-domain" style="left:1.5%; top:41%; width:97%; height:46%;">
+            <div class="pin" id="pin-9" onclick="openPopover(9, event)">9</div>
+          </div>
+        </div>
+    </div>
+    </div>
+  </div>
+
+  <div>
+    <div class="sheet proposed">
+    <span class="stamp proposed-stamp">PROPOSED</span>
+    <div class="compare-col-label proposed">Proposed microcopy</div>
+    <div class="page-wrapper">
+      <h1 class="page-title">Allowlists</h1>
+      <div class="am-tabs">
+        <div class="am-tab">Tasks</div>
+        <div class="am-tab">CORS</div>
+        <div class="am-tab">Groundplex</div>
+        <div class="am-tab active">Email domains</div>
+      </div>
+      <div class="am-tab-panel active" id="tab-proposed-domain">
+        <div id="prop-block-domain" class="pin-block green">
+          <div class="pin green" id="green-pin-9" onclick="openGreenPopover(9, event)">9</div>
+        <p class="intro-text">New users must have an email address in one of these domains. This list doesn't affect existing users. <a href="#">Learn more.</a></p>
+
+        <div class="section-label">Email domains</div>
+        <div class="ip-row">
+          <input class="ip-input" placeholder="Email domain">
+          <button class="btn-add">Add domain</button>
+        </div>
+        </div>
+
+        <button class="btn-save" disabled>Save</button>
+      </div>
+    </div>
+    </div>
+  </div>
+
+</div>
+
 
 <!-- Popover (shared, positions relative to whichever pin was clicked) -->
 <div class="popover" id="popover">
@@ -486,14 +561,25 @@
 <!-- Groundplex conflict-warning preview modal -->
 <div class="warn-overlay" id="warn-overlay" onclick="closeWarnPreview()"></div>
 <div class="warn-modal" id="warn-modal">
-  <div class="preview-label" id="warn-preview-label">Preview — appears when an existing node falls outside a new range</div>
-  <h3>Some nodes will lose access</h3>
-  <p id="warn-body">The following Snaplex nodes will be refused access and any running pipelines will be disconnected:</p>
-  <ul class="warn-node-list">
-    <li>prod-groundplex-01 — 203.0.113.5</li>
-    <li>prod-groundplex-02 — 203.0.113.9</li>
-  </ul>
-  <p class="grace-note" id="warn-grace-note" style="display:none;">Disconnected nodes enter a one-day grace period before shutting down. Restore this IP range within 24 hours to keep them running.</p>
+  <div class="preview-label" id="warn-preview-label"></div>
+  <div id="warn-current">
+    <h3>Node removal confirmation</h3>
+    <p>Warning: your existing nodes were not included in your saved allowlist. By restricting the allowlist to the specified IP addresses, the following Snaplex nodes will be refused access. Any running pipelines will be disconnected.</p>
+    <table class="warn-table">
+      <thead><tr><th>Groundplex node</th><th>IP address</th></tr></thead>
+      <tbody><tr><td>prod-groundplex-01</td><td>203.0.113.5</td></tr><tr><td>prod-groundplex-02</td><td>203.0.113.9</td></tr></tbody>
+    </table>
+    <p>To continue and disconnect your nodes, choose '<b>Disconnect</b>.' To revise your configuration, select '<b>Cancel</b>.'</p>
+  </div>
+  <div id="warn-proposed">
+    <h3>Disconnect Groundplex nodes?</h3>
+    <p>These Groundplex nodes aren't in the allowlist. If you disconnect, they lose access and their running pipelines stop.</p>
+    <table class="warn-table">
+      <thead><tr><th>Groundplex node</th><th>IP address</th></tr></thead>
+      <tbody><tr><td>prod-groundplex-01</td><td>203.0.113.5</td></tr><tr><td>prod-groundplex-02</td><td>203.0.113.9</td></tr></tbody>
+    </table>
+    <p class="grace-note">Disconnected nodes shut down after one day. To keep a node running, add its IP address to the allowlist and restart it.</p>
+  </div>
   <div class="warn-actions">
     <button class="btn-cancel-confirm" onclick="closeWarnPreview()">Cancel</button>
     <button class="btn-ack" onclick="closeWarnPreview()">Disconnect</button>
@@ -505,7 +591,7 @@ const annotations = [
   {
     title: "Every tab name repeats “allowlist,” and “Cloud-triggered” matches nothing admins see elsewhere",
     problem: "The page is titled Allowlists, so the tabs don't need the word. “Cloud-triggered” doesn't appear in any task dialog or in Task Details. The tab also covers more than Cloud URLs: its checkbox applies the allowlist to Ultra Tasks, Snaplex URLs, and Alternate URLs too.",
-    fix: "Rename the tabs to Tasks, CORS, Groundplex, and Domain.",
+    fix: "Rename the tabs to Tasks, CORS, Groundplex, and Email domains.",
     block: "block-tabs",
     propBlock: "prop-block-tabs",
     tab: "cloud"
@@ -536,8 +622,8 @@ const annotations = [
   },
   {
     title: "Helper text claims a node check that the Tasks tab never runs",
-    problem: "The helper text says IP ranges are validated against existing nodes and permanently stored. Only the Groundplex tab checks ranges against Snaplex nodes. On this tab, Save checks only that each IP address is well formed. Admins may rely on a safety check that doesn't happen, and “permanently” overstates a list they can edit.",
-    fix: "Remove the helper text from this tab. Keep a corrected version on the Groundplex tab only. All four tabs share the component that shows it, so this needs a developer change.",
+    problem: "The helper text says IP ranges are validated against existing nodes and permanently stored. On this tab, the only check is the IP address format, as the admin types. Nothing checks ranges against nodes, so admins may count on a safety check that doesn't happen. “Permanently” overstates a list they can edit.",
+    fix: "Remove the helper text from this tab. The Tasks and Groundplex tabs share the table that shows it, so this needs a developer change: show the text only when the table shows the Validation status column. On the Groundplex tab, replace it with “Check the Validation status column before you save. Node conflict means a running Groundplex node isn't in the allowlist.”",
     block: "block-permanent",
     propBlock: "prop-block-permanent",
     tab: "cloud"
@@ -545,43 +631,41 @@ const annotations = [
   {
     title: "CORS allowlist intro says \"contact Support,\" but the page is fully self-service",
     problem: "The intro text says domains must be added “through SnapLogic Support,” but the UI below it is fully self-service — filling in a domain and clicking Add domain, then Save, works immediately with no Support ticket required. The same stale claim is repeated in the SnapLogic docs.",
-    fix: "Remove “through SnapLogic Support” from the intro text — this is fully self-service. Update the external docs too, which repeat the same stale claim.",
+    fix: "Rewrite the intro to say what the list does, in terms admins recognize, and drop the Support claim: “Add the websites that can show the results returned from calling a Triggered Task Cloud URL.” Update the docs too, which repeat the Support claim.",
     block: "block-cors-intro",
     propBlock: "prop-block-cors-intro",
     tab: "cors"
   },
   {
-    title: "CORS domain field gives no hint that it expects a regex, not a plain domain",
-    problem: "The field accepts any text and saves it, but the stored value is used as a Python regex matched against the browser's Origin header (scheme://host[:port]) — with no format hint, an admin typing example.com instead of https://example\\.com saves successfully but the entry never matches anything. Invalid or malformed entries fail silently, with no error shown.",
-    fix: "Add a format hint below the field: “Enter a domain as a regex matching the full origin, including scheme — for example, https://example\\.com. Escape dots and wildcards as needed.”",
+    title: "CORS field asks for a domain but needs a full web address",
+    problem: "The field says Domain, but SnapLogic matches each entry against the whole address the browser sends, including https://. An admin who enters example.com saves without an error, and the entry never matches. The Email domains tab uses the same Domain and Add domain labels for something different.",
+    fix: "Change the placeholder to “Website” and the button to “Add website,” to match the intro. Add a hint below the field: “Enter the full address, starting with https://. For example: https://example.com”",
     block: "block-cors-domain",
     propBlock: "prop-block-cors-domain",
     tab: "cors"
   },
   {
-    title: "The only warning before a Groundplex node loses access never mentions the 24-hour shutdown",
-    problem: "Removing an IP range can shut down a live Groundplex node after a one-day grace period, but the dialog that warns about it — which only appears when an existing node falls outside the new range — just says affected nodes will be “refused access” and pipelines “disconnected.” It never mentions the 24-hour grace period, or that clicking Disconnect is what actually starts that countdown.",
-    fix: "Add the grace-period consequence directly to the dialog's warning text, next to the existing Disconnect/Cancel choice: “Disconnected nodes enter a one-day grace period before shutting down. Restore this IP range within 24 hours to keep them running.”",
-    block: null,
-    propBlock: null,
-    tab: "ground",
-    anchor: true
+    title: "The Disconnect dialog never says that nodes shut down, or how to recover them",
+    problem: "Saving an allowlist that leaves out a running Groundplex node opens a dialog that says the nodes “will be refused access” and pipelines “disconnected.” It never says that disconnected nodes shut down after one day, or that keeping one running takes adding its IP address back and restarting it. The dialog also mentions “your saved allowlist” before anything is saved, opens with “Warning:”, uses passive voice, says “Snaplex nodes” above a “Groundplex node” column, and has a title that doesn't name the action.",
+    fix: "Retitle the dialog “Disconnect Groundplex nodes?” Replace the body with “These Groundplex nodes aren't in the allowlist. If you disconnect, they lose access and their running pipelines stop.” Add a note below the table: “Disconnected nodes shut down after one day. To keep a node running, add its IP address to the allowlist and restart it.” Remove the closing line that explains the buttons. The one-day shutdown and the restart step come from the Groundplex allowlist doc; SME to confirm.",
+    block: "block-ground-radio",
+    propBlock: "prop-block-ground-radio",
+    tab: "ground"
+  },
+  {
+    title: "Email domains tab never says “email,” and shares its labels with CORS",
+    problem: "This tab limits new users to email addresses in the listed domains, but neither the intro nor the labels say “email.” It uses the same Domain and Add domain labels as the CORS tab, which holds website addresses. Its error message, “Invalid domain name,” doesn't say how to fix the entry.",
+    fix: "Rewrite the intro: “New users must have an email address in one of these domains. This list doesn't affect existing users.” Rename the section label to “Email domains” and the placeholder to “Email domain.” Change the error message to “Enter a domain, such as example.com.” JellyRoll says to avoid “invalid” and to tell users how to fix an error.",
+    block: "block-domain",
+    propBlock: "prop-block-domain",
+    tab: "domain"
   }
 ];
 
 let current = null;
 let mode = 'red';
 
-function setActiveTab(side, name) {
-  document.querySelectorAll('.am-tab-panel').forEach(p => {
-    if (p.id.startsWith('tab-' + side + '-')) p.classList.remove('active');
-  });
-  document.getElementById('tab-' + side + '-' + name).classList.add('active');
-
-  const tabsBar = document.querySelector('.am-tabs[data-side="' + side + '"]');
-  tabsBar.querySelectorAll('.am-tab').forEach(t => t.classList.remove('active'));
-  tabsBar.querySelector('.am-tab[data-tab="' + name + '"]').classList.add('active');
-}
+function setActiveTab(side, name) {}
 
 function showTab(side, name, el) {
   setActiveTab(side, name);
@@ -722,12 +806,10 @@ function closePopover() {
 function openWarnPreview(e, improved) {
   e.preventDefault();
   document.getElementById('warn-preview-label').textContent = improved
-    ? 'Preview — proposed copy, appears when an existing node falls outside a new range'
-    : 'Preview — current copy, appears when an existing node falls outside a new range';
-  document.getElementById('warn-grace-note').style.display = improved ? 'block' : 'none';
-  document.getElementById('warn-body').textContent = improved
-    ? 'If you save, these Snaplex nodes lose access and their running pipelines disconnect:'
-    : 'The following Snaplex nodes will be refused access and any running pipelines will be disconnected:';
+    ? 'Preview: proposed dialog, opens on Save when a running node falls outside the allowlist'
+    : 'Preview: current dialog, opens on Save when a running node falls outside the allowlist';
+  document.getElementById('warn-current').style.display = improved ? 'none' : 'block';
+  document.getElementById('warn-proposed').style.display = improved ? 'block' : 'none';
   document.getElementById('warn-overlay').style.display = 'block';
   document.getElementById('warn-modal').style.display = 'block';
 }

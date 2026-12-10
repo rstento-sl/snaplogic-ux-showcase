@@ -967,7 +967,7 @@
     {
       "id": "issue-28",
       "area": "Admin Manager",
-      "title": "Allowlists: stale \"contact Support\" copy, an unexplained checkbox, overstated permanence, and an undisclosed node shutdown risk",
+      "title": "Allowlists: tabs that misdescribe what they restrict, and an undisclosed node shutdown risk",
       "screen": "Admin Manager > Security > Allowlists",
       "jira": "",
       "unreportedLabel": "Unreported issue 27",
@@ -997,7 +997,7 @@
         },
         {
           "target": "IP allowlist helper text",
-          "callout": "The helper text says IP ranges are validated against existing nodes, but only the Groundplex tab runs that check. On this tab, Save checks only that each IP address is well formed, and “permanently stored” overstates a list admins can edit."
+          "callout": "The helper text says ranges are validated against existing nodes, but on the Tasks tab the only check is the IP address format. Remove it there, and on the Groundplex tab point admins to the Validation status column and what Node conflict means."
         },
         {
           "target": "CORS allowlist intro",
@@ -1005,11 +1005,15 @@
         },
         {
           "target": "CORS domain field",
-          "callout": "The field accepts any text and saves it, but the stored value is used as a Python regex matched against the browser's Origin header (scheme://host[:port]) — with no format hint, an admin typing example.com instead of https://example\\.com saves successfully but the entry never matches anything. Invalid or malformed entries fail silently, with no error shown."
+          "callout": "The field says Domain, but each entry must match the whole address the browser sends, including https://. Change the placeholder to Website and the button to Add website, and add a hint with an example."
         },
         {
-          "target": "Groundplex node conflict warning",
-          "callout": "Removing an IP range can shut down a live Groundplex node after a one-day grace period, but the dialog that warns about it — which only appears when an existing node falls outside the new range — just says affected nodes will be \"refused access\" and pipelines \"disconnected.\" It never mentions the 24-hour grace period, or that clicking Disconnect is what actually starts that countdown."
+          "target": "Groundplex Disconnect dialog",
+          "callout": "The dialog never says disconnected nodes shut down after one day, or that keeping one running takes adding its IP address back and restarting it. Retitle it “Disconnect Groundplex nodes?”, rewrite the body, and add the shutdown note."
+        },
+        {
+          "target": "Domain allowlist tab",
+          "callout": "The tab limits new users to email domains but never says “email,” and shares its Domain and Add domain labels with CORS. Rename the tab to Email domains and say “email” in the intro and labels."
         }
       ]
     },
